@@ -133,7 +133,7 @@ button{cursor:pointer;border:0;background:none;min-height:44px;touch-action:mani
  <div class="sec"><h2>화면 모드</h2><p class="mut" style="margin-bottom:12px">휴대폰이 다크 모드인지와 상관없이 앱 화면만 따로 정할 수 있습니다.</p><div class="chips" id="modeC"></div></div>
  <div class="sec"><h2>홈 배경 사진</h2><p class="mut" style="margin-bottom:12px">휴대폰에 있는 사진을 4장까지 골라 홈 화면 맨 위에 콜라주로 보여 줍니다. 사진 위에는 글자나 버튼을 겹치지 않습니다. 사진은 칸을 가득 채우고, ‘맞추기’로 사진마다 보일 부분과 크기를 정할 수 있습니다. 장수에 맞춰 칸이 나뉘고, ‘앞으로’로 순서를 바꿀 수 있습니다. 사진은 이 기기에만 저장되고 백업 파일에는 들어가지 않습니다.</p><div id="bgList"></div><p class="mut" id="bgN" style="margin:10px 0"></p><div class="row"><button class="btn" id="bgB">사진 고르기</button><input type="file" id="bgF" accept="image/*" multiple hidden></div></div>
  <div class="sec"><h2>예시로 둘러보기</h2><p class="mut" style="margin-bottom:12px">가상의 기록으로 분석 화면을 미리 봅니다. 내 기록에는 저장되지 않습니다.</p><button class="btn sub" id="demoB">예시 보기</button></div>
- <div class="sec"><p class="mut">앱 버전 20 (2026년 12월 25일)</p></div>
+ <div class="sec"><p class="mut">앱 버전 21 (2026년 12월 25일)</p></div>
  <div class="sec" id="inst" hidden><h2>휴대폰에 설치</h2><button class="btn" id="instB" hidden style="margin-bottom:12px">앱 설치</button><p>아이폰은 Safari의 공유 버튼에서 ‘홈 화면에 추가’, 안드로이드는 Chrome 메뉴에서 ‘홈 화면에 추가’를 누르세요.</p></div>
 </div></section>
 </main>
@@ -153,12 +153,18 @@ form fieldset{border:0;margin:0;padding:20px 0;border-bottom:1px solid var(--lin
 legend{font-weight:700;font-size:17px;padding:0;margin-bottom:10px;float:left;width:100%}legend+*{clear:both}
 .g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.g2 label,.fl{display:block;font-size:14px;color:var(--mut)}.g2 .inp,.fl .inp{color:var(--ink);margin-top:4px;display:block}
 form input[type=date],form input[type=time]{appearance:none;-webkit-appearance:none}
-.set{display:grid;grid-template-columns:64px 1fr 20px 1fr;gap:8px;align-items:center;text-align:center;margin-bottom:8px}.set .inp{text-align:center;font:700 24px var(--num)}
+.set{display:grid;grid-template-columns:64px 1fr 20px 1fr;gap:8px;align-items:center;text-align:center;margin-bottom:8px}.set .inp{text-align:center;font:700 24px var(--num)}.set.tbr{margin-top:-2px}.set.tbr span:first-child{font-size:12px;line-height:1.2;color:var(--mut)}.set.tbr .inp{font-size:20px;min-height:42px;border-style:dashed}
 .rate{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;flex-wrap:wrap}.rate .chips{gap:4px;flex-wrap:nowrap}.rate .chips span{padding:0;min-width:42px}
 .ask{background:var(--ball);color:#1d1512;padding:12px 0}
 .df{padding:18px 0 calc(28px + var(--sb));display:flex;gap:10px}.df .btn{min-height:54px}.df .btn:last-child{flex:1}
 .gr{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:10px;width:100%;text-align:left;padding:12px 0;border-top:1px solid var(--line);align-items:center}.gr:first-child{border:0}.gr .n{font-size:22px}.pls{display:grid;gap:12px}.pi{display:block;font-size:13px;margin-top:4px;min-height:1em}
-.tag.dfc{font-weight:600;border:0}.tag.d0{background:#8a1c0b;color:#fff}.tag.d1{background:light-dark(#f4c9b8,#6e2c18);color:light-dark(#6a1d0a,#ffd9c9)}.tag.d2{background:var(--soft);color:var(--ink)}.tag.d3{background:light-dark(#d6ebe3,#20463a);color:light-dark(#14463a,#bfe8d9)}.tag.d4{background:var(--deep);color:var(--on)}.gr>span>.mut{display:block}#live .chips span{background:var(--bg);box-shadow:inset 0 0 0 1px var(--line)}#live .chips input:checked+span{box-shadow:none}.chips.one{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}.chips.one span{padding:0 2px;min-width:0;font-size:14px;white-space:nowrap;letter-spacing:-.02em}
+.tag.dfc{font-weight:600;border:0}.tag.d0{background:#8a1c0b;color:#fff}.tag.d1{background:light-dark(#f4c9b8,#6e2c18);color:light-dark(#6a1d0a,#ffd9c9)}.tag.d2{background:var(--soft);color:var(--ink)}.tag.d3{background:light-dark(#d6ebe3,#20463a);color:light-dark(#14463a,#bfe8d9)}.tag.d4{background:var(--deep);color:var(--on)}.gr>span>.mut{display:block}.eb .btn{min-width:44px;padding:0;font-size:20px}
+.ebx{all:unset;cursor:pointer;display:inline-flex;align-items:baseline;gap:6px;border-radius:10px;padding:2px 4px;margin:-2px -4px}.ebx:focus-visible{outline:2px solid var(--deep)}.ebc{font-size:14px;font-weight:700;color:var(--deep);align-self:center;margin-left:4px;padding:4px 10px;border-radius:999px;border:1px solid var(--line)}
+.ebt{border-top:1px solid var(--line)}.ebc2{all:unset;cursor:pointer;font-size:14px;font-weight:700;color:var(--deep);align-self:center;padding:4px 10px;border-radius:999px;border:1px solid var(--line)}.ebc2:focus-visible{outline:2px solid var(--deep)}
+.dtw{overflow-x:auto;margin-inline:-4px}.dtb{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:15px;min-width:330px}.dtb th,.dtb td{padding:9px 3px;text-align:center;border-bottom:1px solid var(--line);white-space:nowrap}
+.dtb thead th{font-size:13px;font-weight:700;position:sticky;top:0;background:var(--card,var(--bg));color:var(--mut,inherit)}.dtb thead th:first-child,.dtb tbody th,.dtb tfoot th{text-align:left;font-weight:700}.dtb th small{display:block;font-size:11px;font-weight:400;opacity:.7}
+.dtb td.z{opacity:.35}.dtb td.t{font-weight:800}.dtb tfoot th,.dtb tfoot td{font-weight:800;border-top:2px solid var(--line)}.dtb tr.av td,.dtb tr.av th{font-weight:600;border-top:0;opacity:.8}.ebr{padding:14px 0;border-bottom:1px solid var(--line)}.ebh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}.ebn{font-size:18px}
+.ebb{display:block;height:14px;border-radius:7px;background:color-mix(in srgb,var(--line) 60%,transparent);overflow:hidden}.ebb i{display:block;height:100%;border-radius:0 7px 7px 0;background:var(--deep)}.ebp{font-size:14px;margin-top:6px}.ebp em{font-style:normal;font-weight:700}#live .chips span{background:var(--bg);box-shadow:inset 0 0 0 1px var(--line)}#live .chips input:checked+span{box-shadow:none}.chips.one{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}.chips.one span{padding:0 2px;min-width:0;font-size:14px;white-space:nowrap;letter-spacing:-.02em}
 </style>
 <nav><div class="wrap">
 <button data-go="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9H3z"/></svg>홈</button>
@@ -190,7 +196,7 @@ form input[type=date],form input[type=time]{appearance:none;-webkit-appearance:n
 <div class="dh"><div class="wrap"><h2 id="gT">경기</h2><button type="button" id="gX" style="font-weight:700;padding:0 4px">닫기</button></div></div>
 <div class="ask" id="gask" hidden><div class="wrap row"><span style="flex:1">고친 내용을 버릴까요?</span><button type="button" class="btn warn" id="gaskY">버리기</button><button type="button" class="btn sub" id="gaskN">계속 작성</button></div></div>
 <div class="wrap">
-<fieldset><legend>단식, 복식</legend><div class="chips" data-r="kind"></div></fieldset>
+<fieldset><legend>단식, 복식</legend><div class="chips" data-r="kind"></div><p class="mut" style="margin:14px 0 8px">내 서브 순서 (이 경기에서 몇 번째로 서브했나요)</p><div class="chips" id="soC"></div></fieldset>
 <fieldset><legend>경기 시간</legend><div class="g2"><label>시작 시각<input class="inp" type="time" name="time" id="g-time"></label><label>종료 시각<input class="inp" type="time" name="end" id="g-end"></label></div>
 <label class="fl" style="margin-top:12px">경기 시간(분)<input class="inp" type="number" inputmode="numeric" min="1" max="300" name="min" id="g-min"></label></fieldset>
 <fieldset><legend>선수와 결과</legend><p class="mut" style="margin-bottom:10px">이름을 직접 쓰거나, 칸을 누르면 나오는 목록에서 등록한 선수를 고르세요.</p>
@@ -202,6 +208,7 @@ form input[type=date],form input[type=time]{appearance:none;-webkit-appearance:n
 <div class="df"><button type="button" class="btn sub" id="gDel" hidden>경기 삭제</button><button class="btn" id="gSave">경기 저장</button></div>
 </div><datalist id="dlO"></datalist><datalist id="dlN"></datalist></form></dialog>
 <dialog id="cf" class="cf" aria-labelledby="cfT" aria-describedby="cfD"><div class="cfb"><h2 id="cfT"></h2><p id="cfD" class="mut"></p><div class="row" style="margin-top:20px;flex-wrap:nowrap"><button type="button" class="btn sub" id="cfN" style="flex:1">아니요</button><button type="button" class="btn warn" id="cfY" style="flex:1"></button></div></div></dialog>
+<dialog id="ebd" aria-labelledby="ebdT"><div class="dh"><div class="wrap"><h2 id="ebdT">유형별 범실</h2><button type="button" id="ebdX" style="font-weight:700;padding:0 4px">닫기</button></div></div><div class="wrap" id="ebdB" style="padding-block:16px 40px"></div></dialog>
 <dialog id="pe" aria-labelledby="peT"><div class="dh"><div class="wrap"><h2 id="peT">사진 맞추기</h2><button type="button" id="peX" style="font-weight:700;padding:0 4px">닫기</button></div></div>
 <div class="wrap" style="padding-block:16px"><p class="mut" style="margin-bottom:12px">사진을 끌어서 옮기고, 두 손가락이나 아래 막대로 확대하세요. 테두리 안이 홈 화면 칸에 보이는 부분입니다.</p>
 <div id="peBox"><img id="peImg" alt="맞추는 사진"></div>
@@ -242,10 +249,10 @@ const T5=v=>/^\d\d:\d\d$/.test(v)?v:'';
 const nn=(v,a,b)=>num(v)&&v>=a&&v<=b?v:null,str=(v,n)=>typeof v==='string'?v.slice(0,n):'';
 function cleanG(g){
  if(!g||typeof g!=='object')return null;
- const err={};for(const k in ERR){const v=nn(g.err?.[k],0,200);if(v!==null)err[k]=v}if(!Object.keys(err).length&&nn(g.df,0,200)!==null&&nn(g.ue,0,400)===null)err.sv=g.df;
+ const err={};for(const k in ERR){const v=nn(g.err?.[k],0,200);if(v!==null)err[k]=v}if(!Object.keys(err).length&&nn(g.df,0,200)!==null&&nn(g.ue,0,400)===null)err.sv=g.df;if(Object.keys(err).length||nn(g.ue,0,400)===null)for(const k in ERR)err[k]??=0;
  return{kind:KIND[g.kind]?g.kind:'d',time:T5(g.time),end:T5(g.end),min:nn(g.min,1,300),opp:str(g.opp,60),opp2:g.kind==='s'?'':str(g.opp2,60),partner:g.kind==='s'?'':str(g.partner,60),lv:Object.fromEntries(['me','p','o','o2'].map(k=>[k,nn(g.lv?.[k],1,8)]).filter(x=>x[1]!==null)),
  // 세트는 {a,b} 객체로 둔다: 중첩 배열을 못 담는 저장소가 있다
- sets:(Array.isArray(g.sets)?g.sets:[]).filter(x=>x&&nn(x.a,0,99)!==null&&nn(x.b,0,99)!==null).slice(0,3).map(x=>({a:x.a,b:x.b})),res:RES[g.res]?g.res:'',srv:nn(g.srv,0,100),ace:nn(g.ace,0,200),ue:Object.keys(err).length?null:nn(g.ue,0,400),err};
+ sets:(Array.isArray(g.sets)?g.sets:[]).filter(x=>x&&nn(x.a,0,99)!==null&&nn(x.b,0,99)!==null).slice(0,3).map(x=>{const o={a:x.a,b:x.b};if(nn(x.ta,0,99)!==null&&nn(x.tb,0,99)!==null){o.ta=x.ta;o.tb=x.tb}return o}),so:nn(g.so,1,g.kind==='s'?2:4),res:RES[g.res]?g.res:'',srv:nn(g.srv,0,100),ace:nn(g.ace,0,200),ue:Object.keys(err).length?null:nn(g.ue,0,400),err};
 }
 function cleanD(d){if(!d||typeof d!=='object')return null;return{title:str(d.title,30).trim()||'연습',time:T5(d.time),end:T5(d.end),min:nn(d.min,1,300),partner:str(d.partner,60).trim(),memo:str(d.memo,200)}}
 function clean(o){
@@ -278,6 +285,9 @@ async function connect(){
  }catch{clearTimeout(t);note('기록을 불러오지 못했습니다. 페이지를 다시 열어 주세요.')}
 }
 
+// 경기당 범실 기준 바꾸기
+$('homeBody').addEventListener('click',e=>{if(e.target.closest('[data-ebx]')){ebShow('type');return}if(e.target.closest('[data-ebday]')){ebShow('day');return}const b=e.target.closest('[data-eb]');if(!b)return;const B=ebGet();B.k=Math.max(1,Math.min(EBMAX[B.u],B.k+ +b.dataset.eb));LS.set('tl.eb',B);home()});
+$('homeBody').addEventListener('change',e=>{if(e.target.id!=='ebU')return;const u=e.target.value,B={u,k:{n:10,w:2,m:1,y:1,a:1}[u]};LS.set('tl.eb',B);home()});
 // ---- 화면 밀기: 왼쪽으로 밀면 다음 탭(홈 → 기록 → 분석 → 설정), 오른쪽으로 밀면 이전 탭
 {const TABS=['home','log','stat','set'];let sw=null;
  const skip=t=>t.closest('input,textarea,select,#ln,#peBox,.bars,.scroll,dialog,[data-noswipe]');
@@ -301,7 +311,16 @@ function note(m,btn='닫기',fn){$('noteT').textContent=m;$('noteB').textContent
 let tab='home',per='91',ft='',pick=-1,shown=60,met='all';
 const chips=(name,o,v,type='radio')=>Object.entries(o).map(([k,t])=>`<label><input type="${type}" name="${name}" value="${esc(k)}" id="${name}-${esc(k)||'all'}"${String(v)===k?' checked':''}><span>${t}</span></label>`).join('');
 const byNew=a=>[...a].sort((x,y)=>(y.date+y.time).localeCompare(x.date+x.time)||y.at-x.at);
-const score=g=>g.sets.map(s=>s.a+'-'+s.b).join(', ');
+const score=g=>g.sets.map(s=>s.a+'-'+s.b+(s.ta!=null?`(${s.ta}-${s.tb})`:'')).join(', ');
+// 타이브레이크가 있었던 세트: 타이브레이크 점수가 있거나, 6-5·5-6·7-6·6-7로 끝난 세트
+const tbSet=s=>s.ta!=null||[[6,5],[5,6],[7,6],[6,7]].some(([a,b])=>s.a===a&&s.b===b);
+// 내 서브 게임 수: 서브 순서는 복식 4명, 단식 2명이 차례로 돈다. 타이브레이크는 첫 포인트 1개, 그다음 2포인트씩 다음 사람이 넣는다
+function svc(g){const N=g.kind==='s'?2:4,p=g.so;if(!p||!g.sets.length)return null;let r=0,games=0,tbp=0,tbKnown=true;
+ for(const s of g.sets){const tb=tbSet(s),reg=s.a+s.b-(tb?1:0);for(let k=0;k<reg;k++)if((r+k)%N===p-1)games++;
+  if(tb){const s0=(r+reg)%N;if(s.ta!=null){for(let j=0;j<s.ta+s.tb;j++)if((s0+Math.floor((j+1)/2))%N===p-1)tbp++}else tbKnown=false;r+=reg+1}else r+=reg}
+ return{games,tbp,tbKnown}}
+// 서브 기회 = 서브 게임 + 타이브레이크 서브 포인트 ÷ 6 (한 게임이 보통 6포인트 안팎이라서)
+const svcN=g=>{const v=svc(g);return v?v.games+v.tbp/6:null},dfOf=g=>num(g.err?.sv)?g.err.sv:null;
 const wl=a=>{const w=a.filter(r=>r.res==='W').length,l=a.filter(r=>r.res==='L').length;return{w,l,n:w+l,p:w+l?Math.round(w/(w+l)*100):null}};
 const shotAvg=(a,k)=>{const v=a.map(r=>r.shots[k]).filter(Boolean);return{n:v.length,v:avg(v)}};
 // 경기 하나하나를 운동 정보와 함께 펼친다. n은 그날 몇 번째 경기인지
@@ -331,6 +350,40 @@ function recRow(r){
  return`<button class="rec" data-id="${esc(r.id)}"><span class="d n">${d.getMonth()+1}/${d.getDate()}<small>${WD[d.getDay()]}요일</small></span><span><b>${t}</b><span class="mut">${esc(sub)}</span></span><span class="r">${hr(r.min)}${gMin(r)?`<br><span class="mut">경기 ${hr(gMin(r))}</span>`:''}${dMin(r)?`<br><span class="mut">연습 ${hr(dMin(r))}</span>`:''}</span></button>`;
 }
 
+function ebCalc(EG,B){const U={n:'경기',w:'주',m:'개월',y:'년'};let e1,e0,lab,plab;
+   if(B.u==='a'){e1=EG;e0=[];lab=`전체 ${EG.length}경기 누적 평균`;plab=''}
+   else if(B.u==='n'){e1=EG.slice(0,B.k);e0=EG.slice(B.k,B.k*2);lab=`최근 ${e1.length}경기 평균`;plab=`그 전 ${e0.length}경기`}
+   else{const t=new Date(),back=(d,n)=>B.u==='w'?add(d,-7*n):B.u==='m'?new Date(d.getFullYear(),d.getMonth()-n,d.getDate()+1):new Date(d.getFullYear()-n,d.getMonth(),d.getDate()+1),
+    a1=ymd(B.u==='w'?add(t,-7*B.k+1):back(t,B.k)),a0=ymd(B.u==='w'?add(dt(a1),-7*B.k):back(add(dt(a1),-1),B.k));
+    e1=EG.filter(g=>g.date>=a1);e0=EG.filter(g=>g.date>=a0&&g.date<a1);lab=`최근 ${B.k}${U[B.u]} 평균 · ${e1.length}경기`;plab=`그 전 ${B.k}${U[B.u]}(${e0.length}경기)`}
+   
+ return{e1,e0,lab,plab}}
+// 유형별 경기당 범실 큰 화면: 많은 순서, 막대 + 비율 + 이전 구간 대비 변화
+let ebV='type';
+// 일별 범실 현황 표: 첫 행은 일자와 범실 유형, 맨 아래는 합계
+function ebDays(G,lab){if(!G.length)return`<p class="mut">이 기간에는 경기 기록이 없습니다.</p>`;
+ const K=Object.keys(ERR),by=new Map();G.forEach(g=>{if(!by.has(g.date))by.set(g.date,[]);by.get(g.date).push(g)});
+ const D=[...by.keys()].sort().reverse(),WD='일월화수목금토',c=(gs,k)=>sum(gs.map(g=>g.err?.[k]??0)),tot=K.map(k=>c(G,k));
+ const row=(d,gs)=>{const v=K.map(k=>c(gs,k)),t=sum(v),w=dt(d);return`<tr><th scope="row">${w.getMonth()+1}/${w.getDate()}<small>${WD[w.getDay()]} · ${gs.length}경기</small></th>${v.map(x=>`<td${x?'':' class="z"'}>${x}</td>`).join('')}<td class="t">${t}</td></tr>`};
+ return`<p class="mut" style="margin-bottom:10px">${lab.replace(' 평균','')} · ${D.length}일 · 범실 개수</p><div class="dtw scroll"><table class="dtb"><thead><tr><th scope="col">일자</th>${K.map(k=>`<th scope="col">${ERR[k]}</th>`).join('')}<th scope="col">합계</th></tr></thead>
+ <tbody>${D.map(d=>row(d,by.get(d))).join('')}</tbody><tfoot><tr><th scope="row">합계<small>${G.length}경기</small></th>${tot.map(x=>`<td>${x}</td>`).join('')}<td class="t">${sum(tot)}</td></tr>
+ <tr class="av"><th scope="row">경기당</th>${tot.map(x=>`<td>${(x/G.length).toFixed(1)}</td>`).join('')}<td class="t">${(sum(tot)/G.length).toFixed(1)}</td></tr></tfoot></table></div>`}
+function ebShow(v){if(v)ebV=v;const EG=gNew(GS(data()).filter(g=>errN(g)!==null)),B=ebGet(),{e1,e0,lab,plab}=ebCalc(EG,B),U={n:'경기',w:'주',m:'개월',y:'년',a:'전체'};
+ const per=(G,k)=>G.length?sum(G.map(g=>g.err?.[k]??0))/G.length:null,tot=e1.length?avg(e1.map(errN)):0,cmp=e0.length>=3;
+ const L=Object.entries(ERR).map(([k,t])=>({k,t,v:per(e1,k)??0,p:cmp?per(e0,k):null,n:sum(e1.map(g=>g.err?.[k]??0))})).sort((x,y)=>y.v-x.v),mx=Math.max(...L.map(x=>x.v),.1);
+ $('ebdT').textContent=ebV==='day'?'일별 범실 현황':'유형별 범실';
+ const top=`<div class="row eb" style="gap:6px;flex-wrap:nowrap;justify-content:flex-end;margin-bottom:14px">${B.u==='a'?'':`<button type="button" class="btn sub" data-eb="-1" aria-label="기준 줄이기">−</button><b class="n" style="font-size:20px;min-width:28px;text-align:center">${B.k}</b><button type="button" class="btn sub" data-eb="1" aria-label="기준 늘리기">+</button>`}<select class="inp" id="ebU2" aria-label="기준 단위" style="width:auto;min-height:44px;padding:6px 10px">${Object.entries(U).map(([k,t])=>`<option value="${k}"${B.u===k?' selected':''}>${t}</option>`).join('')}</select></div>`;
+ if(ebV==='day'){$('ebdB').innerHTML=top+ebDays(e1,lab);if(!$('ebd').open)$('ebd').showModal();$('ebd').scrollTop=0;return}
+ $('ebdB').innerHTML=top+`${e1.length?`<div class="row" style="align-items:baseline;gap:10px"><span class="n" style="font-size:56px;line-height:1">${tot.toFixed(1)}<small style="font-size:20px"> 개</small></span></div><p class="mut" style="margin:6px 0 20px">${lab} · 경기당 범실</p>
+ <div class="ebt">${L.map(x=>{const d=x.p===null?null:x.v-x.p;return`<div class="ebr"><div class="ebh"><b class="ebn">${x.t}</b><span><b class="n" style="font-size:24px">${x.v.toFixed(1)}</b><span class="mut"> 개 · ${tot?Math.round(x.v/tot*100):0}%</span></span></div><span class="ebb"><i style="width:${x.v/mx*100}%"></i></span><div class="mut ebp">${e1.length}경기 합계 ${x.n}개${d===null?'':Math.abs(d)<.05?` · ${plab}와 같음`:` · ${plab}보다 <em style="color:${d<0?'var(--deep)':'var(--clay2)'}">${Math.abs(d).toFixed(1)}개 ${d<0?'적음':'많음'}</em>`}</div></div>`}).join('')}</div>`
+ :`<p class="mut">이 기간에는 경기 기록이 없습니다.</p>`}`;
+ if(!$('ebd').open){$("ebd").showModal()}$('ebd').scrollTop=0}
+$('ebdX').onclick=()=>$('ebd').close();
+$('ebd').addEventListener('close',()=>home());
+$('ebdB').addEventListener('click',e=>{const b=e.target.closest('[data-eb]');if(!b)return;const B=ebGet();B.k=Math.max(1,Math.min(EBMAX[B.u],B.k+ +b.dataset.eb));LS.set('tl.eb',B);ebShow()});
+$('ebdB').addEventListener('change',e=>{if(e.target.id!=='ebU2')return;const u=e.target.value;LS.set('tl.eb',{u,k:{n:10,w:2,m:1,y:1,a:1}[u]});ebShow()});
+const EBMAX={n:100,w:52,m:24,y:10,a:1};
+const ebGet=()=>{const o=LS.get('tl.eb');return o&&EBMAX[o.u]&&num(o.k)&&o.k>=1&&o.k<=EBMAX[o.u]?o:{u:'n',k:10}};
 function home(){
  const D=data(),m=mon(new Date()),days=[...Array(7)].map((_,i)=>{const k=ymd(add(m,i));return{k,min:sum(D.filter(r=>r.date===k).map(r=>r.min))}}),tot=sum(days.map(d=>d.min));
  const wk=D.filter(r=>r.date>=days[0].k&&r.date<=days[6].k),wg=GS(wk).length;
@@ -340,6 +393,14 @@ function home(){
  else{
   const ms=gNew(GS(R).filter(g=>g.res==='W'||g.res==='L')).slice(0,10),q=wl(ms),lm=R.find(r=>r.memo);
   if(lm)h+=`<div class="sec"><h2>지난번에 남긴 메모</h2><p style="white-space:pre-wrap">${esc(lm.memo.length>160?lm.memo.slice(0,160)+'…':lm.memo)}</p><p class="mut" style="margin-top:6px">${dt(lm.date).getMonth()+1}월 ${dt(lm.date).getDate()}일 ${TYPES[lm.type]}</p></div>`;
+  // 경기당 범실: 기준(최근 경기 수, 또는 최근 몇 주·개월·년)을 정해 평균을 내고, 바로 앞 같은 크기의 구간과 비교
+  const EG=gNew(GS(R).filter(g=>errN(g)!==null));
+  if(EG.length){const B=ebGet(),{e1,e0,lab,plab}=ebCalc(EG,B);
+   const a=e1.length?avg(e1.map(errN)):null,b=e0.length>=3?avg(e0.map(errN)):null,d=a===null||b===null?null:a-b,sv=avg(e1.map(g=>g.err.sv).filter(num));
+   h+=`<div class="sec"><div class="row" style="justify-content:space-between;margin-bottom:10px"><h2 style="margin:0">경기당 범실</h2>
+    <span class="row eb" style="gap:6px;flex-wrap:nowrap">${B.u==='a'?'':`<button type="button" class="btn sub" data-eb="-1" aria-label="기준 줄이기">−</button><b class="n" style="font-size:20px;min-width:28px;text-align:center">${B.k}</b><button type="button" class="btn sub" data-eb="1" aria-label="기준 늘리기">+</button>`}
+    <select class="inp" id="ebU" aria-label="기준 단위" style="width:auto;min-height:44px;padding:6px 10px">${Object.entries({n:'경기',w:'주',m:'개월',y:'년',a:'전체'}).map(([k,t])=>`<option value="${k}"${B.u===k?' selected':''}>${t}</option>`).join('')}</select></span></div>
+    ${a===null?`<p class="mut">이 기간에는 범실을 기록한 경기가 없습니다.</p>`:`<div class="row" style="align-items:baseline;gap:12px"><button type="button" class="ebx" data-ebx aria-label="유형별 범실 크게 보기"><span class="n" style="font-size:48px;line-height:1">${a.toFixed(1)}<small style="font-size:18px"> 개</small></span><span class="ebc">유형별 ›</span></button><button type="button" class="ebc ebc2" data-ebday aria-label="일별 범실 현황 크게 보기">일별 현황 ›</button><span class="mut">${lab}${sv!=null?` · 그중 더블폴트 ${sv.toFixed(1)}개`:''}</span></div>${B.u!=='a'&&EG.length>e1.length?`<p class="mut" style="margin-top:4px">전체 ${EG.length}경기 누적 ${avg(EG.map(errN)).toFixed(1)}개</p>`:''}${d===null?'':`<p style="margin-top:6px">${plab} ${b.toFixed(1)}개보다 <b style="color:${d<=0?'var(--deep)':'var(--clay2)'}">${Math.abs(d).toFixed(1)}개 ${d<=0?'적습니다':'많습니다'}</b></p>`}`}</div>`}
   if(ms.length)h+=`<div class="sec"><h2>최근 ${ms.length}경기 ${q.w}승 ${q.l}패</h2><div class="row" style="gap:6px">${[...ms].reverse().map(r=>`<span class="tag ${r.res}">${RES[r.res]}</span>`).join('')}</div><p class="mut" style="margin-top:8px">맨 끝이 가장 최근 경기입니다.</p></div>`;
   h+=`<div class="sec"><h2>최근 기록</h2>${R.slice(0,4).map(recRow).join('')}</div>`;
  }
@@ -371,7 +432,7 @@ $('list').addEventListener('toggle',e=>{const d=e.target;if(!d.matches?.('detail
 // 경기와 연습 하나가 한 줄. 둘 다 없는 운동은 운동만 한 줄
 const rows=a=>byNew(a).flatMap(r=>{const base={날짜:r.date,'운동 시작':r.time,'운동 종료':r.end,'운동 분':r.min,종류:TYPES[r.type],코트:SURF[r.surface]||'',장소:r.place},tail={...Object.fromEntries(Object.entries(SHOTS).map(([k,t])=>[t+' 평가',r.shots[k]??''])),컨디션:r.cond??'',힘든정도:r.rpe??'',불편부위:r.pain.join(' '),메모:r.memo};
  const it=[...r.games.map((g,i)=>({g,i})),...r.drills.map((d,i)=>({d,i}))];if(!it.length)it.push({});
- return it.map(({g,d,i})=>({...base,구분:g?'경기':d?'연습':'',번호:g||d?i+1:'','연습 제목':d?.title||'','연습 파트너':d?.partner||'','연습 메모':d?.memo||'',시작:(g||d)?.time||'',종료:(g||d)?.end||'',분:(g||d)?.min??'',단복식:g?KIND[g.kind]:'',파트너:g?.partner||'',상대:g?.opp||'',상대2:g?.opp2||'','내 레벨':g?.lv?.me??'','파트너 레벨':g?.lv?.p??'','상대 레벨':g?.lv?.o??'','상대2 레벨':g?.lv?.o2??'',난이도:g?dLab(diff(g)):'',점수:g?score(g):'',결과:RES[g?.res]||'','첫서브%':g?.srv??'',에이스:g?.ace??'',...Object.fromEntries(Object.entries(ERR).map(([k,t])=>[t+' 범실',g?.err[k]??''])),범실합계:g?errN(g)??'':'',...tail}))});
+ return it.map(({g,d,i})=>({...base,구분:g?'경기':d?'연습':'',번호:g||d?i+1:'','연습 제목':d?.title||'','연습 파트너':d?.partner||'','연습 메모':d?.memo||'',시작:(g||d)?.time||'',종료:(g||d)?.end||'',분:(g||d)?.min??'',단복식:g?KIND[g.kind]:'',파트너:g?.partner||'',상대:g?.opp||'',상대2:g?.opp2||'','내 레벨':g?.lv?.me??'','파트너 레벨':g?.lv?.p??'','상대 레벨':g?.lv?.o??'','상대2 레벨':g?.lv?.o2??'',난이도:g?dLab(diff(g)):'',점수:g?score(g):'',결과:RES[g?.res]||'','내 서브 순서':g?.so??'','내 서브 게임':g&&svc(g)?svc(g).games:'','타이브레이크 서브 포인트':g&&svc(g)?svc(g).tbp:'','첫서브%':g?.srv??'',에이스:g?.ace??'',...Object.fromEntries(Object.entries(ERR).map(([k,t])=>[t+' 범실',g?.err[k]??''])),범실합계:g?errN(g)??'':'',...tail}))});
 addEventListener('claude:export',e=>e.detail.setRows('#list',rows(data())));
 
 // ---- 분석
@@ -411,7 +472,7 @@ function insights(A,P,G){
  return o;
 }
 let line=[],bars=[];
-const mv=(g,k)=>k==='srv'?g.srv:k==='min'?g.min:errK(g,k);
+const mv=(g,k)=>k==='srv'?g.srv:k==='min'?g.min:k==='dfg'?(svcN(g)&&dfOf(g)!==null?Math.round(dfOf(g)/svcN(g)*100)/100:null):errK(g,k);
 function stat(){
  const{A,P,B}=range(),T=sum(A.map(r=>r.min)),G=GS(A),q=wl(G);
  if(!A.length){line=[];$('statBody').innerHTML=`<div class="sec"><h2>${ready||demo?'이 기간에는 기록이 없습니다':'기록을 불러오는 중입니다'}</h2>${data().length?'':'<p style="margin-bottom:14px">기록이 쌓이면 운동량, 경기 시간, 승률, 범실 추이가 여기에 나옵니다.</p><button class="btn sub" data-demo>예시로 둘러보기</button>'}</div>`;return}
@@ -426,6 +487,10 @@ function stat(){
  if(dl.length)h+=`<div class="sec"><h2>연습 항목별 시간</h2>${dl.map(([t,o])=>`<div class="hb w"><span>${esc(t)}</span><span class="t"><i style="width:${o.m/dmx*100}%"></i></span><em><b class="n">${o.m?hr(o.m):'시간 없음'}</b> ${o.n}회</em></div>`).join('')}</div>`;
  const DPm={};DR.filter(d=>d.partner).forEach(d=>{const o=DPm[d.partner]??={n:0,m:0};o.n++;o.m+=d.min||0});const dp=Object.entries(DPm).sort((a,b)=>b[1].m-a[1].m||b[1].n-a[1].n).slice(0,8),dpx=Math.max(...dp.map(x=>x[1].m),1);
  if(dp.length)h+=`<div class="sec"><h2>연습 파트너별 시간</h2>${dp.map(([t,o])=>`<div class="hb w"><span>${esc(t)}</span><span class="t"><i style="width:${o.m/dpx*100}%"></i></span><em><b class="n">${o.m?hr(o.m):'시간 없음'}</b> ${o.n}회</em></div>`).join('')}</div>`;
+ const SG=G.filter(g=>svcN(g)&&dfOf(g)!==null);
+ if(SG.length){const n=sum(SG.map(svcN)),df=sum(SG.map(dfOf)),gm=sum(SG.map(g=>svc(g).games)),tp=sum(SG.map(g=>svc(g).tbp)),half=Math.floor(SG.length/2),O=gNew(SG).reverse(),r=a=>sum(a.map(dfOf))/sum(a.map(svcN));
+  h+=`<div class="sec"><h2>내 서브 게임</h2><div class="kp"><div><span class="n">${(df/n).toFixed(2)}<small> 개</small></span><span class="mut">서브 게임당 더블폴트</span></div><div><span class="n">${gm}<small> 게임</small></span><span class="mut">내 서브 게임${tp?` · 타이브레이크 ${tp}포인트`:''}</span></div></div>
+  <p class="mut" style="margin-top:12px">서브 순서와 점수가 있는 ${SG.length}경기, 더블폴트 ${df}개 기준입니다. 타이브레이크 서브 6포인트를 1게임으로 셉니다.${SG.length>=6?` 앞쪽 ${half}경기 ${r(O.slice(0,half)).toFixed(2)}개 → 뒤쪽 ${SG.length-half}경기 <b>${r(O.slice(half)).toFixed(2)}개</b>.`:''}</p></div>`}
  const EM=G.filter(g=>errN(g)!==null);
  if(EM.length){const ea=Object.keys(ERR).map(k=>{const v=EM.map(g=>g.err[k]).filter(num);return{k,n:v.length,v:avg(v)}}).filter(x=>x.n),emx=Math.max(...ea.map(x=>x.v),1),wm=EM.filter(g=>g.min),per10=wm.length?sum(wm.map(errN))/sum(wm.map(g=>g.min))*10:null;
   h+=`<div class="sec"><h2>샷별 경기당 평균 범실</h2><p class="mut" style="margin-bottom:6px">${EM.length}경기 기준이며, 서브는 더블폴트입니다.${per10!==null?` 경기 10분당 범실은 ${per10.toFixed(1)}개입니다.`:''}</p>${ea.sort((a,b)=>b.v-a.v).map(x=>hb(ERR[x.k],x.v/emx*100,x.v.toFixed(1),'개')).join('')}</div>`;
@@ -443,7 +508,7 @@ function stat(){
  const DG=G.filter(g=>diff(g)!==null);
  if(DG.length){const rows=DIFF.map((x,k)=>{const a=DG.filter(g=>dLab(diff(g))===x[1]),w=wl(a),e=a.map(errN).filter(num);return{k,t:x[1],n:a.length,w,e:avg(e)}}).filter(x=>x.n);
   h+=`<div class="sec"><h2>경기 난이도별 승률</h2><p class="mut" style="margin-bottom:6px">레벨이 모두 기록된 ${DG.length}경기 기준입니다. 막대는 승률입니다.</p>${rows.map(x=>`<div class="hb w2"><span><span class="tag dfc d${x.k}">${x.t}</span></span><span class="t"><i style="width:${x.w.p??0}%"></i></span><em><b class="n">${x.w.p===null?'-':x.w.p+'%'}</b> ${x.w.w}승 ${x.w.l}패${x.e!==null?` · 범실 ${x.e.toFixed(1)}`:''}</em></div>`).join('')}</div>`}
- const MET={all:'범실 합계',...ERR,srv:'첫 서브 성공률',min:'경기 시간'},av=Object.keys(MET).filter(k=>G.filter(g=>num(mv(g,k))).length>1);
+ const MET={all:'범실 합계',...ERR,dfg:'서브 게임당 더블폴트',srv:'첫 서브 성공률',min:'경기 시간'},av=Object.keys(MET).filter(k=>G.filter(g=>num(mv(g,k))).length>1);
  if(!av.includes(met))met=av[0];
  line=met?gNew(G.filter(g=>num(mv(g,met)))).reverse().slice(-20).map(g=>({g,v:mv(g,met)})):[];
  if(line.length>1)h+=`<div class="sec"><h2>경기별 추이</h2><div class="chips" style="margin-bottom:12px">${chips('met',Object.fromEntries(av.map(k=>[k,MET[k]])),met)}</div><p id="lr" style="margin-bottom:8px"></p><svg id="ln" role="img" aria-label="경기별 ${MET[met]} 추이"></svg><p class="mut">최근 ${line.length}경기이며 왼쪽이 오래된 경기입니다. 선을 누르면 그 경기의 값이 나옵니다.</p></div>`;
@@ -454,10 +519,10 @@ function stat(){
 function read(){const x=bars[pick];$('rd').innerHTML=`${x.t} 운동 <b>${hr(x.all)}</b>, 경기 <b>${hr(x.g)}</b>, 연습 <b>${hr(x.d)}</b> <span class="mut">막대를 누르면 바뀝니다</span>`}
 let sel=0;
 function trend(i){
- sel=i;const s=$('ln');if(!s||!line[i])return;const P=met==='srv',u=P?'%':met==='min'?'분':'개',top=P?100:Math.max(4,Math.ceil(Math.max(...line.map(p=>p.v))/2)*2),W=s.clientWidth||320,H=170,x=k=>34+k*(W-50)/(line.length-1),y=v=>12+(top-v)/top*(H-30),A=avg(line.map(p=>p.v));
+ sel=i;const s=$('ln');if(!s||!line[i])return;const P=met==='srv',u=P?'%':met==='min'?'분':'개',top=P?100:met==='dfg'?Math.max(1,Math.ceil(Math.max(...line.map(p=>p.v))*2)/2):Math.max(4,Math.ceil(Math.max(...line.map(p=>p.v))/2)*2),W=s.clientWidth||320,H=170,x=k=>34+k*(W-50)/(line.length-1),y=v=>12+(top-v)/top*(H-30),A=avg(line.map(p=>p.v));
  s.setAttribute('viewBox',`0 0 ${W} ${H}`);
  s.innerHTML=[0,top/2,top].map(g=>`<path d="M34 ${y(g)}H${W-8}" stroke="var(--line)"/><text x="28" y="${y(g)+4}" text-anchor="end" font-size="13" fill="var(--mut)">${g}</text>`).join('')+`<path d="M${line.map((p,k)=>x(k)+' '+y(p.v)).join('L')}" fill="none" stroke="var(--clay2)" stroke-width="2" stroke-linejoin="round"/>`+`<circle cx="${x(i)}" cy="${y(line[i].v)}" r="6" fill="var(--clay2)" stroke="var(--bg)" stroke-width="2"/>`;
- const g=line[i].g,d=dt(g.date);$('lr').innerHTML=`${d.getMonth()+1}월 ${d.getDate()}일 ${g.n}번째 경기${opps(g).length?' '+esc(vs(g)):''} <b>${line[i].v}${u}</b> <span class="mut">평균 ${P||met==='min'?Math.round(A):A.toFixed(1)}${u}</span>`;
+ const g=line[i].g,d=dt(g.date);$('lr').innerHTML=`${d.getMonth()+1}월 ${d.getDate()}일 ${g.n}번째 경기${opps(g).length?' '+esc(vs(g)):''} <b>${line[i].v}${u}</b> <span class="mut">평균 ${P||met==='min'?Math.round(A):met==='dfg'?A.toFixed(2):A.toFixed(1)}${u}</span>`;
  s.onpointermove=s.onpointerdown=e=>{const k=Math.max(0,Math.min(line.length-1,Math.round((e.clientX-s.getBoundingClientRect().left-34)/((W-50)/(line.length-1)))));if(k!==sel)trend(k)};
 }
 const ro=new ResizeObserver(()=>trend(sel));
@@ -472,7 +537,7 @@ function mkDemo(){
  for(let i=0;i<40;i++){const g=Math.floor(i*2.2),ty=['m','m','p','m','l','m','v'][i%7],t=1-i/40,st=i%2?'18:30':'07:00',sh={},games=[];let c=tm(st)+15;
   Object.entries({fh:3.6,bh:2.1,sv:2.4+t*1.2,rt:3,vo:2.8,ft:3.1}).forEach(([q,b])=>sh[q]=Math.max(1,Math.min(5,Math.round(b+R()*1.4-.5))));
   if(ty==='m')for(let n=1,N=3+Math.floor(R()*3);n<=N;n++){const lo=[3,4,2,3,4,2],dd=i%4===1?lo[(i+n)%6]-3:(lo[(i+n)%6]+lo[(i+n+1)%6])/2-(3+lo[(i+n+3)%6])/2,w=R()<.48+t*.15-(n>3?.12:0)-dd*.18,d=35+Math.floor(R()*20),f=n>3?2:0,gt=plus('00:00',c);c+=d+8+Math.floor(R()*6);
-   games.push({kind:i%4===1?'s':'d',time:gt,end:plus(gt,d),min:d,opp:op[(i+n)%6],opp2:i%4===1?'':op[(i+n+1)%6],partner:i%4===1?'':op[(i+n+3)%6],lv:{me:3,o:[3,4,2,3,4,2][(i+n)%6],o2:[3,4,2,3,4,2][(i+n+1)%6],p:[3,4,2,3,4,2][(i+n+3)%6]},sets:w?[{a:6,b:3+Math.floor(R()*2)}]:[{a:3+Math.floor(R()*2),b:6}],res:w?'W':'L',srv:Math.round(48+t*12+R()*9-f*2),ace:Math.floor(R()*3),
+   games.push({kind:i%4===1?'s':'d',time:gt,end:plus(gt,d),min:d,opp:op[(i+n)%6],opp2:i%4===1?'':op[(i+n+1)%6],partner:i%4===1?'':op[(i+n+3)%6],lv:{me:3,o:[3,4,2,3,4,2][(i+n)%6],o2:[3,4,2,3,4,2][(i+n+1)%6],p:[3,4,2,3,4,2][(i+n+3)%6]},sets:R()<.2?(w?[{a:6,b:5,ta:7,tb:3+Math.floor(R()*4)}]:[{a:5,b:6,ta:3+Math.floor(R()*4),tb:7}]):w?[{a:6,b:3+Math.floor(R()*2)}]:[{a:3+Math.floor(R()*2),b:6}],so:i%4===1?1+(n%2):1+((i+n)%4),res:w?'W':'L',srv:Math.round(48+t*12+R()*9-f*2),ace:Math.floor(R()*3),
    err:{sv:Math.floor(R()*3)+(w?0:1)+(f?1:0),rt:Math.floor(R()*3)+1,fh:Math.floor(R()*3)+(w?1:2)+f,bh:Math.round(6-t*3+R()*2),vo:Math.floor(R()*3),sm:Math.floor(R()*2)}})}
   const drills=ty==='m'?[{title:'랠리',time:st,end:plus(st,15),min:15}]:ty==='v'?[{title:'서브',time:st,end:plus(st,40),min:40}]:[];
   if(ty==='p'||ty==='l'){let c2=tm(st);[['워밍업','랠리','발리'],['워밍업','서브','리턴'],['랠리','발리','스매시']][i%3].forEach(t=>{const d=20+Math.floor(R()*15);drills.push({title:t,partner:op[(i+c2)%6],time:plus('00:00',c2),end:plus('00:00',c2+d),min:d});c2+=d+5})}
@@ -531,7 +596,7 @@ $('del').onclick=async()=>{const r=recs.find(x=>x.id===editing);if(!r)return;con
 
 // ---- 경기 입력 창: 운동 입력 창 안에서도, 운동 중 화면에서도 연다
 document.querySelector('[data-r=kind]').innerHTML=chips('kind',KIND);document.querySelector('[data-r=res]').innerHTML=chips('res',RES);
-$('sets').innerHTML=[1,2,3].map(i=>`<div class="set"><span>${i}세트</span><input class="inp" type="number" inputmode="numeric" min="0" max="99" id="s${i}a" name="s${i}a" aria-label="${i}세트 나" placeholder="나"><span>:</span><input class="inp" type="number" inputmode="numeric" min="0" max="99" id="s${i}b" name="s${i}b" aria-label="${i}세트 상대" placeholder="상대"></div>`).join('');
+$('sets').innerHTML=[1,2,3].map(i=>`<div class="set"><span>${i}세트</span><input class="inp" type="number" inputmode="numeric" min="0" max="99" id="s${i}a" name="s${i}a" aria-label="${i}세트 나" placeholder="나"><span>:</span><input class="inp" type="number" inputmode="numeric" min="0" max="99" id="s${i}b" name="s${i}b" aria-label="${i}세트 상대" placeholder="상대"></div><div class="set tbr" id="tb${i}" hidden><span>타이<br>브레이크</span><input class="inp" type="number" inputmode="numeric" min="0" max="99" id="t${i}a" name="t${i}a" aria-label="${i}세트 타이브레이크 나" placeholder="나"><span>:</span><input class="inp" type="number" inputmode="numeric" min="0" max="99" id="t${i}b" name="t${i}b" aria-label="${i}세트 타이브레이크 상대" placeholder="상대"></div>`).join('')+'<p class="mut" id="svcI" style="margin-top:6px"></p>';
 $('nums').innerHTML=Object.entries(NUMS).map(([k,t])=>`<label>${t}<input class="inp" type="number" inputmode="numeric" min="0" id="g-${k}" name="${k}"></label>`).join('');
 const stepper=(k,t,id,v)=>`<div class="cnt"><span>${k==='sv'?'서브 (더블폴트)':t}</span><button type="button" class="btn sub" data-e="${k}" data-d="-1" aria-label="${t} 범실 빼기">−</button>${id?`<input class="inp" type="number" inputmode="numeric" min="0" max="200" id="${id}" name="${id}" aria-label="${t} 범실">`:`<output class="n" aria-label="${t} 범실">${v||0}</output>`}<button type="button" class="btn sub" data-e="${k}" data-d="1" aria-label="${t} 범실 더하기">+</button></div>`;
 $('errs').innerHTML=Object.entries(ERR).map(([k,t])=>stepper(k,t,'er_'+k)).join('');
@@ -542,14 +607,19 @@ function gOpen(where,i){
  gctx={where,i};const arr=gArr(),g=i>=0?arr[i]:{kind:arr.at(-1)?.kind||byNew(recs).flatMap(r=>r.games).at(0)?.kind||'d'};
  GF.reset();gdirty=false;$('gask').hidden=true;$('gerr').textContent='';$('gDel').hidden=i<0;$('gT').textContent=`경기 ${i<0?arr.length+1:i+1}`;
  for(const k of['time','end','min','opp','opp2','partner','srv','ace'])GE[k].value=g[k]??'';GE.kind.value=g.kind;GE.res.value=g.res||'';
- (g.sets||[]).forEach((s,j)=>{GE[`s${j+1}a`].value=s.a;GE[`s${j+1}b`].value=s.b});for(const k in ERR)GE['er_'+k].value=g.err?.[k]??'';
+ (g.sets||[]).forEach((s,j)=>{GE[`s${j+1}a`].value=s.a;GE[`s${j+1}b`].value=s.b;if(s.ta!=null){GE[`t${j+1}a`].value=s.ta;GE[`t${j+1}b`].value=s.tb}});soDraw(g.so);for(const k in ERR)GE['er_'+k].value=g.err?.[k]??'';
  if(i<0&&where==='sess'&&!g.time){const last=arr.at(-1);if(last?.end)GE.time.value=last.end;else if(!arr.length&&E.time.value)GE.time.value=E.time.value}
  const reg=new Set(PL.list.map(p=>p.name)),past=[...new Set([...S.games,...L.games,...byNew(recs).flatMap(r=>r.games)].flatMap(x=>[x.partner,...opps(x)]).filter(n=>n&&!reg.has(n)))].slice(0,30);
  $('dlPL').innerHTML=[...[...PL.list].sort((a,b)=>a.name.localeCompare(b.name,'ko')).map(p=>`<option value="${esc(p.name)}" label="${esc([p.club,p.lv?'Lv'+p.lv+' '+LV[p.lv]:''].filter(Boolean).join(' · '))}">`),...past.map(n=>`<option value="${esc(n)}" label="등록 안 됨">`)].join('');
  gctx.old=i>=0?g:null;
  gvis();errSum();$('gd').showModal();$('gd').scrollTop=0;
 }
-const gvis=()=>{const d=GE.kind.value==='d';GF.querySelectorAll('.dbl').forEach(x=>x.hidden=!d);$('oppL').textContent=d?'상대 1':'상대';gInfo()};
+function soDraw(v){const d=GE.kind.value!=='s',o=d?{1:'1번째',2:'2번째',3:'3번째',4:'4번째'}:{1:'먼저',2:'나중'};$('soC').innerHTML=chips('so',o,v>(d?4:2)?'':v??'');tbVis()}
+function gSets(){return[1,2,3].map(i=>({a:val(GE,`s${i}a`),b:val(GE,`s${i}b`),ta:val(GE,`t${i}a`),tb:val(GE,`t${i}b`)}))}
+function tbVis(){const S=gSets();S.forEach((x,k)=>{const show=x.a!==null&&x.b!==null&&tbSet({a:x.a,b:x.b,ta:x.ta??undefined});$('tb'+(k+1)).hidden=!show;if(!show){GE[`t${k+1}a`].value='';GE[`t${k+1}b`].value=''}});
+ const so=+(GF.querySelector('[name=so]:checked')?.value||0),sets=S.filter(x=>x.a!==null&&x.b!==null).map(x=>x.ta!==null&&x.tb!==null?x:{a:x.a,b:x.b}),v=svc({kind:GE.kind.value,so,sets});
+ $('svcI').textContent=!so?'서브 순서를 고르면 내 서브 게임 수를 계산합니다.':!sets.length?'점수를 넣으면 내 서브 게임 수를 계산합니다.':`내 서브 게임 ${v.games}개${v.tbp?` · 타이브레이크 서브 ${v.tbp}포인트`:''}${v.tbKnown?'':' · 타이브레이크 점수를 넣으면 그 서브도 셉니다'}`}
+const gvis=()=>{const d=GE.kind.value==='d';GF.querySelectorAll('.dbl').forEach(x=>x.hidden=!d);soDraw(+(GF.querySelector('[name=so]:checked')?.value||0)||null);$('oppL').textContent=d?'상대 1':'상대';gInfo()};
 const pOf=n=>PL.list.find(p=>p.name===n);
 function plOpts(){const reg=new Set(PL.list.map(p=>p.name)),past=[...new Set([...recs.flatMap(r=>[...r.games.flatMap(x=>[x.partner,...opps(x)]),...r.drills.map(d=>d.partner)]),...L.drills.map(d=>d.partner)].filter(n=>n&&!reg.has(n)))].slice(0,30);
  return[...[...PL.list].sort((a,b)=>a.name.localeCompare(b.name,'ko')).map(p=>`<option value="${esc(p.name)}" label="${esc([p.club,p.lv?'Lv'+p.lv+' '+LV[p.lv]:''].filter(Boolean).join(' · '))}">`),...past.map(n=>`<option value="${esc(n)}" label="등록 안 됨">`)].join('')}
@@ -562,10 +632,10 @@ const gShut=()=>{gdirty=false;$('gd').close()},gTry=()=>{if(gdirty){$('gask').hi
 $('gX').onclick=gTry;$('gaskY').onclick=gShut;$('gaskN').onclick=()=>$('gask').hidden=true;$('gd').addEventListener('cancel',e=>{e.preventDefault();gTry()});
 GF.addEventListener('click',e=>{if(was&&e.target===was){was.checked=false;gdirty=true}was=null;const q=e.target.closest('[data-e]');if(q){const i=GE['er_'+q.dataset.e];i.value=Math.max(0,Math.min(200,(+i.value||0)+ +q.dataset.d));errSum();gdirty=true}});
 GF.addEventListener('input',e=>{gdirty=true;const n=e.target.name;if(n==='kind')gvis();if(['partner','opp','opp2'].includes(n))gInfo();if((n==='time'||n==='end')&&GE.time.value&&GE.end.value)GE.min.value=span(GE.time.value,GE.end.value);if(n==='min'&&GE.time.value&&val(GE,'min')>0)GE.end.value=plus(GE.time.value,val(GE,'min'));if(n.startsWith('er_'))errSum();
- if(/^s\d[ab]$/.test(n)){let a=0,b=0;[1,2,3].forEach(i=>{const x=val(GE,`s${i}a`),y=val(GE,`s${i}b`);if(x!==null&&y!==null){a+=x>y;b+=y>x}});if(a+b)GE.res.value=a>b?'W':a<b?'L':'D'}});
+ if(/^[st]\d[ab]$/.test(n)||n==='so')tbVis();if(/^s\d[ab]$/.test(n)){let a=0,b=0;[1,2,3].forEach(i=>{const x=val(GE,`s${i}a`),y=val(GE,`s${i}b`);if(x!==null&&y!==null){a+=x>y;b+=y>x}});if(a+b)GE.res.value=a>b?'W':a<b?'L':'D'}});
 GF.onsubmit=e=>{
- e.preventDefault();const bad=m=>{$('gerr').textContent=m},o={kind:GE.kind.value,res:GE.res.value,time:GE.time.value,end:GE.end.value,opp:GE.opp.value.trim(),opp2:GE.opp2.value.trim(),partner:GE.partner.value.trim(),lv:lvSnap(),min:val(GE,'min'),srv:val(GE,'srv'),ace:val(GE,'ace'),sets:[1,2,3].map(i=>({a:val(GE,`s${i}a`),b:val(GE,`s${i}b`)})),err:{}};
- if(o.sets.some(s=>(s.a===null)!==(s.b===null)))return bad('세트 점수는 나와 상대 점수를 모두 넣어 주세요.');
+ e.preventDefault();const bad=m=>{$('gerr').textContent=m},o={kind:GE.kind.value,res:GE.res.value,time:GE.time.value,end:GE.end.value,opp:GE.opp.value.trim(),opp2:GE.opp2.value.trim(),partner:GE.partner.value.trim(),lv:lvSnap(),min:val(GE,'min'),srv:val(GE,'srv'),ace:val(GE,'ace'),sets:gSets().map(x=>x.ta!==null&&x.tb!==null?x:{a:x.a,b:x.b}),so:+(GF.querySelector('[name=so]:checked')?.value||0)||null,err:{}};
+ if(o.sets.some(s=>(s.a===null)!==(s.b===null)))return bad('세트 점수는 나와 상대 점수를 모두 넣어 주세요.');if(gSets().some(s=>(s.ta===null)!==(s.tb===null)))return bad('타이브레이크 점수는 나와 상대 점수를 모두 넣어 주세요.');
  if(o.min!==null&&!(o.min>=1&&o.min<=300))return bad('경기 시간은 1~300분으로 넣어 주세요.');if(o.srv!==null&&!(o.srv>=0&&o.srv<=100))return bad('첫 서브 성공률은 0~100으로 넣어 주세요.');
  const ek=Object.keys(ERR);if(ek.some(k=>val(GE,'er_'+k)!==null))ek.forEach(k=>o.err[k]=val(GE,'er_'+k)??0);
  const arr=gArr(),old=gctx.i>=0?arr[gctx.i]:null;if(old&&!ek.some(k=>o.err[k]!==undefined))o.ue=old.ue;
@@ -748,6 +818,7 @@ if(!hosted){let armed=history.state?.tennis===1;
  for(const t of['click','pointerup','touchend','keydown'])addEventListener(t,arm,true);
  addEventListener('popstate',()=>{armed=history.state?.tennis===1;
   if($('cf').open)return askEnd(false);
+  if($('ebd').open)return $('ebd').close();
   if($('pe').open)return $('pe').close();
   if($('dd').open)return $('dd').close();
   if($('gd').open)return gTry();
