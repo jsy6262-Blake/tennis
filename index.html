@@ -6,13 +6,14 @@
 <meta name="claude:search" content="개인 테니스 운동 기록 앱. 하루 운동의 시작·종료 시각 안에 여러 경기와 연습을 담는다. 경기마다 시간, 파트너와 상대, 점수, 샷별 범실을, 연습마다 워밍업, 랠리, 서브 같은 연습 항목, 연습 파트너, 시간을 남긴다. 운동량, 경기와 연습 시간, 연습 항목별 시간, 승률, 상대 전적, 경기 순서별 범실, 범실 추이, 선수 레벨로 계산한 경기 난이도별 승률, 경기 결과로 자동 조정되는 내 레벨을 분석한다. 선수 이름, 소속, 레벨을 등록할 수 있다. 휴대폰용 화면으로 이번 주 운동 시간을 크게 보여 주는 클레이 코트 색 첫 화면(직접 고른 배경 사진 가능)과 하단 탭 메뉴가 있다. 테니스 일지, tennis log.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#b94a25">
+<meta name="color-scheme" content="light dark">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icon-192.png"><link rel="apple-touch-icon" href="./icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="테니스 기록"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&display=swap">
 <style>
-:root{color-scheme:light dark;--clay:#b94a25;--clay2:light-dark(#b94a25,#e2734a);--clayL:light-dark(#e9b9a6,#6e3520);--ball:#dcef3c;--bg:light-dark(#fff,#17120f);--soft:light-dark(#f6efeb,#261d18);--ink:light-dark(#1d1512,#f7efea);--mut:light-dark(#6b5b53,#b9a79d);--line:light-dark(#e4d8d1,#3b2f28);--deep:light-dark(#14463a,#8fd3bd);--on:light-dark(#fff,#0f1f1a);--num:"Barlow Condensed","Apple SD Gothic Neo","Noto Sans KR",sans-serif;--sb:env(safe-area-inset-bottom,0px)}
+:root{color-scheme:light dark;--clay:#b94a25;--clay2:light-dark(#b94a25,#e2734a);--clayL:light-dark(#e9b9a6,#9a5a3e);--ball:#dcef3c;--bg:light-dark(#fff,#17120f);--soft:light-dark(#f6efeb,#261d18);--ink:light-dark(#1d1512,#f7efea);--mut:light-dark(#6b5b53,#b9a79d);--line:light-dark(#e4d8d1,#4a3b33);--track:light-dark(#efe5df,#3a2d26);--sel:light-dark(#1d1512,#f7efea);--selt:light-dark(#fff,#17120f);--deep:light-dark(#14463a,#8fd3bd);--on:light-dark(#fff,#0f1f1a);--num:"Barlow Condensed","Apple SD Gothic Neo","Noto Sans KR",sans-serif;--sb:env(safe-area-inset-bottom,0px)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;overflow-x:clip;padding-bottom:calc(92px + var(--sb));word-break:keep-all;overflow-wrap:anywhere}
@@ -31,7 +32,7 @@ button{cursor:pointer;border:0;background:none;min-height:44px;touch-action:mani
 .chips{display:flex;flex-wrap:wrap;gap:8px}.chips label{position:relative}
 .chips input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
 .chips span{display:grid;place-items:center;min-height:44px;min-width:44px;padding:0 14px;border-radius:12px;background:var(--soft);font-weight:600}
-.chips input:checked+span{background:var(--deep);color:var(--on)}.chips input:focus-visible+span{outline:3px solid var(--clay2);outline-offset:2px}
+.chips input:checked+span{background:var(--sel);color:var(--selt);box-shadow:none}.chips input:focus-visible+span{outline:3px solid var(--clay2);outline-offset:2px}
 .rec{display:grid;grid-template-columns:58px minmax(0,1fr) auto;gap:12px;width:100%;text-align:left;padding:12px 0;border-top:1px solid var(--line);align-items:center}
 .rec .d{white-space:nowrap;font-size:24px;line-height:1;text-align:center}.rec .d small{display:block;font:13px/1.4 -apple-system,"Noto Sans KR",sans-serif;color:var(--mut)}
 .rec b{display:block}.rec .r{text-align:right;font-size:14px}
@@ -49,9 +50,10 @@ button{cursor:pointer;border:0;background:none;min-height:44px;touch-action:mani
 #note button{font-weight:700;text-decoration:underline;flex:none}
 .hero{background:var(--clay);color:#fff;padding-top:calc(18px + env(safe-area-inset-top,0px))}
 .hero h1{font-size:18px;font-weight:700}#top{position:relative}.col{display:none}
-#top.ph{padding-top:env(safe-area-inset-top,0px);background:#151515}#top.ph .hero{padding-top:14px}
+#top.ph{padding-top:env(safe-area-inset-top,0px);background:#151515}#top.ph .hero{padding-top:14px;background:#22262b}
 #top.ph .col{display:grid;gap:3px;grid-template:1fr/1fr;height:clamp(300px,92vw,620px)}
-.col div{position:relative;overflow:hidden;background:#1a1a1a}.col i,.col b{position:absolute;inset:0;background:center/cover no-repeat}.col i{inset:-24px;filter:blur(18px) brightness(.6)}.col b{background-size:contain}
+.col div{position:relative;overflow:hidden;background:#1a1a1a}.col img,#peImg{position:absolute;max-width:none;user-select:none;-webkit-user-drag:none;pointer-events:none}
+#peBox{position:relative;overflow:hidden;margin:auto;border-radius:12px;background:#111;touch-action:none;cursor:grab;outline:3px solid var(--clay2);outline-offset:2px}
 .go2{background:var(--bg);padding-block:14px;border-bottom:1px solid var(--line)}#top.ph .col.n2{grid-template:1fr/1fr 1fr}#top.ph .col.n3{grid-template:1fr 1fr/3fr 2fr}.col.n3 div:first-child{grid-row:span 2}#top.ph .col.n4{grid-template:1fr 1fr/1fr 1fr}
 #bgList{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.th{aspect-ratio:3/4;border-radius:10px;background:center/cover;position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;padding:4px}
 .th .n{position:absolute;top:4px;left:6px;color:#fff;font-size:20px;text-shadow:0 1px 3px #000}.th button{min-height:36px;border-radius:8px;background:rgba(255,255,255,.92);color:#1d1512;font-size:13px;font-weight:700}
@@ -63,7 +65,7 @@ button{cursor:pointer;border:0;background:none;min-height:44px;touch-action:mani
 .go{background:var(--bg);padding-block:16px;border-bottom:1px solid var(--line)}.go .row,#live .row{flex-wrap:nowrap}
 .pill{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;border-radius:999px;padding:0 18px;font-weight:700;font-size:16px;background:var(--ink);color:var(--bg);white-space:nowrap;transition:transform .1s}.pill:active{transform:scale(.97)}
 .pill.o{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}.pill.t{flex:none;background:none;color:var(--mut);padding:0 8px;font-weight:600}
-.pill .dot{width:24px;height:24px;border-radius:50%;background:var(--ball);display:grid;place-items:center;flex:none}.pill .dot svg{width:14px;height:14px;fill:#1d1512}
+.pill .dot{width:28px;height:28px;border-radius:50%;background:var(--ball);color:#1d1512;display:grid;place-items:center;flex:none}.pill svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.pill .dot svg{width:17px;height:17px}.pill .ic{display:grid;place-items:center;flex:none;color:var(--clay2)}.pill:not(.o) .ic{color:light-dark(var(--ball),#b94a25)}.pill .ic svg{width:22px;height:22px}.lb{display:inline-flex;flex-direction:column;align-items:center;line-height:1.15}.lb small{font-size:12px;font-weight:600;opacity:.75}
 .pill .sq{width:12px;height:12px;border-radius:3px;background:var(--clay2);flex:none}
 #clock{font-size:34px;line-height:1}#cancel{color:var(--mut);font-weight:600;padding:0 4px;flex:none;font-size:14px}
 #live{background:var(--soft);border-bottom:1px solid var(--line)}#live .wrap{padding-block:18px}
@@ -76,18 +78,18 @@ button{cursor:pointer;border:0;background:none;min-height:44px;touch-action:mani
 </div>
  </div>
  <div class="go"><div class="wrap">
-  <div class="row" id="goIdle"><button class="pill" id="tStart"><span class="dot"><svg viewBox="0 0 24 24"><path d="M9 6.5l9 5.5-9 5.5z"/></svg></span>운동 시작</button><button class="pill o" id="tAdd">지난 운동 기록</button></div>
+  <div class="row" id="goIdle"><button class="pill" id="tStart"><span class="dot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.5l9 5.5-9 5.5z" fill="currentColor" stroke="none"/></svg></span><span class="lb">Start<small>운동 시작</small></span></button><button class="pill o" id="tAdd"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h8l3 3V20.5H7z"/><path d="M10 10h5M10 13.5h5M10 17h3"/></svg></span><span class="lb">History<small>지난 운동 기록</small></span></button></div>
   <div id="goRun" hidden><div class="row" style="justify-content:space-between;margin-bottom:10px"><span><span class="mut">운동 중</span> <span id="clock" class="n">0:00:00</span></span><button id="cancel">운동 취소</button></div>
-  <div class="row"><button class="pill o" id="tEnd"><span class="sq"></span>운동 끝</button></div></div>
+  <div class="row"><button class="pill o" id="tEnd"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor" stroke="none"/></svg></span><span class="lb">Finish<small>운동 종료</small></span></button></div></div>
  </div></div>
- <div class="go2" id="startBar" hidden><div class="wrap"><div class="row" id="starts"><button class="pill" id="gStart"><span class="dot"><svg viewBox="0 0 24 24"><path d="M9 6.5l9 5.5-9 5.5z"/></svg></span>경기 시작</button><button class="pill" id="dStart"><span class="dot"><svg viewBox="0 0 24 24"><path d="M9 6.5l9 5.5-9 5.5z"/></svg></span>연습 시작</button></div></div></div>
+ <div class="go2" id="startBar" hidden><div class="wrap"><div class="row" id="starts"><button class="pill" id="gStart"><span class="dot"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="14.5" cy="8.5" rx="4.6" ry="5.8" transform="rotate(40 14.5 8.5)"/><path d="M11.3 12.6 5 19.5"/><path d="M12.5 6.5l4 4M11.5 9l2.5 2.5M15 5l2 2"/></svg></span><span class="lb">Start<small>경기 시작</small></span></button><button class="pill" id="dStart"><span class="dot"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="14.5" cy="12" r="6"/><path d="M10.2 7.9c2.4 2.3 2.4 5.9 0 8.2"/><path d="M18.8 7.9c-2.4 2.3-2.4 5.9 0 8.2"/><path stroke-width="1.3" d="M2.5 9.5h3.5M1.5 12.5h4M2.5 15.5h3.5"/></svg></span><span class="lb">Start<small>연습 시작</small></span></button></div></div></div>
  <div id="live" hidden><div class="wrap">
   <div id="gRun" hidden><div class="row" style="justify-content:space-between;align-items:baseline;margin-bottom:12px"><h2 style="margin:0" id="gTitle">경기 진행 중</h2><span id="gclock" class="n">0:00</span></div>
    <p class="mut" style="margin-bottom:10px">범실이 나올 때마다 + 를 누르세요.</p><div id="liveErr"></div><p id="liveT" style="margin:6px 0 14px;font-weight:700"></p>
-   <div class="row"><button class="pill" id="gEnd"><span class="sq"></span>경기 끝</button><button class="pill t" id="gCancel">취소</button></div></div>
+   <div class="row"><button class="pill" id="gEnd"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4"/><path d="M6 4.5h11l-2.5 4 2.5 4H6"/></svg></span><span class="lb">Finish<small>경기 종료</small></span></button><button class="pill t" id="gCancel">취소</button></div></div>
   <div id="dRun" hidden><div class="row" style="justify-content:space-between;align-items:baseline;margin-bottom:12px"><h2 style="margin:0">연습 진행 중</h2><span id="dclock" class="n" style="font-size:44px;line-height:1;color:var(--deep)">0:00</span></div>
    <p class="mut" style="margin-bottom:10px">연습 항목</p><div class="chips one" id="dChips"></div><input class="inp" id="dTitle" list="dlD" maxlength="30" placeholder="직접 입력 (예: 크로스 랠리, 로브)" aria-label="연습 제목 직접 입력" style="margin:10px 0 14px"><label class="fl" style="margin-bottom:14px">연습 파트너<input class="inp" id="dPart" list="dlPL2" maxlength="60" placeholder="이름을 쓰거나 목록에서 고르세요"></label><datalist id="dlPL2"></datalist>
-   <div class="row"><button class="pill" id="dEnd"><span class="sq"></span>연습 끝</button><button class="pill t" id="dCancel">취소</button></div></div>
+   <div class="row"><button class="pill" id="dEnd"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m8.3 12.2 2.6 2.6 5-5.6"/></svg></span><span class="lb">Finish<small>연습 종료</small></span></button><button class="pill t" id="dCancel">취소</button></div></div>
   <div id="liveList"></div><datalist id="dlD"></datalist>
  </div></div>
  <div class="wrap" id="homeBody"></div>
@@ -107,11 +109,11 @@ button{cursor:pointer;border:0;background:none;min-height:44px;touch-action:mani
  @media(min-width:600px){.kp{grid-template-columns:repeat(4,minmax(0,1fr))}}
  .bars{display:flex;align-items:end;gap:2px;height:170px;border-bottom:1px solid var(--mut)}
  .bars button{flex:1;height:100%;display:flex;align-items:end;justify-content:center;padding:0;min-height:0}
- .bars i{display:flex;flex-direction:column;justify-content:flex-end;width:100%;max-width:26px;background:var(--clayL);border-radius:4px 4px 0 0;overflow:hidden;opacity:.6}.bars i b{display:block;background:var(--clay2);border-top:2px solid var(--bg)}.bars i b.d{background:var(--deep)}.bars [aria-pressed=true] i{opacity:1}
+ .bars i{display:flex;flex-direction:column;justify-content:flex-end;width:100%;max-width:26px;background:var(--clayL);border-radius:4px 4px 0 0;overflow:hidden;opacity:.6}.bars i b{display:block;background:var(--clay2);border-top:2px solid var(--bg)}.bars i b.d{background:var(--deep)}.bars [aria-pressed=true] i{opacity:1}.bars button{position:relative}.bars [aria-pressed=true]::after{content:'';position:absolute;bottom:-9px;left:50%;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--ink)}
  .ax{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin-top:6px}
  .lg{display:flex;gap:16px;font-size:14px;color:var(--mut);margin-bottom:10px}.lg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
  .hb{display:grid;grid-template-columns:84px minmax(0,1fr) 112px;gap:4px 12px;align-items:center;padding:7px 0}
- .hb i{display:block;height:12px;border-radius:0 4px 4px 0;background:var(--clay2);min-width:2px}.hb .t{background:var(--soft);border-radius:0 4px 4px 0}
+ .hb i{display:block;height:12px;border-radius:0 4px 4px 0;background:var(--clay2);min-width:2px}.hb .t{background:var(--track);border-radius:0 4px 4px 0}
  .hb.w{grid-template-columns:84px minmax(0,1fr) 150px}.hb.w2{grid-template-columns:96px minmax(0,1fr) 150px}.hb em{font-style:normal;text-align:right;font-size:14px}.hb em b{font-size:20px}
  #tips{padding:0;margin:0;list-style:none}#tips li{padding:13px 0;border-top:1px solid var(--line)}#tips li:first-child{border:0;padding-top:0}
  #ln{display:block;width:100%;height:170px}
@@ -126,9 +128,9 @@ button{cursor:pointer;border:0;background:none;min-height:44px;touch-action:mani
   <form id="plF" autocomplete="off" novalidate style="margin-top:16px;padding:16px;border-radius:14px;background:var(--soft)"><h3 id="plT" style="font-size:17px;margin-bottom:10px">선수 추가</h3><div class="g2"><label>이름<input class="inp" id="pl-name" maxlength="40" list="dlPast"></label><label>소속<input class="inp" id="pl-club" maxlength="40" list="dlClub"></label></div><label class="fl" style="margin-top:12px">레벨<select class="inp" id="pl-lv"></select></label><p id="plE" role="alert" style="color:var(--clay2);font-weight:700;margin-top:8px"></p><div class="row" style="margin-top:8px"><button class="btn" id="plS">추가</button><button type="button" class="btn sub" id="plC" hidden>취소</button></div><datalist id="dlPast"></datalist><datalist id="dlClub"></datalist></form>
   <details style="margin-top:16px"><summary style="font-weight:700;min-height:44px;display:flex;align-items:center;cursor:pointer">레벨과 난이도 기준 보기</summary><div id="lvGuide"></div></details></div>
  <div class="sec"><h2>백업과 옮기기</h2><p class="mut" id="where" style="margin-bottom:14px"></p><div class="row"><button class="btn" id="exJ">백업 파일 저장</button><button class="btn sub" id="exC">엑셀용 CSV 저장</button><button class="btn sub" id="imB">백업 불러오기</button><input type="file" id="imF" accept=".json,application/json" hidden></div><p class="mut" style="margin-top:12px">불러오면 기존 기록에 합쳐집니다. 같은 기록은 백업 파일의 내용으로 바뀝니다. CSV는 경기 하나가 한 줄입니다.</p></div>
- <div class="sec"><h2>홈 배경 사진</h2><p class="mut" style="margin-bottom:12px">휴대폰에 있는 사진을 4장까지 골라 홈 화면 맨 위에 콜라주로 보여 줍니다. 사진 위에는 글자나 버튼을 겹치지 않습니다. 사진은 잘리지 않고 전체가 보이며, 남는 칸은 같은 사진을 흐리게 채웁니다. 장수에 맞춰 칸이 나뉘고, ‘앞으로’로 순서를 바꿀 수 있습니다. 사진은 이 기기에만 저장되고 백업 파일에는 들어가지 않습니다.</p><div id="bgList"></div><p class="mut" id="bgN" style="margin:10px 0"></p><div class="row"><button class="btn" id="bgB">사진 고르기</button><input type="file" id="bgF" accept="image/*" multiple hidden></div><div id="bgPos" hidden style="margin-top:14px"><p class="mut" style="margin-bottom:8px">사진에서 보여 줄 부분</p><div class="chips" id="bgPc"></div></div></div>
+ <div class="sec"><h2>홈 배경 사진</h2><p class="mut" style="margin-bottom:12px">휴대폰에 있는 사진을 4장까지 골라 홈 화면 맨 위에 콜라주로 보여 줍니다. 사진 위에는 글자나 버튼을 겹치지 않습니다. 사진은 칸을 가득 채우고, ‘맞추기’로 사진마다 보일 부분과 크기를 정할 수 있습니다. 장수에 맞춰 칸이 나뉘고, ‘앞으로’로 순서를 바꿀 수 있습니다. 사진은 이 기기에만 저장되고 백업 파일에는 들어가지 않습니다.</p><div id="bgList"></div><p class="mut" id="bgN" style="margin:10px 0"></p><div class="row"><button class="btn" id="bgB">사진 고르기</button><input type="file" id="bgF" accept="image/*" multiple hidden></div></div>
  <div class="sec"><h2>예시로 둘러보기</h2><p class="mut" style="margin-bottom:12px">가상의 기록으로 분석 화면을 미리 봅니다. 내 기록에는 저장되지 않습니다.</p><button class="btn sub" id="demoB">예시 보기</button></div>
- <div class="sec"><p class="mut">앱 버전 18 (2026년 12월 25일)</p></div>
+ <div class="sec"><p class="mut">앱 버전 19 (2026년 12월 25일)</p></div>
  <div class="sec" id="inst" hidden><h2>휴대폰에 설치</h2><button class="btn" id="instB" hidden style="margin-bottom:12px">앱 설치</button><p>아이폰은 Safari의 공유 버튼에서 ‘홈 화면에 추가’, 안드로이드는 Chrome 메뉴에서 ‘홈 화면에 추가’를 누르세요.</p></div>
 </div></section>
 </main>
@@ -137,11 +139,12 @@ nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(
 nav .wrap{display:grid;grid-template-columns:1fr 1fr 72px 1fr 1fr;align-items:center;padding-inline:6px}
 nav button{min-height:62px;font-size:13px;font-weight:600;color:var(--mut);display:grid;justify-items:center;align-content:center;gap:3px;padding:0}
 nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-nav [aria-current]{color:var(--clay2)}
+nav [aria-current]{color:var(--ink);font-weight:800}nav button svg{padding:3px 14px;box-sizing:content-box;border-radius:99px}nav [aria-current] svg{background:var(--track);color:var(--clay2)}
 #plus{width:58px;height:58px;min-height:0;border-radius:50%;background:var(--ball);color:#1d1512;justify-self:center;margin-top:-18px;box-shadow:0 3px 0 #a9ba1c}
 #toast{position:fixed;left:16px;right:16px;bottom:calc(86px + var(--sb));max-width:480px;margin:auto;background:var(--ink);color:var(--bg);border-radius:12px;padding:4px 6px 4px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:52px;z-index:9}
 #toast button{font-weight:700;text-decoration:underline;padding:0 12px}
 dialog{border:0;padding:0;margin:0;width:100%;max-width:none;height:100%;max-height:none;background:var(--bg);color:var(--ink)}dialog::backdrop{background:var(--bg)}
+dialog.cf{width:fit-content;height:fit-content;max-width:min(420px,calc(100% - 32px));margin:auto;border-radius:18px;box-shadow:0 12px 40px rgba(0,0,0,.35)}dialog.cf::backdrop{background:rgba(0,0,0,.5)}.cfb{padding:22px 20px 18px}.cfb h2{margin:0 0 8px;font-size:19px}.cfb .btn{min-height:50px}
 .dh{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2;padding-top:env(safe-area-inset-top,0px)}.dh .wrap{display:flex;align-items:center;justify-content:space-between;min-height:58px}.dh h2{margin:0}
 form fieldset{border:0;margin:0;padding:20px 0;border-bottom:1px solid var(--line)}
 legend{font-weight:700;font-size:17px;padding:0;margin-bottom:10px;float:left;width:100%}legend+*{clear:both}
@@ -195,6 +198,12 @@ form input[type=date],form input[type=time]{appearance:none;-webkit-appearance:n
 <p id="gerr" role="alert" style="color:var(--clay2);font-weight:700;margin-top:6px"></p>
 <div class="df"><button type="button" class="btn sub" id="gDel" hidden>경기 삭제</button><button class="btn" id="gSave">경기 저장</button></div>
 </div><datalist id="dlO"></datalist><datalist id="dlN"></datalist></form></dialog>
+<dialog id="cf" class="cf" aria-labelledby="cfT" aria-describedby="cfD"><div class="cfb"><h2 id="cfT"></h2><p id="cfD" class="mut"></p><div class="row" style="margin-top:20px;flex-wrap:nowrap"><button type="button" class="btn sub" id="cfN" style="flex:1">아니요</button><button type="button" class="btn warn" id="cfY" style="flex:1"></button></div></div></dialog>
+<dialog id="pe" aria-labelledby="peT"><div class="dh"><div class="wrap"><h2 id="peT">사진 맞추기</h2><button type="button" id="peX" style="font-weight:700;padding:0 4px">닫기</button></div></div>
+<div class="wrap" style="padding-block:16px"><p class="mut" style="margin-bottom:12px">사진을 끌어서 옮기고, 두 손가락이나 아래 막대로 확대하세요. 테두리 안이 홈 화면 칸에 보이는 부분입니다.</p>
+<div id="peBox"><img id="peImg" alt="맞추는 사진"></div>
+<label class="fl" style="margin:16px 0 6px">확대<input type="range" id="peZ" min="1" max="4" step="0.01" style="width:100%;height:44px;accent-color:var(--clay2)"></label>
+<div class="row" style="margin-top:6px"><button type="button" class="btn sub" id="peR">처음대로</button><button type="button" class="btn" id="peS" style="flex:1">저장</button></div></div></dialog>
 <dialog id="dd" aria-labelledby="ddT"><form id="df" autocomplete="off" novalidate>
 <div class="dh"><div class="wrap"><h2 id="ddT">연습</h2><button type="button" id="ddX" style="font-weight:700;padding:0 4px">닫기</button></div></div>
 <div class="wrap">
@@ -266,6 +275,12 @@ async function connect(){
  }catch{clearTimeout(t);note('기록을 불러오지 못했습니다. 페이지를 다시 열어 주세요.')}
 }
 
+// ---- 확인 창: 지우기·취소 전에 묻는다. 예를 누르면 true
+let askR=null;
+function ask(t,d,yes='삭제'){$('cfT').textContent=t;$('cfD').textContent=d||'';$('cfY').textContent=yes;$('cfN').textContent='아니요';if(askR)askR(false);return new Promise(r=>{askR=r;$('cf').showModal();$('cfN').focus()})}
+function askEnd(v){const r=askR;askR=null;if($('cf').open)$('cf').close();r?.(v)}
+$('cfY').onclick=()=>askEnd(true);$('cfN').onclick=()=>askEnd(false);$('cf').addEventListener('cancel',e=>{e.preventDefault();askEnd(false)});
+$('cf').addEventListener('click',e=>{if(e.target===$('cf'))askEnd(false)});
 // ---- 알림
 let tt;function toast(m,undo){const b=$('toast').lastElementChild;$('toast').firstElementChild.textContent=m;b.hidden=!undo;b.onclick=()=>{$('toast').hidden=true;undo?.()};$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,undo?7000:3500)}
 function note(m,btn='닫기',fn){$('noteT').textContent=m;$('noteB').textContent=btn;$('noteB').onclick=()=>{$('note').hidden=true;fn?.()};$('note').hidden=false}
@@ -500,7 +515,7 @@ F.onsubmit=async e=>{
  catch(x){bad(x.message==='wait'?'아직 기록을 불러오는 중입니다. 잠시 뒤 다시 저장해 주세요.':'저장하지 못했습니다. 연결을 확인하고 다시 눌러 주세요.')}
  $('save').disabled=false;
 };
-$('del').onclick=async()=>{const r=recs.find(x=>x.id===editing);if(!r)return;try{await rm(r.id);shut();draw();toast('기록을 삭제했습니다.',async()=>{try{await put(r);draw()}catch{toast('되돌리지 못했습니다.')}})}catch{$('err').textContent='삭제하지 못했습니다. 다시 눌러 주세요.'}};
+$('del').onclick=async()=>{const r=recs.find(x=>x.id===editing);if(!r)return;const d=dt(r.date);if(!await ask(`${d.getMonth()+1}월 ${d.getDate()}일 운동 기록을 삭제할까요?`,r.games.length||r.drills.length?`그날의 경기 ${r.games.length}개와 연습 ${r.drills.length}개도 함께 지워지고, 되돌릴 수 없습니다.`:'삭제하면 되돌릴 수 없습니다.'))return;try{await rm(r.id);shut();draw();toast('기록을 삭제했습니다.')}catch{$('err').textContent='삭제하지 못했습니다. 다시 눌러 주세요.'}};
 
 // ---- 경기 입력 창: 운동 입력 창 안에서도, 운동 중 화면에서도 연다
 document.querySelector('[data-r=kind]').innerHTML=chips('kind',KIND);document.querySelector('[data-r=res]').innerHTML=chips('res',RES);
@@ -545,7 +560,7 @@ GF.onsubmit=e=>{
  const g=cleanG(o);if(gctx.i>=0)arr[gctx.i]=g;else arr.push(g);
  if(gctx.where==='live')saveLive();else{dirty=true;gList()}gShut();toast(`경기 ${gctx.i>=0?gctx.i+1:arr.length}을 저장했습니다.`);
 };
-$('gDel').onclick=()=>{const arr=gArr(),i=gctx.i,g=arr[i];arr.splice(i,1);if(gctx.where==='live')saveLive();else{dirty=true;gList()}gShut();const w=gctx.where;toast('경기를 삭제했습니다.',()=>{(w==='live'?L.games:S.games).splice(i,0,g);w==='live'?saveLive():gList()})};
+$('gDel').onclick=async()=>{const arr=gArr(),i=gctx.i,g=arr[i];if(!await ask(`경기 ${i+1}을 삭제할까요?`,`${mt(g)}${score(g)?' · '+score(g):''}`))return;arr.splice(i,1);if(gctx.where==='live')saveLive();else{dirty=true;gList()}gShut();toast('경기를 삭제했습니다.')};
 
 // ---- 연습 입력 창
 const DF=$('df'),DE=DF.elements;let dctx=null;
@@ -567,7 +582,7 @@ DF.onsubmit=e=>{e.preventDefault();const t=DE.title.value.trim()||DE.dk.value,m=
  if(!t)return $('derr').textContent='연습 항목을 고르거나 입력해 주세요.';if(m!==null&&!(m>=1&&m<=300))return $('derr').textContent='연습 시간은 1~300분으로 넣어 주세요.';
  const d=cleanD({title:t,time:DE.time.value,end:DE.end.value,min:m,partner:DE.partner.value,memo:DE.memo.value}),arr=dArr();if(dctx.i>=0)arr[dctx.i]=d;else arr.push(d);
  if(dctx.where==='live')saveLive();else{dirty=true;dList()}$('dd').close();toast(`${d.title} 연습을 저장했습니다.`)};
-$('dDel').onclick=()=>{const arr=dArr(),i=dctx.i,d=arr[i],w=dctx.where;arr.splice(i,1);w==='live'?saveLive():(dirty=true,dList());$('dd').close();toast('연습을 삭제했습니다.',()=>{(w==='live'?L.drills:S.drills).splice(i,0,d);w==='live'?saveLive():dList()})};
+$('dDel').onclick=async()=>{const arr=dArr(),i=dctx.i,d=arr[i],w=dctx.where;if(!await ask(`연습 ${i+1}을 삭제할까요?`,`${d.title}${d.min?' · '+d.min+'분':''}`))return;arr.splice(i,1);w==='live'?saveLive():(dirty=true,dList());$('dd').close();toast('연습을 삭제했습니다.')};
 
 // ---- 운동 중: 시작 시각을 저장해 두므로 화면이 꺼지거나 앱을 닫아도 계속 잰다
 let L=LS.get('tl.live');const fixL=()=>{L.games=(L.games||[]).map(cleanG).filter(Boolean);L.drills=(L.drills||[]).map(cleanD).filter(Boolean);if(L.d&&!num(L.d.t))L.d=null};{const old=LS.get('tl.timer');if(!L&&num(old)){L={t:old,games:[],g:null};LS.del('tl.timer')}}
@@ -590,39 +605,72 @@ $('dChips').onchange=e=>{if(e.target.name==='dt'&&L.d){L.d.title=e.target.value;
 $('dPart').oninput=e=>{if(!L.d)return;L.d.partner=e.target.value.trim();LS.set('tl.live',L)};
 $('dTitle').oninput=e=>{if(!L.d)return;L.d.title=e.target.value.trim();$('dChips').querySelectorAll('input').forEach(i=>i.checked=i.value===L.d.title);LS.set('tl.live',L)};
 $('dEnd').onclick=()=>{const s=new Date(L.d.t),n=new Date(),d=cleanD({title:L.d.title,partner:L.d.partner,time:hm(s),end:hm(n),min:Math.max(1,Math.min(300,Math.round((n-s)/6e4)))});L.drills.push(d);L.d=null;saveLive();toast(`${d.title}${d.partner?` (${d.partner})`:''} 연습 ${d.min}분을 기록했습니다.`)};
-$('dCancel').onclick=()=>{const o=L.d;L.d=null;saveLive();toast('진행 중인 연습을 지웠습니다.',()=>{L.d=o;saveLive()})};
+$('dCancel').onclick=async()=>{if(!await ask('진행 중인 연습을 취소할까요?','지금 재고 있는 연습 시간이 기록되지 않습니다.','연습 취소'))return;L.d=null;saveLive();toast('진행 중인 연습을 지웠습니다.')};
 $('gStart').onclick=()=>{L.g={t:Date.now(),err:{}};saveLive();$('live').scrollIntoView({block:'start'})};
 $('liveErr').onclick=e=>{const q=e.target.closest('[data-e]');if(!q||!L.g)return;const k=q.dataset.e;L.g.err[k]=Math.max(0,(L.g.err[k]||0)+ +q.dataset.d);saveLive()};
 $('gEnd').onclick=()=>{const s=new Date(L.g.t),n=new Date(),e=Object.keys(L.g.err).length?Object.fromEntries(Object.keys(ERR).map(k=>[k,L.g.err[k]||0])):{};
  L.games.push(cleanG({kind:L.games.at(-1)?.kind||'d',time:hm(s),end:hm(n),min:Math.max(1,Math.min(300,Math.round((n-s)/6e4))),err:e}));L.g=null;saveLive();gOpen('live',L.games.length-1)};
-$('gCancel').onclick=()=>{const o=L.g;L.g=null;saveLive();toast('진행 중인 경기를 지웠습니다.',()=>{L.g=o;saveLive()})};
+$('gCancel').onclick=async()=>{const n=L.g?sum(Object.values(L.g.err)):0;if(!await ask('진행 중인 경기를 취소할까요?',`지금 재고 있는 경기 시간${n?`과 센 범실 ${n}개가`:'이'} 기록되지 않습니다.`,'경기 취소'))return;L.g=null;saveLive();toast('진행 중인 경기를 지웠습니다.')};
 $('liveList').onclick=e=>{const b=e.target.closest('[data-lg]');if(b)gOpen('live',+b.dataset.lg);const d=e.target.closest('[data-ld]');if(d)dOpen('live',+d.dataset.ld)};
 $('tEnd').onclick=()=>{if(L.d)$('dEnd').click();if(L.g)$('gEnd').click();const d=new Date(L.t),n=new Date();fresh({date:ymd(d),time:hm(d),end:hm(n),min:Math.min(720,Math.max(1,Math.round((n-d)/6e4))),type:L.games.length?'m':L.drills.length?(L.drills.every(d=>d.title==='서브')?'v':'p'):'p',games:L.games,drills:L.drills});fromLive=true;dirty=true;if($('gd').open)$('gd').close()};
-$('cancel').onclick=()=>{const o=structuredClone(L);endLive();toast(o.games.length||o.drills?.length?`운동과 경기 ${o.games.length}개, 연습 ${o.drills?.length||0}개를 지웠습니다.`:'운동 시계를 껐습니다.',()=>{L=o;saveLive()})};
+$('cancel').onclick=async()=>{const g=L.games.length,d=L.drills?.length||0;if(!await ask('오늘 운동을 취소할까요?',g||d?`끝난 경기 ${g}개와 연습 ${d}개가 모두 지워지고, 되돌릴 수 없습니다.`:'운동 시계가 꺼지고 지금까지 잰 시간은 기록되지 않습니다.','운동 취소'))return;endLive();toast(g||d?`운동과 경기 ${g}개, 연습 ${d}개를 지웠습니다.`:'운동 시계를 껐습니다.')};
 $('tAdd').onclick=()=>{fromLive=false;fresh()};
 $('plus').onclick=()=>{fromLive=false;fresh()};
 
 // ---- 홈 배경 사진: 최대 4장을 줄여서 이 기기에만 저장하고, 장수에 맞춰 콜라주로 보여 준다
+// 사진마다 칸에 보일 부분을 저장한다: cx, cy = 보이는 가운데(사진 안 비율 0~1), z = 확대(1 = 칸을 꽉 채우는 최소 크기)
 const okU=u=>typeof u==='string'&&u.startsWith('data:image/');
-let bgs=LS.get('tl.bgs');if(!Array.isArray(bgs)){const o=LS.get('tl.bg');bgs=okU(o)?[o]:[]}bgs=bgs.filter(okU).slice(0,4);
-let bp=LS.get('tl.bgpos');if(!['top','center','bottom'].includes(bp))bp='center';
-$('bgPc').innerHTML=chips('bp',{top:'위쪽',center:'가운데',bottom:'아래쪽'},bp);$('bgPc').onchange=e=>{bp=e.target.value;LS.set('tl.bgpos',bp);bgShow()};
+const toP=o=>okU(o)?{u:o,w:0,h:0,cx:.5,cy:.5,z:1}:o&&okU(o.u)?{u:o.u,w:num(o.w)?o.w:0,h:num(o.h)?o.h:0,cx:nn(o.cx,0,1)??.5,cy:nn(o.cy,0,1)??.5,z:nn(o.z,1,4)??1}:null;
+let bgs=LS.get('tl.bgs');if(!Array.isArray(bgs)){const o=LS.get('tl.bg');bgs=okU(o)?[o]:[]}bgs=bgs.map(toP).filter(Boolean).slice(0,4);
 const bgSave=a=>{if(!LS.set('tl.bgs',a))return false;LS.del('tl.bg');bgs=a;return true};
+// 사진을 W×H 칸에 꽉 채워 놓는다. 가장자리가 비지 않도록 가운데 위치를 맞춘다
+function place(img,W,H,o){if(!W||!H||!o.w||!o.h)return;const s=Math.max(W/o.w,H/o.h)*o.z,iw=o.w*s,ih=o.h*s,hx=W/2/iw,hy=H/2/ih;
+ o.cx=Math.min(1-hx,Math.max(hx,o.cx));o.cy=Math.min(1-hy,Math.max(hy,o.cy));
+ Object.assign(img.style,{width:iw+'px',height:ih+'px',left:(W/2-o.cx*iw)+'px',top:(H/2-o.cy*ih)+'px'})}
+function sizeOf(o,cb){if(o.w&&o.h)return cb();const im=new Image();im.onload=()=>{o.w=im.naturalWidth;o.h=im.naturalHeight;bgSave(bgs);cb()};im.src=o.u}
+// 칸 모양: 홈 화면이 숨겨져 있어도 계산할 수 있게 화면 너비로 구한다
+const colH=()=>Math.min(620,Math.max(300,innerWidth*.92)),cellAR=(i,n)=>{const W=innerWidth,H=colH();return n===1?W/H:n===2?(W/2)/H:n===3?(i===0?(W*.6)/H:(W*.4)/(H/2)):(W/2)/(H/2)};
+function layoutCol(){[...$('col').children].forEach((d,i)=>{const r=d.getBoundingClientRect(),img=d.firstChild,o=bgs[i];if(o&&img)sizeOf(o,()=>place(img,r.width,r.height,{...o}))})}
+const roCol=new ResizeObserver(layoutCol);roCol.observe($('col'));
 function bgShow(){
- const h=$('top'),c=$('col'),n=bgs.length;h.classList.toggle('ph',n>0);c.className='col n'+n;c.style.setProperty('--pp','center '+bp);
- c.innerHTML='';bgs.forEach(u=>{const d=document.createElement('div');for(const t of['i','b']){const e=document.createElement(t);e.style.backgroundImage=`url("${u}")`;d.append(e)}c.append(d)});
- $('bgPos').hidden=true;$('bgB').textContent=n?'사진 추가':'사진 고르기';$('bgB').hidden=n>=4;$('bgN').textContent=n?`${n}장 / 최대 4장`:'최대 4장까지 고를 수 있습니다.';
- $('bgList').innerHTML='';bgs.forEach((u,i)=>{const f=document.createElement('div');f.className='th';f.style.backgroundImage=`url("${u}")`;f.innerHTML=`<span class="n">${i+1}</span><button type="button" data-rm="${i}" aria-label="${i+1}번 사진 지우기">지우기</button>${i?`<button type="button" data-up="${i}" aria-label="${i+1}번 사진을 앞으로">앞으로</button>`:''}`;$('bgList').append(f)});
+ const h=$('top'),c=$('col'),n=bgs.length;h.classList.toggle('ph',n>0);c.className='col n'+n;
+ c.innerHTML='';bgs.forEach(o=>{const d=document.createElement('div'),im=new Image();im.src=o.u;im.alt='';d.append(im);c.append(d)});layoutCol();
+ $('bgB').textContent=n?'사진 추가':'사진 고르기';$('bgB').hidden=n>=4;$('bgN').textContent=n?`${n}장 / 최대 4장 · ‘맞추기’로 칸에 보일 부분을 정하세요`:'최대 4장까지 고를 수 있습니다.';
+ $('bgList').innerHTML='';bgs.forEach((o,i)=>{const f=document.createElement('div');f.className='th';f.style.backgroundImage=`url("${o.u}")`;f.style.backgroundPosition=`${Math.round(o.cx*100)}% ${Math.round(o.cy*100)}%`;
+  f.innerHTML=`<span class="n">${i+1}</span><button type="button" data-fit="${i}" aria-label="${i+1}번 사진 맞추기">맞추기</button><button type="button" data-rm="${i}" aria-label="${i+1}번 사진 지우기">지우기</button>${i?`<button type="button" data-up="${i}" aria-label="${i+1}번 사진을 앞으로">앞으로</button>`:''}`;$('bgList').append(f)});
 }
-async function shrink(f){const im=await createImageBitmap(f,{imageOrientation:'from-image'}),k=Math.min(1,1000/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.78)}
+async function shrink(f){const im=await createImageBitmap(f,{imageOrientation:'from-image'}),k=Math.min(1,1200/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);return{u:c.toDataURL('image/jpeg',.78),w:c.width,h:c.height,cx:.5,cy:.5,z:1}}
 $('bgB').onclick=()=>$('bgF').click();
 $('bgF').onchange=async e=>{const fs=[...e.target.files];e.target.value='';if(!fs.length)return;const room=4-bgs.length,use=fs.slice(0,room),a=[...bgs];let bad=0;
  for(const f of use){try{a.push(await shrink(f))}catch{bad++}}
  if(a.length===bgs.length)return toast('이 사진을 읽지 못했습니다. 다른 사진을 골라 주세요.');
- if(!bgSave(a))return toast('사진이 너무 커서 저장하지 못했습니다. 장수를 줄여 주세요.');bgShow();
- toast(fs.length>room?`4장까지만 넣을 수 있어 ${room}장만 추가했습니다.`:bad?`${bad}장은 읽지 못했습니다.`:`사진 ${use.length}장을 추가했습니다.`)};
-$('bgList').onclick=e=>{const r=e.target.closest('[data-rm]'),u=e.target.closest('[data-up]');if(r){const i=+r.dataset.rm,o=[...bgs],a=bgs.filter((_,k)=>k!==i);bgSave(a);bgShow();toast(`${i+1}번 사진을 지웠습니다.`,()=>{bgSave(o);bgShow()})}
- if(u){const i=+u.dataset.up,a=[...bgs];[a[i-1],a[i]]=[a[i],a[i-1]];if(bgSave(a))bgShow()}};
+ const first=bgs.length;if(!bgSave(a))return toast('사진이 너무 커서 저장하지 못했습니다. 장수를 줄여 주세요.');bgShow();
+ toast(fs.length>room?`4장까지만 넣을 수 있어 ${room}장만 추가했습니다.`:bad?`${bad}장은 읽지 못했습니다.`:`사진 ${use.length}장을 추가했습니다. 칸에 보일 부분을 맞춰 주세요.`);peOpen(first)};
+$('bgList').onclick=e=>{const r=e.target.closest('[data-rm]'),u=e.target.closest('[data-up]'),fb=e.target.closest('[data-fit]');
+ if(r){const i=+r.dataset.rm;ask(`${i+1}번 사진을 지울까요?`,'휴대폰 앨범의 원래 사진은 지워지지 않습니다.','지우기').then(ok=>{if(!ok)return;bgSave(bgs.filter((_,k)=>k!==i));bgShow();toast(`${i+1}번 사진을 지웠습니다.`)})}
+ if(u){const i=+u.dataset.up,a=[...bgs];[a[i-1],a[i]]=[a[i],a[i-1]];if(bgSave(a))bgShow()}
+ if(fb)peOpen(+fb.dataset.fit)};
+
+// ---- 사진 맞추기 창: 끌어서 옮기고, 두 손가락이나 막대로 확대한다
+let pe=null;
+function peDraw(){const b=$('peBox');place($('peImg'),b.clientWidth,b.clientHeight,pe.o);$('peZ').value=pe.o.z}
+function peOpen(i){const o=bgs[i];if(!o)return;pe={i,o:{...o},pts:new Map(),d0:null};
+ $('peT').textContent=`${i+1}번 사진 맞추기`;$('peImg').src=o.u;$('pe').showModal();
+ const ar=cellAR(i,bgs.length),maxW=Math.min($('pe').clientWidth-36,720),maxH=innerHeight*.55;let w=maxW,h=w/ar;if(h>maxH){h=maxH;w=h*ar}
+ Object.assign($('peBox').style,{width:w+'px',height:h+'px'});sizeOf(pe.o,peDraw)}
+$('peBox').addEventListener('pointerdown',e=>{if(!pe)return;$('peBox').setPointerCapture(e.pointerId);pe.pts.set(e.pointerId,{x:e.clientX,y:e.clientY});pe.d0=null});
+$('peBox').addEventListener('pointermove',e=>{if(!pe||!pe.pts.has(e.pointerId))return;const p0=pe.pts.get(e.pointerId),o=pe.o,b=$('peBox'),s=Math.max(b.clientWidth/o.w,b.clientHeight/o.h)*o.z;
+ if(pe.pts.size===1){o.cx-=(e.clientX-p0.x)/(o.w*s);o.cy-=(e.clientY-p0.y)/(o.h*s)}
+ pe.pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+ if(pe.pts.size===2){const[a,c]=[...pe.pts.values()],d=Math.hypot(a.x-c.x,a.y-c.y);if(pe.d0)o.z=Math.min(4,Math.max(1,o.z*d/pe.d0));pe.d0=d}
+ peDraw()});
+for(const t of['pointerup','pointercancel'])$('peBox').addEventListener(t,e=>{if(!pe)return;pe.pts.delete(e.pointerId);pe.d0=null});
+$('peBox').addEventListener('wheel',e=>{if(!pe)return;e.preventDefault();pe.o.z=Math.min(4,Math.max(1,pe.o.z*(e.deltaY<0?1.08:.93)));peDraw()},{passive:false});
+$('peZ').oninput=e=>{if(pe){pe.o.z=+e.target.value;peDraw()}};
+$('peR').onclick=()=>{if(pe){Object.assign(pe.o,{cx:.5,cy:.5,z:1});peDraw()}};
+$('peX').onclick=()=>{pe=null;$('pe').close()};
+$('pe').addEventListener('close',()=>{pe=null});
+$('peS').onclick=()=>{if(!pe)return;const i=pe.i,a=[...bgs];a[i]={...pe.o};if(bgSave(a)){bgShow();toast(`${i+1}번 사진을 맞췄습니다.`)}else toast('저장하지 못했습니다.');$('pe').close()};
 bgShow();
 
 // ---- 선수 등록
@@ -650,7 +698,7 @@ $('plF').onsubmit=async e=>{e.preventDefault();const n=$('pl-name').value.trim()
 $('plC').onclick=plReset;
 $('plList').onclick=async e=>{const ed=e.target.closest('[data-pe]'),dl=e.target.closest('[data-pd]');
  if(ed){plEdit=PL.list.find(p=>p.id===ed.dataset.pe);if(!plEdit)return;$('pl-name').value=plEdit.name;$('pl-club').value=plEdit.club;plDraw();$('plT').textContent=`${plEdit.name} 고치기`;$('plS').textContent='저장';$('plC').hidden=false;$('plF').scrollIntoView({block:'center'})}
- if(dl){const old=PL,p=PL.list.find(x=>x.id===dl.dataset.pd);try{await savePL({...PL,list:PL.list.filter(x=>x!==p)});plDraw();toast(`${p.name} 선수를 삭제했습니다. 지난 경기 기록은 그대로 남습니다.`,async()=>{await savePL(old);plDraw()})}catch{toast('삭제하지 못했습니다.')}}};
+ if(dl){const p=PL.list.find(x=>x.id===dl.dataset.pd);if(!p||!await ask(`${p.name} 선수를 삭제할까요?`,'지난 경기와 연습 기록에 적힌 이름은 그대로 남습니다.'))return;try{await savePL({...PL,list:PL.list.filter(x=>x!==p)});plDraw();toast(`${p.name} 선수를 삭제했습니다.`)}catch{toast('삭제하지 못했습니다.')}}};
 
 // ---- 백업
 let dl=null;async function save(name,text,type){try{if(hosted){dl??=await claude.use('downloads');if(!dl)return toast('여기서는 파일을 저장할 수 없습니다.');await dl.save({filename:name,data:new Blob([text],{type})})}else{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}}catch{toast('파일을 저장하지 않았습니다.')}}
@@ -679,6 +727,8 @@ if(!hosted){let armed=history.state?.tennis===1;
  if(!armed)history.replaceState({base:1},'');
  for(const t of['click','pointerup','touchend','keydown'])addEventListener(t,arm,true);
  addEventListener('popstate',()=>{armed=history.state?.tennis===1;
+  if($('cf').open)return askEnd(false);
+  if($('pe').open)return $('pe').close();
   if($('dd').open)return $('dd').close();
   if($('gd').open)return gTry();
   if($('dlg').open)return tryShut();
