@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>테니스 운동 기록</title>
-<meta name="claude:search" content="개인 테니스 운동 기록 앱. 하루 운동의 시작·종료 시각 안에 여러 경기와 연습을 담는다. 경기마다 시간, 파트너와 상대, 점수, 샷별 범실을, 연습마다 서브, 랠리, 발리 같은 제목과 시간을 남긴다. 운동량, 경기와 연습 시간, 연습 항목별 시간, 승률, 상대 전적, 경기 순서별 범실, 범실 추이, 선수 레벨로 계산한 경기 난이도별 승률, 경기 결과로 자동 조정되는 내 레벨을 분석한다. 선수 이름, 소속, 레벨을 등록할 수 있다. 휴대폰용 화면으로 이번 주 운동 시간을 크게 보여 주는 클레이 코트 색 첫 화면(직접 고른 배경 사진 가능)과 하단 탭 메뉴가 있다. 테니스 일지, tennis log.">
+<meta name="claude:search" content="개인 테니스 운동 기록 앱. 하루 운동의 시작·종료 시각 안에 여러 경기와 연습을 담는다. 경기마다 시간, 파트너와 상대, 점수, 샷별 범실을, 연습마다 워밍업, 랠리, 서브 같은 연습 항목, 연습 파트너, 시간을 남긴다. 운동량, 경기와 연습 시간, 연습 항목별 시간, 승률, 상대 전적, 경기 순서별 범실, 범실 추이, 선수 레벨로 계산한 경기 난이도별 승률, 경기 결과로 자동 조정되는 내 레벨을 분석한다. 선수 이름, 소속, 레벨을 등록할 수 있다. 휴대폰용 화면으로 이번 주 운동 시간을 크게 보여 주는 클레이 코트 색 첫 화면(직접 고른 배경 사진 가능)과 하단 탭 메뉴가 있다. 테니스 일지, tennis log.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#b94a25">
 <link rel="manifest" href="./manifest.webmanifest">
@@ -40,6 +40,7 @@ button{cursor:pointer;border:0;background:none;min-height:44px;touch-action:mani
 .cnt{display:grid;grid-template-columns:minmax(0,1fr) 48px 72px 48px;gap:6px;align-items:center;margin-bottom:8px}.cnt .inp,.cnt output{text-align:center;font:700 22px var(--num);padding:6px}.cnt .btn{padding:0;font-size:22px}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#plSum::-webkit-details-marker{display:none}
 </style>
 </head>
 <body>
@@ -47,17 +48,15 @@ button{cursor:pointer;border:0;background:none;min-height:44px;touch-action:mani
 #note{padding-top:env(safe-area-inset-top,0px);background:var(--ball);color:#1d1512;font-size:14px}#note .wrap{display:flex;align-items:center;gap:12px;justify-content:space-between;padding-block:4px}
 #note button{font-weight:700;text-decoration:underline;flex:none}
 .hero{background:var(--clay);color:#fff;padding-top:calc(18px + env(safe-area-inset-top,0px))}
-.hero h1{font-size:18px;font-weight:700}#top{position:relative}.hero .wrap,.go .wrap{position:relative;z-index:1}.col{display:none}
-#top.ph{background:#2a120a;min-height:clamp(380px,100vw,640px);display:flex;flex-direction:column}#top.ph .hero{flex:1;display:flex;flex-direction:column;background:none}#top.ph .hero .wrap{flex:1;display:flex;flex-direction:column;width:100%}#top.ph .big{margin-top:auto}
-#top.ph .col{display:grid;position:absolute;inset:0;gap:3px;grid-template:1fr/1fr}#top.ph::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(20,8,4,.55),rgba(20,8,4,0) 26%,rgba(20,8,4,0) 45%,rgba(20,8,4,.82));pointer-events:none}
-.col div{position:relative;overflow:hidden;background:#1a1a1a}.col i,.col b{position:absolute;inset:0;background:center/cover no-repeat}.col i{inset:-24px;filter:blur(18px) brightness(.65)}.col b{background-size:contain}
+.hero h1{font-size:18px;font-weight:700}#top{position:relative}.col{display:none}
+#top.ph{padding-top:env(safe-area-inset-top,0px);background:#151515}#top.ph .hero{padding-top:14px}
+#top.ph .col{display:grid;gap:3px;grid-template:1fr/1fr;height:clamp(300px,92vw,620px)}
+.col div{position:relative;overflow:hidden;background:#1a1a1a}.col i,.col b{position:absolute;inset:0;background:center/cover no-repeat}.col i{inset:-24px;filter:blur(18px) brightness(.6)}.col b{background-size:contain}
 .go2{background:var(--bg);padding-block:14px;border-bottom:1px solid var(--line)}#top.ph .col.n2{grid-template:1fr/1fr 1fr}#top.ph .col.n3{grid-template:1fr 1fr/3fr 2fr}.col.n3 div:first-child{grid-row:span 2}#top.ph .col.n4{grid-template:1fr 1fr/1fr 1fr}
-#top.ph .go{background:none;border:0;padding-bottom:20px;color:#fff}#top.ph .go .mut,#top.ph #cancel{color:rgba(255,255,255,.85)}#top.ph #clock{text-shadow:0 1px 3px rgba(0,0,0,.6)}
-#top.ph .pill{background:#fff;color:#1d1512}#top.ph .pill.o{background:rgba(255,255,255,.14);color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.75);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}#top.ph .pill .sq{background:#ff7a50}
 #bgList{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.th{aspect-ratio:3/4;border-radius:10px;background:center/cover;position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;padding:4px}
 .th .n{position:absolute;top:4px;left:6px;color:#fff;font-size:20px;text-shadow:0 1px 3px #000}.th button{min-height:36px;border-radius:8px;background:rgba(255,255,255,.92);color:#1d1512;font-size:13px;font-weight:700}
-#top.ph h1,#top.ph .big{text-shadow:0 1px 3px rgba(0,0,0,.6)}
-.big{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-top:10px}
+
+.big{display:flex;align-items:end;justify-content:space-between;gap:12px}
 .big .n{font-size:64px;line-height:.9}.big small{font-size:18px;font-weight:600;margin-left:4px}
 .big p{text-align:right;font-size:15px;line-height:1.4}
 .hero{padding-bottom:22px}
@@ -73,28 +72,30 @@ button{cursor:pointer;border:0;background:none;min-height:44px;touch-action:mani
 <div id="note" hidden><div class="wrap"><span id="noteT"></span><button id="noteB">닫기</button></div></div>
 <main>
 <section id="home">
- <div id="top"><div class="col" id="col" aria-hidden="true"></div><div class="hero"><div class="wrap"><h1>테니스 운동 기록</h1><div class="big"><div><span class="n" id="wkH">0</span><small>시간, 이번 주</small></div><p id="wkG"></p></div></div>
+ <div id="top"><div class="col" id="col" aria-hidden="true"></div><div class="hero"><div class="wrap"><div class="big"><div><span class="n" id="wkH">0</span><small>시간, 이번 주</small></div><p id="wkG"></p></div></div>
 </div>
+ </div>
  <div class="go"><div class="wrap">
   <div class="row" id="goIdle"><button class="pill" id="tStart"><span class="dot"><svg viewBox="0 0 24 24"><path d="M9 6.5l9 5.5-9 5.5z"/></svg></span>운동 시작</button><button class="pill o" id="tAdd">지난 운동 기록</button></div>
   <div id="goRun" hidden><div class="row" style="justify-content:space-between;margin-bottom:10px"><span><span class="mut">운동 중</span> <span id="clock" class="n">0:00:00</span></span><button id="cancel">운동 취소</button></div>
   <div class="row"><button class="pill o" id="tEnd"><span class="sq"></span>운동 끝</button></div></div>
  </div></div>
- </div>
  <div class="go2" id="startBar" hidden><div class="wrap"><div class="row" id="starts"><button class="pill" id="gStart"><span class="dot"><svg viewBox="0 0 24 24"><path d="M9 6.5l9 5.5-9 5.5z"/></svg></span>경기 시작</button><button class="pill" id="dStart"><span class="dot"><svg viewBox="0 0 24 24"><path d="M9 6.5l9 5.5-9 5.5z"/></svg></span>연습 시작</button></div></div></div>
  <div id="live" hidden><div class="wrap">
   <div id="gRun" hidden><div class="row" style="justify-content:space-between;align-items:baseline;margin-bottom:12px"><h2 style="margin:0" id="gTitle">경기 진행 중</h2><span id="gclock" class="n">0:00</span></div>
    <p class="mut" style="margin-bottom:10px">범실이 나올 때마다 + 를 누르세요.</p><div id="liveErr"></div><p id="liveT" style="margin:6px 0 14px;font-weight:700"></p>
    <div class="row"><button class="pill" id="gEnd"><span class="sq"></span>경기 끝</button><button class="pill t" id="gCancel">취소</button></div></div>
   <div id="dRun" hidden><div class="row" style="justify-content:space-between;align-items:baseline;margin-bottom:12px"><h2 style="margin:0">연습 진행 중</h2><span id="dclock" class="n" style="font-size:44px;line-height:1;color:var(--deep)">0:00</span></div>
-   <p class="mut" style="margin-bottom:10px">무엇을 연습하나요?</p><div class="chips" id="dChips"></div><input class="inp" id="dTitle" list="dlD" maxlength="30" placeholder="직접 입력 (예: 크로스 랠리)" aria-label="연습 제목 직접 입력" style="margin:10px 0 14px">
+   <p class="mut" style="margin-bottom:10px">연습 항목</p><div class="chips one" id="dChips"></div><input class="inp" id="dTitle" list="dlD" maxlength="30" placeholder="직접 입력 (예: 크로스 랠리, 로브)" aria-label="연습 제목 직접 입력" style="margin:10px 0 14px"><label class="fl" style="margin-bottom:14px">연습 파트너<input class="inp" id="dPart" list="dlPL2" maxlength="60" placeholder="이름을 쓰거나 목록에서 고르세요"></label><datalist id="dlPL2"></datalist>
    <div class="row"><button class="pill" id="dEnd"><span class="sq"></span>연습 끝</button><button class="pill t" id="dCancel">취소</button></div></div>
   <div id="liveList"></div><datalist id="dlD"></datalist>
  </div></div>
  <div class="wrap" id="homeBody"></div>
 </section>
 <section id="log" hidden><div class="wrap">
- <style>.mon{display:flex;justify-content:space-between;align-items:baseline;margin:26px 0 8px}.mon h2{margin:0}</style>
+ <style>.mg{border-bottom:1px solid var(--line)}.mg>summary,.wg>summary{list-style:none;display:flex;align-items:center;gap:10px;cursor:pointer;min-height:52px}.mg>summary::-webkit-details-marker,.wg>summary::-webkit-details-marker{display:none}
+.mg>summary{padding:14px 0 8px}.mg>summary h2{margin:0;flex:1}.wg{border-top:1px solid var(--line)}.wg>summary{padding:4px 0}.wg>summary b{flex:none}.wg>summary .wsum{margin-left:auto}.wg[open]{padding-bottom:6px}.wg .rec{border-top:1px dashed var(--line)}
+.chev{width:10px;height:10px;border-right:2px solid var(--mut);border-bottom:2px solid var(--mut);transform:rotate(45deg);margin:0 4px 4px 4px;flex:none;transition:transform .15s}details[open]>summary .chev{transform:rotate(-135deg);margin-bottom:-4px}</style>
  <h1 class="top">지난 기록</h1>
  <input class="inp" id="q" type="search" placeholder="상대, 장소, 메모 검색" aria-label="기록 검색" autocomplete="off">
  <div class="chips" id="fType" style="margin-top:12px"></div>
@@ -121,13 +122,13 @@ button{cursor:pointer;border:0;background:none;min-height:44px;touch-action:mani
  <div class="sec"><h2>선수 등록</h2><p class="mut" style="margin-bottom:14px">등록한 선수는 경기 입력에서 고를 수 있고, 레벨로 경기 난이도를 계산합니다. 레벨은 대회 입상 기록으로 정하고, 기록을 모르면 등록된 선수와 비교해 정합니다.</p>
   <label class="fl">내 시작 레벨<select class="inp" id="myLv"></select></label><p class="mut" style="margin:6px 0 10px">처음 한 번만 정하면, 그 뒤에는 레벨이 기록된 상대와의 경기 결과로 내 레벨이 자동으로 조정됩니다. 다른 선수의 레벨은 등록한 값 그대로입니다.</p>
   <div id="myR" style="margin-bottom:18px"></div>
-  <div id="plList"></div>
+  <details id="plBox" style="border-top:1px solid var(--line);border-bottom:1px solid var(--line)"><summary id="plSum" style="font-weight:700;min-height:52px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;list-style:none"></summary><div id="plList" style="padding-bottom:8px"></div></details>
   <form id="plF" autocomplete="off" novalidate style="margin-top:16px;padding:16px;border-radius:14px;background:var(--soft)"><h3 id="plT" style="font-size:17px;margin-bottom:10px">선수 추가</h3><div class="g2"><label>이름<input class="inp" id="pl-name" maxlength="40" list="dlPast"></label><label>소속<input class="inp" id="pl-club" maxlength="40" list="dlClub"></label></div><label class="fl" style="margin-top:12px">레벨<select class="inp" id="pl-lv"></select></label><p id="plE" role="alert" style="color:var(--clay2);font-weight:700;margin-top:8px"></p><div class="row" style="margin-top:8px"><button class="btn" id="plS">추가</button><button type="button" class="btn sub" id="plC" hidden>취소</button></div><datalist id="dlPast"></datalist><datalist id="dlClub"></datalist></form>
   <details style="margin-top:16px"><summary style="font-weight:700;min-height:44px;display:flex;align-items:center;cursor:pointer">레벨과 난이도 기준 보기</summary><div id="lvGuide"></div></details></div>
  <div class="sec"><h2>백업과 옮기기</h2><p class="mut" id="where" style="margin-bottom:14px"></p><div class="row"><button class="btn" id="exJ">백업 파일 저장</button><button class="btn sub" id="exC">엑셀용 CSV 저장</button><button class="btn sub" id="imB">백업 불러오기</button><input type="file" id="imF" accept=".json,application/json" hidden></div><p class="mut" style="margin-top:12px">불러오면 기존 기록에 합쳐집니다. 같은 기록은 백업 파일의 내용으로 바뀝니다. CSV는 경기 하나가 한 줄입니다.</p></div>
- <div class="sec"><h2>홈 배경 사진</h2><p class="mut" style="margin-bottom:12px">휴대폰에 있는 사진을 4장까지 골라 홈 화면 위쪽에 콜라주로 보여 줍니다. 사진은 잘리지 않고 전체가 보이며, 남는 칸은 같은 사진을 흐리게 채웁니다. 장수에 맞춰 칸이 나뉘고, ‘앞으로’로 순서를 바꿀 수 있습니다. 사진은 이 기기에만 저장되고 백업 파일에는 들어가지 않습니다.</p><div id="bgList"></div><p class="mut" id="bgN" style="margin:10px 0"></p><div class="row"><button class="btn" id="bgB">사진 고르기</button><input type="file" id="bgF" accept="image/*" multiple hidden></div><div id="bgPos" hidden style="margin-top:14px"><p class="mut" style="margin-bottom:8px">사진에서 보여 줄 부분</p><div class="chips" id="bgPc"></div></div></div>
+ <div class="sec"><h2>홈 배경 사진</h2><p class="mut" style="margin-bottom:12px">휴대폰에 있는 사진을 4장까지 골라 홈 화면 맨 위에 콜라주로 보여 줍니다. 사진 위에는 글자나 버튼을 겹치지 않습니다. 사진은 잘리지 않고 전체가 보이며, 남는 칸은 같은 사진을 흐리게 채웁니다. 장수에 맞춰 칸이 나뉘고, ‘앞으로’로 순서를 바꿀 수 있습니다. 사진은 이 기기에만 저장되고 백업 파일에는 들어가지 않습니다.</p><div id="bgList"></div><p class="mut" id="bgN" style="margin:10px 0"></p><div class="row"><button class="btn" id="bgB">사진 고르기</button><input type="file" id="bgF" accept="image/*" multiple hidden></div><div id="bgPos" hidden style="margin-top:14px"><p class="mut" style="margin-bottom:8px">사진에서 보여 줄 부분</p><div class="chips" id="bgPc"></div></div></div>
  <div class="sec"><h2>예시로 둘러보기</h2><p class="mut" style="margin-bottom:12px">가상의 기록으로 분석 화면을 미리 봅니다. 내 기록에는 저장되지 않습니다.</p><button class="btn sub" id="demoB">예시 보기</button></div>
- <div class="sec"><p class="mut">앱 버전 17 (2026년 12월 25일)</p></div>
+ <div class="sec"><p class="mut">앱 버전 18 (2026년 12월 25일)</p></div>
  <div class="sec" id="inst" hidden><h2>휴대폰에 설치</h2><button class="btn" id="instB" hidden style="margin-bottom:12px">앱 설치</button><p>아이폰은 Safari의 공유 버튼에서 ‘홈 화면에 추가’, 안드로이드는 Chrome 메뉴에서 ‘홈 화면에 추가’를 누르세요.</p></div>
 </div></section>
 </main>
@@ -151,7 +152,7 @@ form input[type=date],form input[type=time]{appearance:none;-webkit-appearance:n
 .ask{background:var(--ball);color:#1d1512;padding:12px 0}
 .df{padding:18px 0 calc(28px + var(--sb));display:flex;gap:10px}.df .btn{min-height:54px}.df .btn:last-child{flex:1}
 .gr{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:10px;width:100%;text-align:left;padding:12px 0;border-top:1px solid var(--line);align-items:center}.gr:first-child{border:0}.gr .n{font-size:22px}.pls{display:grid;gap:12px}.pi{display:block;font-size:13px;margin-top:4px;min-height:1em}
-.tag.dfc{font-weight:600;border:0}.tag.d0{background:#8a1c0b;color:#fff}.tag.d1{background:light-dark(#f4c9b8,#6e2c18);color:light-dark(#6a1d0a,#ffd9c9)}.tag.d2{background:var(--soft);color:var(--ink)}.tag.d3{background:light-dark(#d6ebe3,#20463a);color:light-dark(#14463a,#bfe8d9)}.tag.d4{background:var(--deep);color:var(--on)}.gr>span>.mut{display:block}
+.tag.dfc{font-weight:600;border:0}.tag.d0{background:#8a1c0b;color:#fff}.tag.d1{background:light-dark(#f4c9b8,#6e2c18);color:light-dark(#6a1d0a,#ffd9c9)}.tag.d2{background:var(--soft);color:var(--ink)}.tag.d3{background:light-dark(#d6ebe3,#20463a);color:light-dark(#14463a,#bfe8d9)}.tag.d4{background:var(--deep);color:var(--on)}.gr>span>.mut{display:block}#live .chips span{background:var(--bg);box-shadow:inset 0 0 0 1px var(--line)}#live .chips input:checked+span{box-shadow:none}.chips.one{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}.chips.one span{padding:0 2px;min-width:0;font-size:14px;white-space:nowrap;letter-spacing:-.02em}
 </style>
 <nav><div class="wrap">
 <button data-go="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9H3z"/></svg>홈</button>
@@ -197,7 +198,8 @@ form input[type=date],form input[type=time]{appearance:none;-webkit-appearance:n
 <dialog id="dd" aria-labelledby="ddT"><form id="df" autocomplete="off" novalidate>
 <div class="dh"><div class="wrap"><h2 id="ddT">연습</h2><button type="button" id="ddX" style="font-weight:700;padding:0 4px">닫기</button></div></div>
 <div class="wrap">
-<fieldset><legend>무엇을 연습했나요</legend><div class="chips" id="dkChips"></div><input class="inp" name="title" id="d-title" list="dlD2" maxlength="30" placeholder="직접 입력 (예: 크로스 랠리)" aria-label="연습 제목 직접 입력" style="margin-top:10px"><datalist id="dlD2"></datalist></fieldset>
+<fieldset><legend>연습 항목</legend><div class="chips one" id="dkChips"></div><input class="inp" name="title" id="d-title" list="dlD2" maxlength="30" placeholder="직접 입력 (예: 크로스 랠리, 로브)" aria-label="연습 제목 직접 입력" style="margin-top:10px"><datalist id="dlD2"></datalist></fieldset>
+<fieldset><legend>연습 파트너</legend><input class="inp" name="partner" id="d-partner" list="dlPL3" maxlength="60" placeholder="이름을 쓰거나 목록에서 고르세요" aria-label="연습 파트너"><datalist id="dlPL3"></datalist></fieldset>
 <fieldset><legend>연습 시간</legend><div class="g2"><label>시작 시각<input class="inp" type="time" name="time" id="d-time"></label><label>종료 시각<input class="inp" type="time" name="end" id="d-end"></label></div>
 <label class="fl" style="margin-top:12px">연습 시간(분)<input class="inp" type="number" inputmode="numeric" min="1" max="300" name="min" id="d-min"></label></fieldset>
 <fieldset style="border:0"><legend>메모</legend><input class="inp" name="memo" id="d-memo" maxlength="200" placeholder="예: 토스 높이 맞추기"></fieldset>
@@ -207,7 +209,7 @@ form input[type=date],form input[type=time]{appearance:none;-webkit-appearance:n
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const DRILL=['서브','리턴','랠리','포핸드','백핸드','발리','스매시','풋워크'],TYPES={m:'경기',p:'연습',l:'레슨',v:'서브 연습'},KIND={s:'단식',d:'복식'},SURF={h:'하드',c:'클레이',a:'인조잔디',i:'실내'},RES={W:'승',L:'패',D:'무승부'};
+const DRILL=['워밍업','랠리','서브','리턴','발리','스매시'],TYPES={m:'경기',p:'연습',l:'레슨',v:'서브 연습'},KIND={s:'단식',d:'복식'},SURF={h:'하드',c:'클레이',a:'인조잔디',i:'실내'},RES={W:'승',L:'패',D:'무승부'};
 const SHOTS={fh:'포핸드',bh:'백핸드',sv:'서브',rt:'리턴',vo:'발리',ft:'풋워크'},PAIN=['팔꿈치','어깨','손목','허리','무릎','발목'],NUMS={srv:'첫 서브 성공률(%)',ace:'에이스'},ERR={sv:'서브',rt:'리턴',fh:'포핸드',bh:'백핸드',vo:'발리',sm:'스매시'};
 const LV={1:'테린이',2:'지역 신인부(비입상)',3:'지역 신인부(입상)',4:'전국 신인부(비입상)',5:'전국 신인부(입상)',6:'오픈부(비입상)',7:'오픈부(입상)',8:'코치'};
 const LVD={1:'테니스를 시작한 지 얼마 안 됐거나 레슨 위주이고 대회 경험이 없음',2:'지역(시·군·구) 대회 신인부에 나가 봤지만 입상은 없음',3:'지역 대회 신인부 입상 경험이 있음',4:'전국 대회 신인부에 나가 봤지만 입상은 없음',5:'전국 대회 신인부 입상 경험이 있음',6:'오픈부에 나가 봤지만 입상은 없음',7:'오픈부 입상 경험이 있음',8:'레슨 코치이거나 선수 출신'};
@@ -233,7 +235,7 @@ function cleanG(g){
  // 세트는 {a,b} 객체로 둔다: 중첩 배열을 못 담는 저장소가 있다
  sets:(Array.isArray(g.sets)?g.sets:[]).filter(x=>x&&nn(x.a,0,99)!==null&&nn(x.b,0,99)!==null).slice(0,3).map(x=>({a:x.a,b:x.b})),res:RES[g.res]?g.res:'',srv:nn(g.srv,0,100),ace:nn(g.ace,0,200),ue:Object.keys(err).length?null:nn(g.ue,0,400),err};
 }
-function cleanD(d){if(!d||typeof d!=='object')return null;return{title:str(d.title,30).trim()||'연습',time:T5(d.time),end:T5(d.end),min:nn(d.min,1,300),memo:str(d.memo,200)}}
+function cleanD(d){if(!d||typeof d!=='object')return null;return{title:str(d.title,30).trim()||'연습',time:T5(d.time),end:T5(d.end),min:nn(d.min,1,300),partner:str(d.partner,60).trim(),memo:str(d.memo,200)}}
 function clean(o){
  if(!o||typeof o!=='object'||!/^\d{4}-\d\d-\d\d$/.test(o.date)||ymd(dt(o.date))!==o.date)return null;
  const min=nn(o.min,1,720);let type=o.type,games=Array.isArray(o.games)?o.games:[];
@@ -288,6 +290,8 @@ function myRating(a=recs,base=PL.me){if(!base)return null;let r=base,n=0;const h
 const myNow=()=>{const m=myRating();return m?Math.round(m.r*10)/10:PL.me};
 const gNew=a=>[...a].sort((x,y)=>y.date.localeCompare(x.date)||y.at-x.at||y.n-x.n);
 const opps=g=>[g.opp,g.opp2].filter(Boolean),vs=g=>opps(g).length?'vs '+opps(g).join('·'):'';
+// 목록 표시: 복식은 '파트너 vs 상대1·상대2', 단식은 'vs 상대'
+const mt=g=>g.partner&&opps(g).length?g.partner+' vs '+opps(g).join('·'):g.partner?g.partner+' vs ?':vs(g)||KIND[g.kind];
 // 난이도 = 상대 레벨 평균 − 우리 편 레벨 평균. 레벨을 모르는 사람이 있으면 계산하지 않는다
 const diff=g=>{const l=g.lv||{};if(g.kind==='s')return l.me&&l.o?l.o-l.me:null;return l.me&&l.p&&l.o&&l.o2?(l.o+l.o2)/2-(l.me+l.p)/2:null};
 const dTag=g=>{const d=diff(g);return d===null?'':`<span class="tag dfc d${DIFF.findIndex(x=>d>=x[0])}">${dLab(d)}</span>`};
@@ -314,17 +318,33 @@ function home(){
  }
  $('homeBody').innerHTML=h;live();
 }
-function found(){const q=$('q').value.trim().toLowerCase();return byNew(data()).filter(r=>(!ft||r.type===ft)&&(!q||[r.place,r.memo,TYPES[r.type],SURF[r.surface],...r.games.flatMap(g=>[g.opp,g.opp2,g.partner]),...r.drills.map(d=>d.title)].join(' ').toLowerCase().includes(q)))}
+// 지난 기록 거르기: 경기나 연습이 하나라도 들어 있는 운동은 그쪽에도 나온다
+const ftOk=r=>ft==='m'?r.type==='m'||r.games.length>0:ft==='p'?r.type==='p'||r.type==='v'||r.drills.length>0:r.type===ft;
+function found(){const q=$('q').value.trim().toLowerCase();return byNew(data()).filter(r=>(!ft||ftOk(r))&&(!q||[r.place,r.memo,TYPES[r.type],SURF[r.surface],...r.games.flatMap(g=>[g.opp,g.opp2,g.partner]),...r.drills.flatMap(d=>[d.title,d.partner])].join(' ').toLowerCase().includes(q)))}
+// 지난 기록: 월 → 주로 접고 펼친다. 처음에는 가장 최근 달과 주만 펼친다
+const openK=new Set();let openInit=false;
+const wkLabel=(m,mk)=>{const a=dt(m),b=add(a,6),f=mon(dt(mk+'-01')),n=1+Math.round((a-f)/6048e5),s=x=>`${x.getMonth()+1}/${x.getDate()}`;return{n,t:`${s(a)} ~ ${s(b)}`}};
 function log(){
- const a=found();let h='',c='';
- for(const r of a.slice(0,shown)){const k=r.date.slice(0,7);if(k!==c){c=k;const g=a.filter(x=>x.date.startsWith(k));h+=`<div class="mon"><h2>${+k.slice(0,4)}년 ${+k.slice(5)}월</h2><span class="mut">${g.length}회, ${hr(sum(g.map(x=>x.min)))}</span></div>`}h+=recRow(r)}
- if(a.length>shown)h+=`<button class="btn sub" id="more" style="width:100%;margin-top:14px">더 보기</button>`;
- $('list').innerHTML=h||`<p style="padding:32px 0">${data().length?'조건에 맞는 기록이 없습니다.':'아직 기록이 없습니다. 아래 + 버튼으로 추가하세요.'}</p>`;
+ const a=found(),q=$('q').value.trim()!==''||ft!=='';
+ if(!a.length){$('list').innerHTML=`<p style="padding:32px 0">${data().length?'조건에 맞는 기록이 없습니다.':'아직 기록이 없습니다. 아래 + 버튼으로 추가하세요.'}</p>`;return}
+ if(!openInit){openK.add('m'+a[0].date.slice(0,7));openK.add('w'+ymd(mon(dt(a[0].date))));openInit=true}
+ const M=new Map();a.forEach(r=>{const mk=r.date.slice(0,7),wk=ymd(mon(dt(r.date)));if(!M.has(mk))M.set(mk,new Map());const W=M.get(mk);if(!W.has(wk))W.set(wk,[]);W.get(wk).push(r)});
+ const sm=g=>`${g.length}회 · ${hr(sum(g.map(x=>x.min)))}`;let h='';
+ for(const[mk,W]of M){const all=[...W.values()].flat(),mo=q||openK.has('m'+mk);
+  h+=`<details class="mg" data-k="m${mk}"${mo?' open':''}><summary><h2>${+mk.slice(0,4)}년 ${+mk.slice(5)}월</h2><span class="mut">${sm(all)}</span><span class="chev" aria-hidden="true"></span></summary>`;
+  for(const[wk,g]of W){const L=wkLabel(wk,mk),wo=q||openK.has('w'+wk);
+   h+=`<details class="wg" data-k="w${wk}"${wo?' open':''}><summary><b>${L.n}주차</b><span class="mut">${L.t}</span><span class="mut wsum">${sm(g)}</span><span class="chev" aria-hidden="true"></span></summary>${mo&&wo?g.map(recRow).join(''):''}</details>`}
+  h+='</details>'}
+ $('list').innerHTML=h;
 }
+// 펼칠 때 그 주의 기록을 그린다 (닫힌 주는 그리지 않아 가볍다)
+$('list').addEventListener('toggle',e=>{const d=e.target;if(!d.matches?.('details[data-k]'))return;const k=d.dataset.k;
+ // 그릴 때 열린 상태로 만든 것에도 toggle이 오므로, 사용자가 바꾼 경우만 처리한다. 검색 중에는 모두 펼친 채로 둔다
+ if($('q').value.trim()||ft||d.open===openK.has(k))return;d.open?openK.add(k):openK.delete(k);if(d.open)log()},true);
 // 경기와 연습 하나가 한 줄. 둘 다 없는 운동은 운동만 한 줄
 const rows=a=>byNew(a).flatMap(r=>{const base={날짜:r.date,'운동 시작':r.time,'운동 종료':r.end,'운동 분':r.min,종류:TYPES[r.type],코트:SURF[r.surface]||'',장소:r.place},tail={...Object.fromEntries(Object.entries(SHOTS).map(([k,t])=>[t+' 평가',r.shots[k]??''])),컨디션:r.cond??'',힘든정도:r.rpe??'',불편부위:r.pain.join(' '),메모:r.memo};
  const it=[...r.games.map((g,i)=>({g,i})),...r.drills.map((d,i)=>({d,i}))];if(!it.length)it.push({});
- return it.map(({g,d,i})=>({...base,구분:g?'경기':d?'연습':'',번호:g||d?i+1:'','연습 제목':d?.title||'','연습 메모':d?.memo||'',시작:(g||d)?.time||'',종료:(g||d)?.end||'',분:(g||d)?.min??'',단복식:g?KIND[g.kind]:'',파트너:g?.partner||'',상대:g?.opp||'',상대2:g?.opp2||'','내 레벨':g?.lv?.me??'','파트너 레벨':g?.lv?.p??'','상대 레벨':g?.lv?.o??'','상대2 레벨':g?.lv?.o2??'',난이도:g?dLab(diff(g)):'',점수:g?score(g):'',결과:RES[g?.res]||'','첫서브%':g?.srv??'',에이스:g?.ace??'',...Object.fromEntries(Object.entries(ERR).map(([k,t])=>[t+' 범실',g?.err[k]??''])),범실합계:g?errN(g)??'':'',...tail}))});
+ return it.map(({g,d,i})=>({...base,구분:g?'경기':d?'연습':'',번호:g||d?i+1:'','연습 제목':d?.title||'','연습 파트너':d?.partner||'','연습 메모':d?.memo||'',시작:(g||d)?.time||'',종료:(g||d)?.end||'',분:(g||d)?.min??'',단복식:g?KIND[g.kind]:'',파트너:g?.partner||'',상대:g?.opp||'',상대2:g?.opp2||'','내 레벨':g?.lv?.me??'','파트너 레벨':g?.lv?.p??'','상대 레벨':g?.lv?.o??'','상대2 레벨':g?.lv?.o2??'',난이도:g?dLab(diff(g)):'',점수:g?score(g):'',결과:RES[g?.res]||'','첫서브%':g?.srv??'',에이스:g?.ace??'',...Object.fromEntries(Object.entries(ERR).map(([k,t])=>[t+' 범실',g?.err[k]??''])),범실합계:g?errN(g)??'':'',...tail}))});
 addEventListener('claude:export',e=>e.detail.setRows('#list',rows(data())));
 
 // ---- 분석
@@ -377,6 +397,8 @@ function stat(){
  h+=`<div class="sec"><h2>${per==='28'||per==='91'?'주별':'월별'} 운동 시간 나눠 보기</h2><div class="lg"><span><i style="background:var(--clay2)"></i>경기</span><span><i style="background:var(--deep)"></i>연습</span><span><i style="background:var(--clayL)"></i>그 밖의 시간</span></div><p id="rd" style="margin-bottom:12px"></p><div class="bars">${bars.map((x,i)=>`<button data-b="${i}" aria-label="${x.t} 운동 ${hr(x.all)}, 경기 ${hr(x.g)}, 연습 ${hr(x.d)}" aria-pressed="${i===pick}"><i style="height:${x.all/mx*100}%"><b class="d" style="height:${x.all?x.d/x.all*100:0}%"></b><b style="height:${x.all?x.g/x.all*100:0}%"></b></i></button>`).join('')}</div><div class="ax"><span>${B[0].t}</span><span>${B.length>1?B.at(-1).t:''}</span></div>${per==='all'&&B.length===24?'<p class="mut">막대는 최근 24개월입니다.</p>':''}</div>`;
  const DT={};DR.forEach(d=>{const o=DT[d.title]??={n:0,m:0};o.n++;o.m+=d.min||0});const dl=Object.entries(DT).sort((a,b)=>b[1].m-a[1].m||b[1].n-a[1].n),dmx=Math.max(...dl.map(x=>x[1].m),1);
  if(dl.length)h+=`<div class="sec"><h2>연습 항목별 시간</h2>${dl.map(([t,o])=>`<div class="hb w"><span>${esc(t)}</span><span class="t"><i style="width:${o.m/dmx*100}%"></i></span><em><b class="n">${o.m?hr(o.m):'시간 없음'}</b> ${o.n}회</em></div>`).join('')}</div>`;
+ const DPm={};DR.filter(d=>d.partner).forEach(d=>{const o=DPm[d.partner]??={n:0,m:0};o.n++;o.m+=d.min||0});const dp=Object.entries(DPm).sort((a,b)=>b[1].m-a[1].m||b[1].n-a[1].n).slice(0,8),dpx=Math.max(...dp.map(x=>x[1].m),1);
+ if(dp.length)h+=`<div class="sec"><h2>연습 파트너별 시간</h2>${dp.map(([t,o])=>`<div class="hb w"><span>${esc(t)}</span><span class="t"><i style="width:${o.m/dpx*100}%"></i></span><em><b class="n">${o.m?hr(o.m):'시간 없음'}</b> ${o.n}회</em></div>`).join('')}</div>`;
  const EM=G.filter(g=>errN(g)!==null);
  if(EM.length){const ea=Object.keys(ERR).map(k=>{const v=EM.map(g=>g.err[k]).filter(num);return{k,n:v.length,v:avg(v)}}).filter(x=>x.n),emx=Math.max(...ea.map(x=>x.v),1),wm=EM.filter(g=>g.min),per10=wm.length?sum(wm.map(errN))/sum(wm.map(g=>g.min))*10:null;
   h+=`<div class="sec"><h2>샷별 경기당 평균 범실</h2><p class="mut" style="margin-bottom:6px">${EM.length}경기 기준이며, 서브는 더블폴트입니다.${per10!==null?` 경기 10분당 범실은 ${per10.toFixed(1)}개입니다.`:''}</p>${ea.sort((a,b)=>b.v-a.v).map(x=>hb(ERR[x.k],x.v/emx*100,x.v.toFixed(1),'개')).join('')}</div>`;
@@ -415,7 +437,7 @@ const ro=new ResizeObserver(()=>trend(sel));
 
 function sett(){plDraw();$('demoB').textContent=demo?'예시 끄기':'예시 보기';$('where').textContent=mode==='local'?'기록은 이 기기의 브라우저에만 저장됩니다. 브라우저 데이터를 지우면 함께 사라지니 가끔 백업해 두세요.':'기록은 내 Claude 계정의 이 페이지에 저장되며, 다른 기기에서 열어도 이어집니다.'}
 function draw(){for(const s of['home','log','stat','set'])$(s).hidden=s!==tab;document.querySelectorAll('[data-go]').forEach(b=>b.dataset.go===tab?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));({home,log,stat,set:sett})[tab]()}
-function go(t){tab=t;pick=-1;shown=60;draw();scrollTo(0,0)}
+function go(t){if(t==='set')$('plBox').open=false;tab=t;pick=-1;shown=60;draw();scrollTo(0,0)}
 
 // ---- 예시 기록 (저장하지 않음)
 function mkDemo(){
@@ -426,7 +448,7 @@ function mkDemo(){
    games.push({kind:i%4===1?'s':'d',time:gt,end:plus(gt,d),min:d,opp:op[(i+n)%6],opp2:i%4===1?'':op[(i+n+1)%6],partner:i%4===1?'':op[(i+n+3)%6],lv:{me:3,o:[3,4,2,3,4,2][(i+n)%6],o2:[3,4,2,3,4,2][(i+n+1)%6],p:[3,4,2,3,4,2][(i+n+3)%6]},sets:w?[{a:6,b:3+Math.floor(R()*2)}]:[{a:3+Math.floor(R()*2),b:6}],res:w?'W':'L',srv:Math.round(48+t*12+R()*9-f*2),ace:Math.floor(R()*3),
    err:{sv:Math.floor(R()*3)+(w?0:1)+(f?1:0),rt:Math.floor(R()*3)+1,fh:Math.floor(R()*3)+(w?1:2)+f,bh:Math.round(6-t*3+R()*2),vo:Math.floor(R()*3),sm:Math.floor(R()*2)}})}
   const drills=ty==='m'?[{title:'랠리',time:st,end:plus(st,15),min:15}]:ty==='v'?[{title:'서브',time:st,end:plus(st,40),min:40}]:[];
-  if(ty==='p'||ty==='l'){let c2=tm(st);[['랠리','포핸드','발리'],['서브','리턴','스매시'],['백핸드','풋워크','발리']][i%3].forEach(t=>{const d=20+Math.floor(R()*15);drills.push({title:t,time:plus('00:00',c2),end:plus('00:00',c2+d),min:d});c2+=d+5})}
+  if(ty==='p'||ty==='l'){let c2=tm(st);[['워밍업','랠리','발리'],['워밍업','서브','리턴'],['랠리','발리','스매시']][i%3].forEach(t=>{const d=20+Math.floor(R()*15);drills.push({title:t,partner:op[(i+c2)%6],time:plus('00:00',c2),end:plus('00:00',c2+d),min:d});c2+=d+5})}
   const mn=ty==='m'?c-tm(st)+10:drills.length?sum(drills.map(d=>d.min+5)):60;
   a.push(clean({id:'demo'+i,date:ymd(add(new Date(),-g)),time:st,end:plus(st,mn),min:mn,type:ty,surface:['h','c','a','i'][i%5%4],place:pl[i%3],games,drills,shots:sh,cond:1+Math.floor(R()*5),rpe:2+Math.floor(R()*4),pain:i%11===3?['팔꿈치']:[],memo:i%3?'':memo[i/3%4],at:1e12-i}))}
  return a;
@@ -444,7 +466,7 @@ const vis=()=>{};
 const val=(EL,k)=>EL[k].value===''?null:Number(EL[k].value);
 function gList(){
  const g=S.games;$('gLeg').textContent=`경기 ${g.length}개`;
- $('gList').innerHTML=g.map((x,i)=>`<button type="button" class="gr" data-g="${i}"><span class="n">${i+1}</span><span><b>${esc(vs(x)||KIND[x.kind])}${x.partner?` <span class="mut">파트너 ${esc(x.partner)}</span>`:''} ${dTag(x)}</b><span class="mut">${esc([x.time&&x.end?x.time+'–'+x.end:x.min?x.min+'분':'시간 없음',score(x),errN(x)!==null?'범실 '+errN(x)+'개':''].filter(Boolean).join(' · '))}</span></span><span>${x.res?`<span class="tag ${x.res}">${RES[x.res]}</span>`:''}</span></button>`).join('')||'<p class="mut">아직 경기가 없습니다.</p>';
+ $('gList').innerHTML=g.map((x,i)=>`<button type="button" class="gr" data-g="${i}"><span class="n">${i+1}</span><span><b>${esc(mt(x))} ${dTag(x)}</b><span class="mut">${esc([x.time&&x.end?x.time+'–'+x.end:x.min?x.min+'분':'시간 없음',score(x),errN(x)!==null?'범실 '+errN(x)+'개':''].filter(Boolean).join(' · '))}</span></span><span>${x.res?`<span class="tag ${x.res}">${RES[x.res]}</span>`:''}</span></button>`).join('')||'<p class="mut">아직 경기가 없습니다.</p>';
  dList();const gm=gMin(S),q=wl(g);$('gSum').textContent=g.length?`${q.n?`${q.w}승 ${q.l}패 · `:''}경기 시간 합계 ${gm?hr(gm):'기록 없음'}${val(E,'min')?` / 운동 ${hr(val(E,'min'))}`:''}`:'';
 }
 function fill(r){F.reset();for(const k of['date','time','end','min','place','memo'])E[k].value=r[k]??'';for(const k of['type','surface','cond','rpe'])E[k].value=r[k]??'';for(const k in SHOTS)E['sh_'+k].value=r.shots?.[k]??'';F.querySelectorAll('[name=pain]').forEach(p=>p.checked=(r.pain||[]).includes(p.value));S={games:(r.games||[]).map(g=>structuredClone(g)),drills:(r.drills||[]).map(d=>({...d}))};vis();gList()}
@@ -456,7 +478,9 @@ function open(r,id=null,d=false){
  $('dlP').innerHTML=[...new Set(byNew(recs).map(x=>x.place).filter(Boolean))].slice(0,30).map(x=>`<option value="${esc(x)}">`).join('');
  fill(r);if(!$('dlg').open)$('dlg').showModal();$('dlg').scrollTop=0;
 }
-function fresh(x={}){const l=byNew(recs)[0];open({type:l?.type||'m',surface:l?.surface,place:l?.place,...x});if(!x.date)E.date.value=today()}
+// 새 기록의 기본 코트와 장소. 기록 창에서 바꿀 수 있다
+const DEF={surface:'h',place:'모덕(진주)'};
+function fresh(x={}){const l=byNew(recs)[0];open({type:l?.type||'m',surface:DEF.surface,place:DEF.place,...x});if(!x.date)E.date.value=today()}
 const shut=()=>{dirty=false;$('dlg').close()},tryShut=()=>{if(dirty){$('ask').hidden=false;$('dlg').scrollTop=0;$('askN').focus()}else shut()};
 $('dX').onclick=tryShut;$('askY').onclick=shut;$('askN').onclick=()=>$('ask').hidden=true;$('dlg').addEventListener('cancel',e=>{e.preventDefault();tryShut()});
 // 선택한 평가를 다시 누르면 해제
@@ -500,6 +524,8 @@ function gOpen(where,i){
 }
 const gvis=()=>{const d=GE.kind.value==='d';GF.querySelectorAll('.dbl').forEach(x=>x.hidden=!d);$('oppL').textContent=d?'상대 1':'상대';gInfo()};
 const pOf=n=>PL.list.find(p=>p.name===n);
+function plOpts(){const reg=new Set(PL.list.map(p=>p.name)),past=[...new Set([...recs.flatMap(r=>[...r.games.flatMap(x=>[x.partner,...opps(x)]),...r.drills.map(d=>d.partner)]),...L.drills.map(d=>d.partner)].filter(n=>n&&!reg.has(n)))].slice(0,30);
+ return[...[...PL.list].sort((a,b)=>a.name.localeCompare(b.name,'ko')).map(p=>`<option value="${esc(p.name)}" label="${esc([p.club,p.lv?'Lv'+p.lv+' '+LV[p.lv]:''].filter(Boolean).join(' · '))}">`),...past.map(n=>`<option value="${esc(n)}" label="등록 안 됨">`)].join('')}
 // 경기 당시 레벨을 기록에 함께 남긴다: 나중에 레벨을 바꿔도 지난 경기 난이도는 그대로
 function lvSnap(){const o=gctx?.old,keep=(k,f)=>o&&o[f]===GE[f].value.trim()&&o.lv?.[k]?o.lv[k]:pOf(GE[f].value.trim())?.lv;const d=GE.kind.value==='d',l={me:o?.lv?.me||myNow(),o:keep('o','opp')};if(d){l.p=keep('p','partner');l.o2=keep('o2','opp2')}return Object.fromEntries(Object.entries(l).filter(x=>x[1]))}
 function gInfo(){for(const f of['partner','opp','opp2']){const n=GE[f].value.trim(),p=pOf(n);$('pi-'+f).textContent=!n?'':p?[p.club,p.lv?`Lv${p.lv} ${LV[p.lv]}`:'레벨 없음'].filter(Boolean).join(' · '):'등록하지 않은 선수, 레벨 없음'}
@@ -525,21 +551,21 @@ $('gDel').onclick=()=>{const arr=gArr(),i=gctx.i,g=arr[i];arr.splice(i,1);if(gct
 const DF=$('df'),DE=DF.elements;let dctx=null;
 const dArr=()=>dctx.where==='live'?L.drills:S.drills;
 function dList(){const d=S.drills;$('dLeg').textContent=`연습 ${d.length}개`;
- $('dList').innerHTML=d.map((x,i)=>`<button type="button" class="gr" data-dr="${i}"><span class="n">${i+1}</span><span><b>${esc(x.title)}</b><span class="mut">${esc([x.time&&x.end?x.time+'–'+x.end:'',x.min?x.min+'분':'시간 없음',x.memo].filter(Boolean).join(' · '))}</span></span><span></span></button>`).join('')||'<p class="mut">아직 연습이 없습니다.</p>';
+ $('dList').innerHTML=d.map((x,i)=>`<button type="button" class="gr" data-dr="${i}"><span class="n">${i+1}</span><span><b>${esc(x.title)}${x.partner?` <span class="mut">with ${esc(x.partner)}</span>`:''}</b><span class="mut">${esc([x.time&&x.end?x.time+'–'+x.end:'',x.min?x.min+'분':'시간 없음',x.memo].filter(Boolean).join(' · '))}</span></span><span></span></button>`).join('')||'<p class="mut">아직 연습이 없습니다.</p>';
  $('dSum').textContent=d.length?`연습 시간 합계 ${dMin(S)?hr(dMin(S)):'기록 없음'}`:''}
 function dOpen(where,i){
  dctx={where,i};const arr=dArr(),d=i>=0?arr[i]:{};DF.reset();$('derr').textContent='';$('dDel').hidden=i<0;$('ddT').textContent=`연습 ${i<0?arr.length+1:i+1}`;
- const ts=[...new Set([...DRILL,...S.drills.map(x=>x.title),...L.drills.map(x=>x.title),...byNew(recs).flatMap(r=>r.drills.map(x=>x.title))])].slice(0,16);
- $('dkChips').innerHTML=chips('dk',Object.fromEntries(ts.map(t=>[t,esc(t)])),d.title);$('dlD2').innerHTML=ts.map(t=>`<option value="${esc(t)}">`).join('');
- for(const k of['time','end','min','memo'])DE[k].value=d[k]??'';DE.title.value=d.title&&!ts.includes(d.title)?d.title:'';
+ const ts=DRILL,more=[...new Set([...S.drills.map(x=>x.title),...L.drills.map(x=>x.title),...byNew(recs).flatMap(r=>r.drills.map(x=>x.title))])].filter(t=>!DRILL.includes(t)).slice(0,20);
+ $('dkChips').innerHTML=chips('dk',Object.fromEntries(ts.map(t=>[t,esc(t)])),d.title);$('dlD2').innerHTML=more.map(t=>`<option value="${esc(t)}">`).join('');
+ for(const k of['time','end','min','memo','partner'])DE[k].value=d[k]??'';$('dlPL3').innerHTML=plOpts();DE.title.value=d.title&&!ts.includes(d.title)?d.title:'';
  if(i<0&&where==='sess'){const last=[...S.games,...arr].map(x=>x.end).filter(Boolean).sort().at(-1);DE.time.value=last||E.time.value||''}
  $('dd').showModal();$('dd').scrollTop=0;
 }
 $('ddX').onclick=()=>$('dd').close();
 DF.addEventListener('input',e=>{const n=e.target.name;if(n==='title')DF.querySelectorAll('[name=dk]').forEach(i=>i.checked=i.value===e.target.value.trim());if(n==='dk')DE.title.value='';if((n==='time'||n==='end')&&DE.time.value&&DE.end.value)DE.min.value=span(DE.time.value,DE.end.value);if(n==='min'&&DE.time.value&&val(DE,'min')>0)DE.end.value=plus(DE.time.value,val(DE,'min'))});
 DF.onsubmit=e=>{e.preventDefault();const t=DE.title.value.trim()||DE.dk.value,m=val(DE,'min');
- if(!t)return $('derr').textContent='연습 제목을 고르거나 입력해 주세요.';if(m!==null&&!(m>=1&&m<=300))return $('derr').textContent='연습 시간은 1~300분으로 넣어 주세요.';
- const d=cleanD({title:t,time:DE.time.value,end:DE.end.value,min:m,memo:DE.memo.value}),arr=dArr();if(dctx.i>=0)arr[dctx.i]=d;else arr.push(d);
+ if(!t)return $('derr').textContent='연습 항목을 고르거나 입력해 주세요.';if(m!==null&&!(m>=1&&m<=300))return $('derr').textContent='연습 시간은 1~300분으로 넣어 주세요.';
+ const d=cleanD({title:t,time:DE.time.value,end:DE.end.value,min:m,partner:DE.partner.value,memo:DE.memo.value}),arr=dArr();if(dctx.i>=0)arr[dctx.i]=d;else arr.push(d);
  if(dctx.where==='live')saveLive();else{dirty=true;dList()}$('dd').close();toast(`${d.title} 연습을 저장했습니다.`)};
 $('dDel').onclick=()=>{const arr=dArr(),i=dctx.i,d=arr[i],w=dctx.where;arr.splice(i,1);w==='live'?saveLive():(dirty=true,dList());$('dd').close();toast('연습을 삭제했습니다.',()=>{(w==='live'?L.drills:S.drills).splice(i,0,d);w==='live'?saveLive():dList()})};
 
@@ -552,17 +578,18 @@ let iv;
 function live(){
  clearInterval(iv);const on=!!L.t,g=L.g;$('goIdle').hidden=on;$('goRun').hidden=!on;$('live').hidden=!on;$('startBar').hidden=!on;if(!on)return;
  $('startBar').hidden=!!(g||L.d);$('gRun').hidden=!g;$('dRun').hidden=!L.d;
- if(L.d){const ts=[...new Set([...DRILL,...L.drills.map(x=>x.title),...byNew(recs).flatMap(r=>r.drills.map(x=>x.title))])].slice(0,16);$('dChips').innerHTML=chips('dt',Object.fromEntries(ts.map(t=>[t,esc(t)])),L.d.title);$('dTitle').value=ts.includes(L.d.title)?'':L.d.title;$('dlD').innerHTML=ts.map(t=>`<option value="${esc(t)}">`).join('')}
+ if(L.d){const ts=DRILL,more=[...new Set([...L.drills.map(x=>x.title),...byNew(recs).flatMap(r=>r.drills.map(x=>x.title))])].filter(t=>!DRILL.includes(t)).slice(0,20);$('dChips').innerHTML=chips('dt',Object.fromEntries(ts.map(t=>[t,esc(t)])),L.d.title);$('dTitle').value=ts.includes(L.d.title)?'':L.d.title;$('dlD').innerHTML=more.map(t=>`<option value="${esc(t)}">`).join('');$('dPart').value=L.d.partner||'';$('dlPL2').innerHTML=plOpts()}
  if(g){$('gTitle').textContent=`경기 ${L.games.length+1} 진행 중`;$('liveErr').innerHTML=Object.entries(ERR).map(([k,t])=>stepper(k,t,null,g.err[k])).join('');$('liveT').textContent=`범실 합계 ${sum(Object.values(g.err))}개`}
- const dh=L.drills.length?`<h2 style="margin-top:${g||L.d||L.games.length?22:0}px">오늘 연습 ${L.drills.length}개</h2>${L.drills.map((x,i)=>`<button class="gr" data-ld="${i}"><span class="n">${i+1}</span><span><b>${esc(x.title)}</b><span class="mut">${esc([x.time&&x.end?x.time+'–'+x.end:'',x.min?x.min+'분':''].filter(Boolean).join(' · '))}</span></span><span></span></button>`).join('')}`:'';
- $('liveList').innerHTML=(L.games.length?`<h2 style="margin-top:${g?22:0}px">오늘 끝난 경기 ${L.games.length}개</h2>${L.games.map((x,i)=>`<button class="gr" data-lg="${i}"><span class="n">${i+1}</span><span><b>${esc(vs(x)||KIND[x.kind])} ${dTag(x)}</b><span class="mut">${esc([x.time&&x.end?x.time+'–'+x.end:'',score(x),errN(x)!==null?'범실 '+errN(x)+'개':''].filter(Boolean).join(' · '))}</span></span><span>${x.res?`<span class="tag ${x.res}">${RES[x.res]}</span>`:'<span class="mut">결과 입력</span>'}</span></button>`).join('')}`:'')+dh||(g||L.d?'':'<p class="mut">경기나 연습을 시작하면 시간이 하나씩 따로 기록됩니다.</p>');
+ const dh=L.drills.length?`<h2 style="margin-top:${g||L.d||L.games.length?22:0}px">오늘 연습 ${L.drills.length}개</h2>${L.drills.map((x,i)=>`<button class="gr" data-ld="${i}"><span class="n">${i+1}</span><span><b>${esc(x.title)}${x.partner?` <span class="mut">with ${esc(x.partner)}</span>`:''}</b><span class="mut">${esc([x.time&&x.end?x.time+'–'+x.end:'',x.min?x.min+'분':''].filter(Boolean).join(' · '))}</span></span><span></span></button>`).join('')}`:'';
+ $('liveList').innerHTML=(L.games.length?`<h2 style="margin-top:${g?22:0}px">오늘 끝난 경기 ${L.games.length}개</h2>${L.games.map((x,i)=>`<button class="gr" data-lg="${i}"><span class="n">${i+1}</span><span><b>${esc(mt(x))} ${dTag(x)}</b><span class="mut">${esc([x.time&&x.end?x.time+'–'+x.end:'',score(x),errN(x)!==null?'범실 '+errN(x)+'개':''].filter(Boolean).join(' · '))}</span></span><span>${x.res?`<span class="tag ${x.res}">${RES[x.res]}</span>`:'<span class="mut">결과 입력</span>'}</span></button>`).join('')}`:'')+dh||(g||L.d?'':'<p class="mut">경기나 연습을 시작하면 시간이 하나씩 따로 기록됩니다.</p>');
  const p=()=>{$('clock').textContent=clk(Date.now()-L.t);if(L.g)$('gclock').textContent=clk(Date.now()-L.g.t).replace(/^0:/,'');if(L.d)$('dclock').textContent=clk(Date.now()-L.d.t).replace(/^0:/,'')};p();iv=setInterval(p,1000);
 }
 $('tStart').onclick=()=>{L={t:Date.now(),games:[],g:null,drills:[],d:null};saveLive()};
-$('dStart').onclick=()=>{L.d={t:Date.now(),title:L.drills.at(-1)?.title||''};saveLive();$('live').scrollIntoView({block:'start'})};
+$('dStart').onclick=()=>{L.d={t:Date.now(),title:L.drills.at(-1)?.title||'',partner:''};saveLive();$('live').scrollIntoView({block:'start'})};
 $('dChips').onchange=e=>{if(e.target.name==='dt'&&L.d){L.d.title=e.target.value;$('dTitle').value='';LS.set('tl.live',L)}};
+$('dPart').oninput=e=>{if(!L.d)return;L.d.partner=e.target.value.trim();LS.set('tl.live',L)};
 $('dTitle').oninput=e=>{if(!L.d)return;L.d.title=e.target.value.trim();$('dChips').querySelectorAll('input').forEach(i=>i.checked=i.value===L.d.title);LS.set('tl.live',L)};
-$('dEnd').onclick=()=>{const s=new Date(L.d.t),n=new Date(),d=cleanD({title:L.d.title,time:hm(s),end:hm(n),min:Math.max(1,Math.min(300,Math.round((n-s)/6e4)))});L.drills.push(d);L.d=null;saveLive();toast(`${d.title} 연습 ${d.min}분을 기록했습니다.`)};
+$('dEnd').onclick=()=>{const s=new Date(L.d.t),n=new Date(),d=cleanD({title:L.d.title,partner:L.d.partner,time:hm(s),end:hm(n),min:Math.max(1,Math.min(300,Math.round((n-s)/6e4)))});L.drills.push(d);L.d=null;saveLive();toast(`${d.title}${d.partner?` (${d.partner})`:''} 연습 ${d.min}분을 기록했습니다.`)};
 $('dCancel').onclick=()=>{const o=L.d;L.d=null;saveLive();toast('진행 중인 연습을 지웠습니다.',()=>{L.d=o;saveLive()})};
 $('gStart').onclick=()=>{L.g={t:Date.now(),err:{}};saveLive();$('live').scrollIntoView({block:'start'})};
 $('liveErr').onclick=e=>{const q=e.target.closest('[data-e]');if(!q||!L.g)return;const k=q.dataset.e;L.g.err[k]=Math.max(0,(L.g.err[k]||0)+ +q.dataset.d);saveLive()};
@@ -607,11 +634,13 @@ $('lvGuide').innerHTML=`<p style="margin:6px 0 8px"><b>내 레벨 자동 조정<
 let plEdit=null;
 function plDraw(){
  $('myLv').innerHTML=lvOpt(PL.me,'정하지 않음');{const m=myRating();$('myR').innerHTML=m?`<div style="padding:14px 16px;border-radius:14px;background:var(--soft)"><span class="mut">지금 내 레벨</span><div class="row" style="gap:10px;align-items:baseline"><b class="n" style="font-size:40px;line-height:1.1">Lv${m.lv}</b><b>${LV[m.lv]}</b><span class="mut">레이팅 ${m.r.toFixed(2)}</span></div><span class="mut">${m.n?`반영한 경기 ${m.n}개, 시작 Lv${PL.me}에서 ${m.r>=PL.me?'+':''}${(m.r-PL.me).toFixed(2)}`:'아직 반영한 경기가 없습니다. 상대 레벨이 있는 경기의 승패가 쌓이면 조정됩니다.'}</span></div>`:''}$('pl-lv').innerHTML=lvOpt(plEdit?.lv??null,'모름');
- const L2=[...PL.list].sort((a,b)=>a.name.localeCompare(b.name,'ko')),cnt=n=>GS(recs).filter(g=>[g.partner,...opps(g)].includes(n)).length;
- $('plList').innerHTML=L2.length?L2.map(p=>`<div class="gr" style="grid-template-columns:minmax(0,1fr) auto auto"><span><b>${esc(p.name)}</b><span class="mut">${esc([p.club||'소속 없음',p.lv?`Lv${p.lv} ${LV[p.lv]}`:'레벨 모름',`경기 ${cnt(p.name)}개`].join(' · '))}</span></span><button type="button" class="btn sub" data-pe="${esc(p.id)}">고치기</button><button type="button" class="btn sub" data-pd="${esc(p.id)}">삭제</button></div>`).join(''):'<p class="mut">아직 등록한 선수가 없습니다.</p>';
+ const L2=[...PL.list].sort((a,b)=>a.name.localeCompare(b.name,'ko')),cnt=n=>GS(recs).filter(g=>[g.partner,...opps(g)].includes(n)).length,dcnt=n=>recs.flatMap(r=>r.drills).filter(d=>d.partner===n).length;
+ $('plList').innerHTML=L2.length?L2.map(p=>`<div class="gr" style="grid-template-columns:minmax(0,1fr) auto auto"><span><b>${esc(p.name)}</b><span class="mut">${esc([p.club||'소속 없음',p.lv?`Lv${p.lv} ${LV[p.lv]}`:'레벨 모름',`경기 ${cnt(p.name)}개`,...(dcnt(p.name)?[`연습 ${dcnt(p.name)}회`]:[])].join(' · '))}</span></span><button type="button" class="btn sub" data-pe="${esc(p.id)}">고치기</button><button type="button" class="btn sub" data-pd="${esc(p.id)}">삭제</button></div>`).join(''):'<p class="mut">아직 등록한 선수가 없습니다.</p>';
  const reg=new Set(PL.list.map(p=>p.name));$('dlPast').innerHTML=[...new Set(GS(recs).flatMap(g=>[g.partner,...opps(g)]).filter(n=>n&&!reg.has(n)))].slice(0,40).map(n=>`<option value="${esc(n)}">`).join('');
- $('dlClub').innerHTML=[...new Set(PL.list.map(p=>p.club).filter(Boolean))].map(c=>`<option value="${esc(c)}">`).join('');
+ plSum();$('dlClub').innerHTML=[...new Set(PL.list.map(p=>p.club).filter(Boolean))].map(c=>`<option value="${esc(c)}">`).join('');
 }
+$('plBox').addEventListener('toggle',plSum);
+function plSum(){$('plSum').innerHTML=`<span>등록된 선수 ${PL.list.length}명</span><span class="mut" style="font-weight:600">${$('plBox').open?'접기 ▲':'펼치기 ▼'}</span>`}
 const plReset=()=>{plEdit=null;$('plF').reset();$('plT').textContent='선수 추가';$('plS').textContent='추가';$('plC').hidden=true;$('plE').textContent='';plDraw()};
 $('myLv').onchange=async e=>{try{await savePL({...PL,me:nn(+e.target.value,1,8)});toast('내 시작 레벨을 저장했습니다.')}catch{toast('저장하지 못했습니다.');plDraw()}};
 $('plF').onsubmit=async e=>{e.preventDefault();const n=$('pl-name').value.trim();if(!n)return $('plE').textContent='이름을 넣어 주세요.';
@@ -633,7 +662,7 @@ $('imF').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)re
  if(demo)setDemo(false);let n=0;try{if(!ready)throw 0;if(mode==='local'){const m=new Map(recs.map(r=>[r.id,r]));a.forEach(r=>m.set(r.id,r));flush([...m.values()]);n=a.length}else for(const r of a){await put(r);n++}if(bp.list.length||bp.me){const m=new Map(PL.list.map(p=>[p.name,p]));bp.list.forEach(p=>m.set(p.name,{...p,id:m.get(p.name)?.id||p.id}));await savePL({list:[...m.values()],me:PL.me||bp.me})}toast(`${n}개 기록을 불러왔습니다.`)}catch{toast(`${a.length}개 중 ${n}개만 불러왔습니다. 다시 시도해 주세요.`)}draw()};
 
 // ---- 연결
-$('fType').innerHTML=chips('ft',{'':'전체',...TYPES},'');$('fPer').innerHTML=chips('per',{28:'4주',91:'3개월',365:'1년',all:'전체'},per);
+$('fType').innerHTML=chips('ft',{'':'전체',m:'경기',p:'연습',l:'레슨'},'');$('fPer').innerHTML=chips('per',{28:'4주',91:'3개월',365:'1년',all:'전체'},per);
 $('fType').onchange=e=>{ft=e.target.value;shown=60;log()};$('fPer').onchange=e=>{per=e.target.value;pick=-1;stat()};$('q').oninput=()=>{shown=60;log()};
 $('demoB').onclick=()=>setDemo(!demo);
 document.addEventListener('click',e=>{const t=e.target.closest('[data-go],[data-id],[data-new],[data-demo],#more');if(!t)return;if(t.dataset.go)go(t.dataset.go);else if(t.dataset.id){const r=data().find(x=>x.id===t.dataset.id);if(r){fromLive=false;open(r,r.id)}}else if('new'in t.dataset){fromLive=false;fresh()}else if('demo'in t.dataset)setDemo(true);else{shown+=60;log()}});
