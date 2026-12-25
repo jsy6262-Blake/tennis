@@ -7,6 +7,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#b94a25">
 <meta name="color-scheme" content="light dark">
+<script>try{const m=JSON.parse(localStorage.getItem('tl.mode'));if(m==='light'||m==='dark')document.documentElement.style.colorScheme=m}catch{}</script>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icon-192.png"><link rel="apple-touch-icon" href="./icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="테니스 기록"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -40,6 +41,7 @@ button{cursor:pointer;border:0;background:none;min-height:44px;touch-action:mani
 .tag.W{background:var(--deep);color:var(--on);border-color:var(--deep)}
 .cnt{display:grid;grid-template-columns:minmax(0,1fr) 48px 72px 48px;gap:6px;align-items:center;margin-bottom:8px}.cnt .inp,.cnt output{text-align:center;font:700 22px var(--num);padding:6px}.cnt .btn{padding:0;font-size:22px}
 [hidden]{display:none!important}
+@keyframes swl{from{transform:translateX(28px);opacity:.4}}@keyframes swr{from{transform:translateX(-28px);opacity:.4}}main.swl{animation:swl .18s ease-out}main.swr{animation:swr .18s ease-out}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 #plSum::-webkit-details-marker{display:none}
 </style>
@@ -128,9 +130,10 @@ button{cursor:pointer;border:0;background:none;min-height:44px;touch-action:mani
   <form id="plF" autocomplete="off" novalidate style="margin-top:16px;padding:16px;border-radius:14px;background:var(--soft)"><h3 id="plT" style="font-size:17px;margin-bottom:10px">선수 추가</h3><div class="g2"><label>이름<input class="inp" id="pl-name" maxlength="40" list="dlPast"></label><label>소속<input class="inp" id="pl-club" maxlength="40" list="dlClub"></label></div><label class="fl" style="margin-top:12px">레벨<select class="inp" id="pl-lv"></select></label><p id="plE" role="alert" style="color:var(--clay2);font-weight:700;margin-top:8px"></p><div class="row" style="margin-top:8px"><button class="btn" id="plS">추가</button><button type="button" class="btn sub" id="plC" hidden>취소</button></div><datalist id="dlPast"></datalist><datalist id="dlClub"></datalist></form>
   <details style="margin-top:16px"><summary style="font-weight:700;min-height:44px;display:flex;align-items:center;cursor:pointer">레벨과 난이도 기준 보기</summary><div id="lvGuide"></div></details></div>
  <div class="sec"><h2>백업과 옮기기</h2><p class="mut" id="where" style="margin-bottom:14px"></p><div class="row"><button class="btn" id="exJ">백업 파일 저장</button><button class="btn sub" id="exC">엑셀용 CSV 저장</button><button class="btn sub" id="imB">백업 불러오기</button><input type="file" id="imF" accept=".json,application/json" hidden></div><p class="mut" style="margin-top:12px">불러오면 기존 기록에 합쳐집니다. 같은 기록은 백업 파일의 내용으로 바뀝니다. CSV는 경기 하나가 한 줄입니다.</p></div>
+ <div class="sec"><h2>화면 모드</h2><p class="mut" style="margin-bottom:12px">휴대폰이 다크 모드인지와 상관없이 앱 화면만 따로 정할 수 있습니다.</p><div class="chips" id="modeC"></div></div>
  <div class="sec"><h2>홈 배경 사진</h2><p class="mut" style="margin-bottom:12px">휴대폰에 있는 사진을 4장까지 골라 홈 화면 맨 위에 콜라주로 보여 줍니다. 사진 위에는 글자나 버튼을 겹치지 않습니다. 사진은 칸을 가득 채우고, ‘맞추기’로 사진마다 보일 부분과 크기를 정할 수 있습니다. 장수에 맞춰 칸이 나뉘고, ‘앞으로’로 순서를 바꿀 수 있습니다. 사진은 이 기기에만 저장되고 백업 파일에는 들어가지 않습니다.</p><div id="bgList"></div><p class="mut" id="bgN" style="margin:10px 0"></p><div class="row"><button class="btn" id="bgB">사진 고르기</button><input type="file" id="bgF" accept="image/*" multiple hidden></div></div>
  <div class="sec"><h2>예시로 둘러보기</h2><p class="mut" style="margin-bottom:12px">가상의 기록으로 분석 화면을 미리 봅니다. 내 기록에는 저장되지 않습니다.</p><button class="btn sub" id="demoB">예시 보기</button></div>
- <div class="sec"><p class="mut">앱 버전 19 (2026년 12월 25일)</p></div>
+ <div class="sec"><p class="mut">앱 버전 20 (2026년 12월 25일)</p></div>
  <div class="sec" id="inst" hidden><h2>휴대폰에 설치</h2><button class="btn" id="instB" hidden style="margin-bottom:12px">앱 설치</button><p>아이폰은 Safari의 공유 버튼에서 ‘홈 화면에 추가’, 안드로이드는 Chrome 메뉴에서 ‘홈 화면에 추가’를 누르세요.</p></div>
 </div></section>
 </main>
@@ -275,6 +278,15 @@ async function connect(){
  }catch{clearTimeout(t);note('기록을 불러오지 못했습니다. 페이지를 다시 열어 주세요.')}
 }
 
+// ---- 화면 밀기: 왼쪽으로 밀면 다음 탭(홈 → 기록 → 분석 → 설정), 오른쪽으로 밀면 이전 탭
+{const TABS=['home','log','stat','set'];let sw=null;
+ const skip=t=>t.closest('input,textarea,select,#ln,#peBox,.bars,.scroll,dialog,[data-noswipe]');
+ addEventListener('touchstart',e=>{const t=e.touches[0];sw=e.touches.length===1&&!skip(e.target)&&t.clientX>24&&t.clientX<innerWidth-24&&!document.querySelector('dialog[open]')?{x:t.clientX,y:t.clientY,at:Date.now()}:null},{passive:true});
+ addEventListener('touchend',e=>{if(!sw)return;const t=e.changedTouches[0],dx=t.clientX-sw.x,dy=t.clientY-sw.y,ms=Date.now()-sw.at;sw=null;
+  if(Math.abs(dx)<70||Math.abs(dx)<Math.abs(dy)*1.8||ms>700)return;
+  const i=TABS.indexOf(tab),j=i+(dx<0?1:-1);if(j<0||j>=TABS.length)return;
+  go(TABS[j]);const m=document.querySelector('main');m.classList.remove('swl','swr');void m.offsetWidth;m.classList.add(dx<0?'swl':'swr')},{passive:true});
+ addEventListener('touchcancel',()=>{sw=null},{passive:true})}
 // ---- 확인 창: 지우기·취소 전에 묻는다. 예를 누르면 true
 let askR=null;
 function ask(t,d,yes='삭제'){$('cfT').textContent=t;$('cfD').textContent=d||'';$('cfY').textContent=yes;$('cfN').textContent='아니요';if(askR)askR(false);return new Promise(r=>{askR=r;$('cf').showModal();$('cfN').focus()})}
@@ -499,7 +511,7 @@ function fresh(x={}){const l=byNew(recs)[0];open({type:l?.type||'m',surface:DEF.
 const shut=()=>{dirty=false;$('dlg').close()},tryShut=()=>{if(dirty){$('ask').hidden=false;$('dlg').scrollTop=0;$('askN').focus()}else shut()};
 $('dX').onclick=tryShut;$('askY').onclick=shut;$('askN').onclick=()=>$('ask').hidden=true;$('dlg').addEventListener('cancel',e=>{e.preventDefault();tryShut()});
 // 선택한 평가를 다시 누르면 해제
-let was=null;document.addEventListener('pointerdown',e=>{const i=e.target;was=i.type==='radio'&&i.checked&&!['type','kind','per','ft','met','dt','dk','bp'].includes(i.name)?i:null});
+let was=null;document.addEventListener('pointerdown',e=>{const i=e.target;was=i.type==='radio'&&i.checked&&!['type','kind','per','ft','met','dt','dk','bp','md'].includes(i.name)?i:null});
 F.addEventListener('click',e=>{if(was&&e.target===was){was.checked=false;dirty=true}was=null;const m=e.target.closest('[data-m]');if(m){E.min.value=m.dataset.m;if(E.time.value)E.end.value=plus(E.time.value,+m.dataset.m);dirty=true;gList()}const g=e.target.closest('[data-g]');if(g)gOpen('sess',+g.dataset.g);const d=e.target.closest('[data-dr]');if(d)dOpen('sess',+d.dataset.dr)});
 F.addEventListener('input',e=>{dirty=true;const n=e.target.name;if(n==='date')dateSet=true;if(n==='type')vis();if((n==='time'||n==='end')&&E.time.value&&E.end.value)E.min.value=span(E.time.value,E.end.value);if(n==='min'&&E.time.value&&val(E,'min')>0)E.end.value=plus(E.time.value,val(E,'min'));if(['time','end','min'].includes(n))gList()});
 $('gAdd').onclick=()=>gOpen('sess',-1);$('dAdd').onclick=()=>dOpen('sess',-1);
@@ -715,6 +727,14 @@ $('fType').onchange=e=>{ft=e.target.value;shown=60;log()};$('fPer').onchange=e=>
 $('demoB').onclick=()=>setDemo(!demo);
 document.addEventListener('click',e=>{const t=e.target.closest('[data-go],[data-id],[data-new],[data-demo],#more');if(!t)return;if(t.dataset.go)go(t.dataset.go);else if(t.dataset.id){const r=data().find(x=>x.id===t.dataset.id);if(r){fromLive=false;open(r,r.id)}}else if('new'in t.dataset){fromLive=false;fresh()}else if('demo'in t.dataset)setDemo(true);else{shown+=60;log()}});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!$('dlg').open&&!$('gd').open&&!$('dd').open){const l=LS.get('tl.live');if(l&&num(l.t)){L=l;fixL()}draw()}});
+// ---- 화면 모드: 휴대폰 설정 따라가기 / 라이트 / 다크. 이 기기에만 저장한다
+{let md=LS.get('tl.mode');if(!['light','dark'].includes(md))md='auto';
+ const apply=()=>{const r=document.documentElement;r.style.colorScheme=md==='auto'?'':md;
+  const dk=md==='dark'||(md==='auto'&&(r.dataset.theme==='dark'||(!r.dataset.theme&&matchMedia('(prefers-color-scheme:dark)').matches)));
+  document.querySelector('meta[name=theme-color]')?.setAttribute('content',dk?'#17120f':'#b94a25')};
+ $('modeC').innerHTML=chips('md',{auto:'휴대폰 설정 따라가기',light:'라이트',dark:'다크'},md);
+ $('modeC').onchange=e=>{md=e.target.value;md==='auto'?LS.del('tl.mode'):LS.set('tl.mode',md);apply();draw();toast(md==='auto'?'휴대폰 설정을 따라갑니다.':md==='dark'?'다크 모드로 바꿨습니다.':'라이트 모드로 바꿨습니다.')};
+ matchMedia('(prefers-color-scheme:dark)').addEventListener?.('change',apply);apply()}
 const hot=window.claude?.hot;
 hot?.snapshot?.(()=>({tab,per,demo:!!demo,live:L,dlg:$('dlg').open?{r:grab(),id:editing,dirty,dateSet,fromLive}:null}));
 function start(s){if(s?.live?.t&&!L.t){L=s.live;fixL()}if(s?.tab)tab=s.tab;if(s?.per){per=s.per;const p=$('per-'+per);if(p)p.checked=true}if(mode==='local')local();draw();if(s?.demo)setDemo(true);if(s?.dlg){open(s.dlg.r,s.dlg.id,s.dlg.dirty);dateSet=s.dlg.dateSet;fromLive=s.dlg.fromLive}if(hosted)connect()}
