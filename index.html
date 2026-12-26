@@ -130,12 +130,12 @@ button{cursor:pointer;border:0;background:none;min-height:44px;touch-action:mani
   <details id="plBox" style="border-top:1px solid var(--line);border-bottom:1px solid var(--line)"><summary id="plSum" style="font-weight:700;min-height:52px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;list-style:none"></summary><div id="plList" style="padding-bottom:8px"></div></details>
   <form id="plF" autocomplete="off" novalidate style="margin-top:16px;padding:16px;border-radius:14px;background:var(--soft)"><h3 id="plT" style="font-size:17px;margin-bottom:10px">선수 추가</h3><div class="g2"><label>이름<input class="inp" id="pl-name" maxlength="40" list="dlPast"></label><label>소속<input class="inp" id="pl-club" maxlength="40" list="dlClub"></label></div><label class="fl" style="margin-top:12px">레벨<select class="inp" id="pl-lv"></select></label><p id="plE" role="alert" style="color:var(--clay2);font-weight:700;margin-top:8px"></p><div class="row" style="margin-top:8px"><button class="btn" id="plS">추가</button><button type="button" class="btn sub" id="plC" hidden>취소</button></div><datalist id="dlPast"></datalist><datalist id="dlClub"></datalist></form>
   <details style="margin-top:16px"><summary style="font-weight:700;min-height:44px;display:flex;align-items:center;cursor:pointer">레벨과 난이도 기준 보기</summary><div id="lvGuide"></div></details></div>
- <div class="sec"><h2>경기 스타일별 샷 점유율</h2><p class="mut" style="margin-bottom:10px">복식 경기에서 내가 친 공 가운데 각 샷이 차지하는 비율의 추정값입니다. 스타일을 누르면 산정 기준이 나옵니다.</p><div class="dtw scroll"><table class="dtb sht" id="shT"></table></div></div>
+ <div class="sec"><h2>경기 스타일별 샷 점유율</h2><p class="mut" style="margin-bottom:10px">복식 경기에서 내가 친 공 가운데 각 샷이 차지하는 비율의 추정값입니다. 경기마다 고른 스타일과, 그 경기에 나온 네 명의 평균 레벨로 정한 레벨 구간이 자동으로 적용됩니다. 스타일을 누르면 산정 기준이 나옵니다.</p><div class="dtw scroll"><table class="dtb sht" id="shT"></table></div></div>
  <div class="sec"><h2>백업과 옮기기</h2><p class="mut" id="where" style="margin-bottom:14px"></p><div class="row"><button class="btn" id="exJ">백업 파일 저장</button><button class="btn sub" id="exC">엑셀용 CSV 저장</button><button class="btn sub" id="imB">백업 불러오기</button><input type="file" id="imF" accept=".json,application/json" hidden></div><p class="mut" style="margin-top:12px">불러오면 기존 기록에 합쳐집니다. 같은 기록은 백업 파일의 내용으로 바뀝니다. CSV는 경기 하나가 한 줄입니다.</p></div>
  <div class="sec"><h2>화면 모드</h2><p class="mut" style="margin-bottom:12px">휴대폰이 다크 모드인지와 상관없이 앱 화면만 따로 정할 수 있습니다.</p><div class="chips" id="modeC"></div></div>
  <div class="sec"><h2>홈 배경 사진</h2><p class="mut" style="margin-bottom:12px">휴대폰에 있는 사진을 4장까지 골라 홈 화면 맨 위에 콜라주로 보여 줍니다. 사진 위에는 글자나 버튼을 겹치지 않습니다. 사진은 칸을 가득 채우고, ‘맞추기’로 사진마다 보일 부분과 크기를 정할 수 있습니다. 장수에 맞춰 칸이 나뉘고, ‘앞으로’로 순서를 바꿀 수 있습니다. 사진은 이 기기에만 저장되고 백업 파일에는 들어가지 않습니다.</p><div id="bgList"></div><p class="mut" id="bgN" style="margin:10px 0"></p><div class="row"><button class="btn" id="bgB">사진 고르기</button><input type="file" id="bgF" accept="image/*" multiple hidden></div></div>
  <div class="sec"><h2>예시로 둘러보기</h2><p class="mut" style="margin-bottom:12px">가상의 기록으로 분석 화면을 미리 봅니다. 내 기록에는 저장되지 않습니다.</p><button class="btn sub" id="demoB">예시 보기</button></div>
- <div class="sec"><p class="mut">앱 버전 24 (2026년 12월 26일)</p></div>
+ <div class="sec"><p class="mut">앱 버전 25 (2026년 12월 26일)</p></div>
  <div class="sec" id="inst" hidden><h2>휴대폰에 설치</h2><button class="btn" id="instB" hidden style="margin-bottom:12px">앱 설치</button><p>아이폰은 Safari의 공유 버튼에서 ‘홈 화면에 추가’, 안드로이드는 Chrome 메뉴에서 ‘홈 화면에 추가’를 누르세요.</p></div>
 </div></section>
 </main>
@@ -159,7 +159,7 @@ form input[type=date],form input[type=time]{appearance:none;-webkit-appearance:n
 .rate{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;flex-wrap:wrap}.rate .chips{gap:4px;flex-wrap:nowrap}.rate .chips span{padding:0;min-width:42px}
 .ask{background:var(--ball);color:#1d1512;padding:12px 0}
 .df{padding:18px 0 calc(28px + var(--sb));display:flex;gap:10px}.df .btn{min-height:54px}.df .btn:last-child{flex:1}
-.gr{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:10px;width:100%;text-align:left;padding:12px 0;border-top:1px solid var(--line);align-items:center}.gr:first-child{border:0}.gr .n{font-size:22px}.pls{display:grid;gap:12px}.lch{display:block;width:100%;height:auto;overflow:visible;font-family:var(--num)}.lch .cp{cursor:pointer;outline:none}.lch .cp:focus-visible .cd{stroke:var(--ink);stroke-width:3}.dpl{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0;padding:7px 0;border-bottom:1px solid var(--line)}.dpl>.mut{min-width:0}.dpr{display:flex;align-items:center;gap:8px;flex:0 0 auto;white-space:nowrap}.dpr .n{font-size:17px}.dtb tbody td.hi,.dtb.gx td.hi{color:var(--clay2);font-weight:800}.dtb tbody td.lo,.dtb.gx td.lo{color:var(--deep);font-weight:800}.dtb tbody td i{font-style:normal;font-size:9px;margin-left:1px;vertical-align:2px}.gxl{font-size:15px}.dtb.gx{min-width:0}.dtb.gx th,.dtb.gx td{padding-inline:6px}.dtb tr.ix td.hi{color:var(--clay2);font-weight:800}.dtb tr.ix td.lo{color:var(--deep);font-weight:800}.dtb tr.ix td,.dtb tr.ix th{border-top:0}.lnk{color:var(--deep);font-weight:700;text-decoration:underline;text-underline-offset:3px;min-height:0;padding:0;font-size:inherit}.sty{margin:2px 0 4px}.fll{font-size:14px;color:var(--mut)}.shx{font-size:16px;margin:20px 0 8px}.shl{padding-left:20px;display:grid;gap:8px}.dtb.sht{min-width:0}.dtb.sht td{font-size:14px}.dtb.sht th small{max-width:none;white-space:nowrap}.dtb.sht tbody th .lnk{font-size:15px}.dtb tr.pc td{font-size:12px;white-space:nowrap;letter-spacing:-.4px}.dtb tbody th small{white-space:normal;max-width:52px;line-height:1.25}#ebdB .dtb th,#ebdB .dtb td{padding-inline:2px}.dtb tr.ch td{font-size:11px;padding:2px 0 9px;border-top:0;opacity:1;white-space:nowrap;letter-spacing:-.4px}.dtb tr.ch th{font-size:13px;border-top:0}.rec .d small.re{cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px;padding:6px 4px;margin:-4px -4px -6px;font-size:12px;font-weight:600;color:var(--mut);margin-top:2px;white-space:nowrap;letter-spacing:-.2px}.lgS{font-weight:600;font-size:15px;color:var(--mut);margin-left:4px}.rvg{padding:14px 0;border-top:1px solid var(--line)}.rvg:first-of-type{border-top:0;padding-top:4px}.rvh{display:flex;gap:10px;align-items:flex-start}.rvn{font-size:22px;min-width:24px}.rvs{font-size:22px;font-weight:800;margin:8px 0 2px 34px}.rvl{margin:4px 0 0 34px;font-size:15px}.pin{display:flex;gap:8px}.pin>.inp:first-child{flex:1;min-width:0}.pin .gl{flex:0 0 138px;width:138px;padding-inline:8px;text-overflow:ellipsis}.pi{display:block;font-size:13px;margin-top:4px;min-height:1em}
+.gr{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:10px;width:100%;text-align:left;padding:12px 0;border-top:1px solid var(--line);align-items:center}.gr:first-child{border:0}.gr .n{font-size:22px}.pls{display:grid;gap:12px}.lch{display:block;width:100%;height:auto;overflow:visible;font-family:var(--num)}.lch .cp{cursor:pointer;outline:none}.lch .cp:focus-visible .cd{stroke:var(--ink);stroke-width:3}.dpl{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0;padding:7px 0;border-bottom:1px solid var(--line)}.dpl>.mut{min-width:0}.dpr{display:flex;align-items:center;gap:8px;flex:0 0 auto;white-space:nowrap}.dpr .n{font-size:17px}.dtb tbody td.hi,.dtb.gx td.hi{color:var(--clay2);font-weight:800}.dtb tbody td.lo,.dtb.gx td.lo{color:var(--deep);font-weight:800}.dtb tbody td i{font-style:normal;font-size:9px;margin-left:1px;vertical-align:2px}.gxl{font-size:15px}.dtb.gx{min-width:0}.dtb.gx th,.dtb.gx td{padding-inline:6px}.dtb tr.ix td.hi{color:var(--clay2);font-weight:800}.dtb tr.ix td.lo{color:var(--deep);font-weight:800}.dtb tr.ix td,.dtb tr.ix th{border-top:0}.lnk{color:var(--deep);font-weight:700;text-decoration:underline;text-underline-offset:3px;min-height:0;padding:0;font-size:inherit}.sty{margin:2px 0 4px}.fll{font-size:14px;color:var(--mut)}.shx{font-size:16px;margin:20px 0 8px}.shl{padding-left:20px;display:grid;gap:8px}.dtb.sht{min-width:0}.dtb.sht tr.tg th{white-space:normal;padding-top:16px;font-size:14px;color:var(--ink);border-bottom:2px solid var(--line)}.dtb.sht tr.tg th small{display:inline;font-weight:400;margin-left:4px}.dtb.sht td{font-size:14px}.dtb.sht th small{max-width:none;white-space:nowrap}.dtb.sht tbody th .lnk{font-size:15px}.dtb tr.pc td{font-size:12px;white-space:nowrap;letter-spacing:-.4px}.dtb tbody th small{white-space:normal;max-width:52px;line-height:1.25}#ebdB .dtb th,#ebdB .dtb td{padding-inline:2px}.dtb tr.ch td{font-size:11px;padding:2px 0 9px;border-top:0;opacity:1;white-space:nowrap;letter-spacing:-.4px}.dtb tr.ch th{font-size:13px;border-top:0}.rec .d small.re{cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px;padding:6px 4px;margin:-4px -4px -6px;font-size:12px;font-weight:600;color:var(--mut);margin-top:2px;white-space:nowrap;letter-spacing:-.2px}.lgS{font-weight:600;font-size:15px;color:var(--mut);margin-left:4px}.gxb{cursor:pointer;border-radius:10px}.gxb:focus-visible{outline:2px solid var(--deep);outline-offset:2px}.gxb:active{background:var(--soft)}.rvg{padding:14px 0;border-top:1px solid var(--line)}.rvg:first-of-type{border-top:0;padding-top:4px}.rvh{display:flex;gap:10px;align-items:flex-start}.rvn{font-size:22px;min-width:24px}.rvs{font-size:22px;font-weight:800;margin:8px 0 2px 34px}.rvl{margin:4px 0 0 34px;font-size:15px}.pin{display:flex;gap:8px}.pin>.inp:first-child{flex:1;min-width:0}.pin .gl{flex:0 0 138px;width:138px;padding-inline:8px;text-overflow:ellipsis}.pi{display:block;font-size:13px;margin-top:4px;min-height:1em}
 .tag.dfc{font-weight:600;border:0}.tag.d0{background:#8a1c0b;color:#fff}.tag.d1{background:light-dark(#f4c9b8,#6e2c18);color:light-dark(#6a1d0a,#ffd9c9)}.tag.d2{background:var(--soft);color:var(--ink)}.tag.d3{background:light-dark(#d6ebe3,#20463a);color:light-dark(#14463a,#bfe8d9)}.tag.d4{background:var(--deep);color:var(--on)}.gr>span>.mut{display:block}.eb .btn{min-width:36px;min-height:36px;height:36px;padding:0;font-size:17px;border-radius:10px}.eb select{width:auto;min-height:36px;height:36px;padding:0 8px;font-size:14px;border-radius:10px}
 .ebg{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px;align-items:end}.ebg.one{grid-template-columns:1fr}.eba{border-left:1px solid var(--line);padding-left:12px}.ebv{display:block;font-size:46px;line-height:1}.eba .ebv{font-size:30px}.ebv small{font-size:17px}.eba .ebv small{font-size:14px}.ebl{display:block;margin-top:6px}.ebbt{gap:8px;margin-top:14px;flex-wrap:nowrap}.ebx{all:unset;cursor:pointer;display:block;border-radius:10px;padding:2px 4px;margin:-2px -4px}.ebx:focus-visible{outline:2px solid var(--deep)}.ebc{flex:1;min-height:44px;font-size:15px;font-weight:700;color:var(--deep);border-radius:999px;border:1px solid var(--line);background:none;font-family:inherit;cursor:pointer}
 .ebt{border-top:1px solid var(--line)}.ebc2{all:unset;cursor:pointer;font-size:14px;font-weight:700;color:var(--deep);align-self:center;padding:4px 10px;border-radius:999px;border:1px solid var(--line)}.ebc2:focus-visible{outline:2px solid var(--deep)}
@@ -234,7 +234,17 @@ const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=
 const DRILL=['워밍업','랠리','서브','리턴','발리','스매시'],TYPES={m:'경기',p:'연습',l:'레슨',v:'서브 연습'},KIND={s:'단식',d:'복식'},SURF={h:'하드',c:'클레이',a:'인조잔디',i:'실내'},RES={W:'승',L:'패',D:'무승부'};
 const SHOTS={fh:'포핸드',bh:'백핸드',sv:'서브',rt:'리턴',vo:'발리',ft:'풋워크'},PAIN=['팔꿈치','어깨','손목','허리','무릎','발목'],NUMS={srv:'첫 서브 성공률(%)',ace:'에이스'},ERR={sv:'서브',rt:'리턴',fh:'포핸드',bh:'백핸드',vo:'발리',sm:'스매시'};
 // 복식 경기 스타일과 스타일별 샷 점유율(%, 추정값). 범실 비율 ÷ 점유율 = 샷 대비 범실 지수
-const STY={'11':'원업/원백','2u':'투업','2b':'투백'},STYD={'11':'앞·뒤 한 명씩','2u':'둘 다 네트','2b':'둘 다 뒤'},SHR={'11':{sv:28,rt:18,fh:21,bh:14,vo:16,sm:3},'2u':{sv:28,rt:18,fh:16,bh:11,vo:23,sm:4},'2b':{sv:25,rt:17,fh:27,bh:19,vo:10,sm:2}};
+const STY={'11':'원업/원백','2u':'투업','2b':'투백'},STYD={'11':'앞·뒤 한 명씩','2u':'둘 다 네트','2b':'둘 다 뒤'};
+// 점유율 모델: 레벨 구간(네 명 평균 레벨)별 포인트당 서브·리턴·랠리 샷 수 × 스타일별 랠리 구성
+const TIER={1:{n:'Lv1~2',d:'테린이·지역 신인부(비입상)',S:1.55,R:.95,RL:2.3,fs:'약 45%',re:'약 35%',ra:'약 3.5타',adj:[1,1,.85,.9]},
+ 2:{n:'Lv3~5',d:'지역 신인부(입상)~전국 신인부',S:1.4,R:.95,RL:3.4,fs:'55~60%',re:'약 25%',ra:'약 4.5타',adj:[1,1,1,1]},
+ 3:{n:'Lv6~8',d:'오픈부·코치',S:1.35,R:.9,RL:3.2,fs:'약 65%',re:'약 20%',ra:'약 4타',adj:[1,1,1.2,1.3]}};
+const RBASE={'11':[1.05,.7,.8,.15],'2u':[.8,.55,1.15,.2],'2b':[1.5,1.05,.55,.1],s:[2,1.4,.2,.1]},RMUL={'11':1,'2u':1,'2b':3.2/2.7,s:3.7/3.4};
+const tierOf=g=>{const l=g.lv||{},v=(g.kind==='s'?[l.me,l.o]:[l.me,l.p,l.o,l.o2]).filter(num);if(!v.length)return 2;const a=avg(v);return a<2.5?1:a<5.5?2:3};
+// 포인트당 (네 명 합계) 샷 수: [서브, 리턴, 포핸드, 백핸드, 발리, 스매시]
+function perPt(st,t){const T=TIER[t],w=RBASE[st].map((x,i)=>x*T.adj[i]),sw=sum(w),rl=T.RL*RMUL[st];return[T.S,T.R,...w.map(x=>rl*x/sw)]}
+const rnd100=v=>{const t=sum(v),x=v.map(a=>a/t*100),f=x.map(Math.floor);let r=100-sum(f);[...x.keys()].sort((i,j)=>(x[j]-f[j])-(x[i]-f[i])).slice(0,r).forEach(i=>f[i]++);return f};
+const shrOf=(st,t)=>{const k=Object.keys(ERR),v=rnd100(perPt(STY[st]?st:'11',t));return Object.fromEntries(k.map((e,i)=>[e,v[i]]))};
 const LV={1:'테린이',2:'지역 신인부(비입상)',3:'지역 신인부(입상)',4:'전국 신인부(비입상)',5:'전국 신인부(입상)',6:'오픈부(비입상)',7:'오픈부(입상)',8:'코치'};
 const LVD={1:'테니스를 시작한 지 얼마 안 됐거나 레슨 위주이고 대회 경험이 없음',2:'지역(시·군·구) 대회 신인부에 나가 봤지만 입상은 없음',3:'지역 대회 신인부 입상 경험이 있음',4:'전국 대회 신인부에 나가 봤지만 입상은 없음',5:'전국 대회 신인부 입상 경험이 있음',6:'오픈부에 나가 봤지만 입상은 없음',7:'오픈부 입상 경험이 있음',8:'레슨 코치이거나 선수 출신'};
 const DIFF=[[1.75,'매우 어려움'],[0.5,'어려움'],[-0.49,'대등'],[-1.74,'쉬움'],[-99,'매우 쉬움']],dLab=d=>d===null?'':DIFF.find(x=>d>=x[0])[1];
@@ -293,7 +303,7 @@ async function connect(){
 }
 
 // 경기당 범실 기준 바꾸기
-$('homeBody').addEventListener('click',e=>{if(e.target.closest('[data-ebx],[data-ebx2]')){ebShow('type');return}if(e.target.closest('[data-ebday]')){ebShow('day');return}const b=e.target.closest('[data-eb]');if(!b)return;const B=ebGet();B.k=Math.max(1,Math.min(EBMAX[B.u],B.k+ +b.dataset.eb));LS.set('tl.eb',B);home()});
+$('homeBody').addEventListener('click',e=>{if(e.target.closest('[data-ebx],[data-ebx2]')){ebGo(()=>ebShow('type'));return}if(e.target.closest('[data-ebday]')){ebGo(()=>ebShow('day'));return}const b=e.target.closest('[data-eb]');if(!b)return;const B=ebGet();B.k=Math.max(1,Math.min(EBMAX[B.u],B.k+ +b.dataset.eb));LS.set('tl.eb',B);home()});
 $('homeBody').addEventListener('change',e=>{if(e.target.id!=='ebU')return;const u=e.target.value,B={u,k:{n:10,w:2,m:1,y:1,a:1}[u]};LS.set('tl.eb',B);home()});
 // ---- 화면 밀기: 왼쪽으로 밀면 다음 탭(홈 → 기록 → 분석 → 설정), 오른쪽으로 밀면 이전 탭
 {const TABS=['home','log','stat','set'];let sw=null;
@@ -379,40 +389,37 @@ function ebDays(G,lab){if(!G.length)return`<p class="mut">이 기간에는 경�
  <tr class="av"><th scope="row">경기당</th>${tot.map(x=>`<td>${(x/G.length).toFixed(1)}</td>`).join('')}<td class="t">${(sum(tot)/G.length).toFixed(1)}</td></tr></tfoot></table></div>`}
 // 하루 범실 상세: 경기마다 한 줄, 맨 아래 합계와 경기당 평균, 그 아래 유형별 막대
 const ebChg=(x,y,f=1)=>{const v=x-y;return Math.abs(v)<.05?`<span class="mut">(0)</span>`:`<span style="color:${v<0?'var(--deep)':'var(--clay2)'};font-weight:700">(${v<0?'▼':'▲'}${Math.abs(v).toFixed(f)})</span>`};
-const shRow=(k,a='')=>`<tr${a}><th scope="row"><button type="button" class="lnk" data-styhelp="${k}">${STY[k]}</button><small>${STYD[k]}</small></th>${Object.keys(ERR).map(e=>`<td>${SHR[k][e]}%</td>`).join('')}</tr>`;
+const shRow=(k,t)=>{const S=shrOf(k,t);return`<tr><th scope="row"><button type="button" class="lnk" data-styhelp="${k}|${t}">${STY[k]}</button><small>${STYD[k]}</small></th>${Object.keys(ERR).map(e=>`<td>${S[e]}%</td>`).join('')}</tr>`};
 const shHead=()=>`<thead><tr><th scope="col">스타일</th>${Object.values(ERR).map(t=>`<th scope="col">${t}</th>`).join('')}</tr></thead>`;
-function shDraw(){$('shT').innerHTML=shHead()+`<tbody>${['11','2u','2b'].map(k=>shRow(k)).join('')}</tbody>`}
-// 산정 기준 설명 화면
-const SHX={'11':{n:5.0,r:'한 명은 네트 앞, 한 명은 뒤에 섭니다. 뒤에 있는 사람이 포핸드·백핸드로 랠리하고, 앞에 있는 사람이 발리로 끊습니다.',ra:'포핸드 1.05타, 백핸드 0.7타, 발리 0.8타, 스매시 0.15타'},
- '2u':{n:5.0,r:'서브나 리턴 뒤에 둘 다 네트로 나갑니다. 랠리가 짧고, 발리와 스매시가 많습니다.',ra:'포핸드 0.8타, 백핸드 0.55타, 발리 1.15타, 스매시 0.2타'},
- '2b':{n:5.6,r:'둘 다 베이스라인 근처에 머물며 랠리합니다. 랠리가 길고, 발리는 적습니다.',ra:'포핸드 1.5타, 백핸드 1.05타, 발리 0.55타, 스매시 0.1타'}};
-function styHelp(k){const v=STY[k]?k:'11',x=SHX[v],S=SHR[v];
- $('ebdT').textContent=`${STY[v]} 점유율 산정 기준`;
- $('ebdB').innerHTML=`<div class="chips" style="margin-bottom:16px">${['11','2u','2b'].map(k=>`<label><input type="radio" name="styH" value="${k}"${k===v?' checked':''}><span>${STY[k]}</span></label>`).join('')}</div>
- <p style="margin-bottom:14px">${x.r}</p>
- <div class="dtw scroll"><table class="dtb sht">${shHead()}<tbody>${shRow(v)}</tbody></table></div>
- <h3 class="shx">계산 방법</h3>
- <ol class="shl"><li><b>한 포인트에 네 명이 치는 공:</b> 평균 약 ${x.n}타로 봤습니다.</li>
- <li><b>서브:</b> 포인트마다 약 1.4번 칩니다. 첫 서브 성공률을 55~60%로 보면 10포인트 중 4포인트쯤은 두 번째 서브까지 치기 때문입니다.</li>
- <li><b>리턴:</b> 포인트마다 약 0.9번 칩니다. 더블폴트와 받지 못한 서브를 빼서 1번보다 조금 적습니다.</li>
- <li><b>나머지 랠리 샷:</b> 약 ${(x.n-2.3).toFixed(1)}타를 ${x.ra}로 나눴습니다. 동호인은 백핸드를 돌아 포핸드로 치는 경우가 많아 포핸드를 더 많게 잡았습니다.</li>
- <li><b>점유율:</b> 각 샷의 타수 ÷ 전체 타수입니다. 예: 서브 1.4 ÷ ${x.n} ≈ ${Math.round(1.4/x.n*100)}% (표에서는 합이 100%가 되도록 정리한 값을 씁니다)</li></ol>
+function shDraw(){$('shT').innerHTML=[1,2,3].map(t=>`<tbody><tr class="tg"><th colspan="7">${TIER[t].n} <small>${TIER[t].d}</small></th></tr>${['11','2u','2b'].map(k=>shRow(k,t)).join('')}</tbody>`).join('').replace(/^/,shHead())}
+const STX={'11':'한 명은 네트 앞, 한 명은 뒤에 섭니다. 뒤에 있는 사람이 포핸드·백핸드로 랠리하고, 앞에 있는 사람이 발리로 끊습니다.','2u':'서브나 리턴 뒤에 둘 다 네트로 나갑니다. 발리와 스매시가 많습니다.','2b':'둘 다 베이스라인 근처에 머물며 랠리합니다. 랠리가 길고 발리는 적습니다.'};
+// 산정 기준 설명 화면 (스타일 × 레벨 구간)
+function styHelp(arg){let [k,t]=String(arg||'').split('|');k=STY[k]?k:'11';t=TIER[t]?+t:2;const T=TIER[t],pp=perPt(k,t),tot=sum(pp),f=x=>x.toFixed(2).replace(/0$/,'');
+ $('ebdT').textContent='샷 점유율 산정 기준';
+ const ch=(nm,o,v)=>`<div class="chips" style="margin-bottom:10px">${Object.entries(o).map(([a,b])=>`<label><input type="radio" name="${nm}" value="${a}"${String(a)===String(v)?' checked':''}><span>${b}</span></label>`).join('')}</div>`;
+ $('ebdB').innerHTML=`${ch('styH',STY,k)}${ch('tierH',{1:TIER[1].n,2:TIER[2].n,3:TIER[3].n},t)}
+ <p style="margin:6px 0 4px"><b>${STY[k]}</b> · ${STX[k]}</p><p class="mut" style="margin-bottom:14px;font-size:14px"><b>${T.n}</b>: ${T.d}. 경기에 나온 네 명의 평균 레벨로 정합니다.</p>
+ <div class="dtw scroll"><table class="dtb sht">${shHead()}<tbody>${shRow(k,t)}</tbody></table></div>
+ <h3 class="shx">계산 방법 (한 포인트, 네 명 합계)</h3>
+ <ol class="shl"><li><b>서브 ${f(pp[0])}번:</b> 첫 서브 성공률 ${T.fs}로 보고, 두 번째 서브까지 친 횟수를 더했습니다.</li>
+ <li><b>리턴 ${f(pp[1])}번:</b> 서브 에이스가 드물어 거의 매번 리턴을 칩니다.</li>
+ <li><b>랠리 샷 ${f(sum(pp.slice(2)))}타:</b> 리턴에서 끝나는 포인트를 ${T.re}로, 리턴이 들어간 뒤 랠리를 ${T.ra}로 봤습니다${k==='2b'?'. 투백은 랠리가 더 길어서 약 1.2배로 늘렸습니다':''}. 이를 포핸드 ${f(pp[2])}, 백핸드 ${f(pp[3])}, 발리 ${f(pp[4])}, 스매시 ${f(pp[5])}타로 나눴습니다${t===3?'. 높은 레벨은 네트에서 끝내는 경우가 많아 발리·스매시를 늘렸습니다':t===1?'. 낮은 레벨은 네트 플레이가 적어 발리·스매시를 줄였습니다':''}.</li>
+ <li><b>점유율:</b> 각 샷 수 ÷ 전체 ${f(tot)}타입니다. 예: 서브 ${f(pp[0])} ÷ ${f(tot)} ≈ ${Math.round(pp[0]/tot*100)}%</li></ol>
  <h3 class="shx">한 사람 기준으로도 같은 이유</h3>
- <p>내 서브 게임은 전체의 4분의 1뿐이지만, 리턴과 랠리 샷도 네 명이 나눠 칩니다. 그래서 내가 친 공 가운데서도 서브가 차지하는 비율은 경기 전체 비율과 거의 같습니다.</p>
- <h3 class="shx">이 값으로 보는 것</h3>
- <p>범실 상세 화면의 <b>지수</b>는 범실 비율 ÷ 점유율입니다. 1보다 크면 치는 횟수에 비해 실수가 많은 샷, 1보다 작으면 안정적인 샷입니다.</p>
- <p class="mut" style="margin-top:14px;font-size:14px">실제로 세어 본 값이 아니라 프로 복식 연구(ATP 복식 샷 분석)와 동호인 경기 특징을 바탕으로 한 추정값입니다. 대략적인 방향으로 봐 주세요.</p>`;
+ <p>내 서브 게임은 전체의 4분의 1뿐이지만, 리턴과 랠리 샷도 네 명이 나눠 칩니다. 그래서 내가 친 공 가운데서도 서브 비율은 경기 전체 비율과 거의 같습니다.</p>
+ <h3 class="shx">어디에 쓰이나</h3>
+ <p>범실 상세 화면의 점유율·지수와, 경기별 기준값(이 경기에서 내가 친 샷 수 추정)에 그 경기의 스타일과 레벨 구간이 함께 쓰입니다.</p>
+ <p class="mut" style="margin-top:14px;font-size:14px">실제로 세어 본 값이 아니라 프로 복식 연구와 동호인 경기 특징(리턴 실수는 잦고, 서브 에이스와 첫 발리로 끝나는 포인트는 적음)을 바탕으로 한 추정값입니다.</p>`;
  if(!$('ebd').open)$('ebd').showModal();$('ebd').scrollTop=0}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-styhelp]');if(!b)return;e.preventDefault();styHelp(b.dataset.styhelp||GE.sty.value)});
-document.addEventListener('change',e=>{if(e.target.name==='styH')styHelp(e.target.value)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-styhelp]');if(!b)return;e.preventDefault();{const a=b.dataset.styhelp||`${GE.sty.value}|${tierOf({kind:GE.kind.value,lv:lvSnap()})}`;ebGo(()=>styHelp(a))}});
+document.addEventListener('change',e=>{if(e.target.name==='styH'||e.target.name==='tierH'){const k=document.querySelector('[name=styH]:checked')?.value,t=document.querySelector('[name=tierH]:checked')?.value;const a=`${k}|${t}`;ebCur=()=>styHelp(a);styHelp(a)}});
 // ---- 경기별 기준 범실: 점수·서브 순서·스타일로 이 경기에서 내가 친 샷 수를 추정하고,
 // 내 평소 샷당 범실률(모든 경기 합계)을 곱해 '이 경기라면 평소 몇 개쯤 나왔을지'를 구한다
-const RAL={'11':[1.05,.7,.8,.15],'2u':[.8,.55,1.15,.2],'2b':[1.5,1.05,.55,.1],s:[2,1.4,.2,.1]};
-function gShots(g){if(!g.sets.length)return null;const sg=g.kind==='s',N=sg?2:4;let games=0,tbp=0;
+function gShots(g){if(!g.sets.length)return null;const sg=g.kind==='s',N=sg?2:4,t=tierOf(g),st=sg?'s':g.sty||'11',pp=perPt(st,t);let games=0,tbp=0;
  for(const x of g.sets){const tb=tbSet(x);games+=x.a+x.b-(tb?1:0);if(tb)tbp+=x.ta!=null?x.ta+x.tb:12}
- const P=games*6+tbp,v=svc(g),SP=v?v.games*6+v.tbp:P/N,R=RAL[sg?'s':g.sty||'11'],my=P/N;
- const sh={sv:SP*1.4,rt:(P/2)*.9*(sg?1:.5),fh:my*R[0],bh:my*R[1],vo:my*R[2],sm:my*R[3]};
- return{sh,P,games,tbp,svG:v?v.games:null,svT:v?v.tbp:null,est:!v}}
+ const P=games*6+tbp,v=svc(g),SP=v?v.games*6+v.tbp:P/N,my=P/N;
+ const sh={sv:SP*pp[0],rt:(P/2)*pp[1]*(sg?1:.5),fh:my*pp[2],bh:my*pp[3],vo:my*pp[4],sm:my*pp[5]};
+ return{sh,P,games,tbp,svG:v?v.games:null,svT:v?v.tbp:null,est:!v,t}}
 function errRates(){const t={},n={};let c=0;for(const g of GS(data())){const x=gShots(g);if(!x||errN(g)===null)continue;c++;for(const k in ERR){t[k]=(t[k]||0)+(g.err?.[k]??0);n[k]=(n[k]||0)+x.sh[k]}}
  const r={};for(const k in ERR)r[k]=n[k]?t[k]/n[k]:0;return{r,c}}
 function gExp(g,RT){const x=gShots(g);if(!x)return null;const e={};for(const k in ERR)e[k]=x.sh[k]*RT.r[k];return{...x,e}}
@@ -420,22 +427,25 @@ const cmpMark=(a,e)=>{if(e==null)return'';const d=a-e,th=Math.max(1,e*.5);return
 // 한 경기 자세히: 유형별 실제 / 기준 / 차이
 function gameErr(r,i){const g=r.games[i],RT=errRates(),X=gExp(g,RT),d=dt(r.date);
  $('ebdT').textContent=`${d.getMonth()+1}월 ${d.getDate()}일 ${i+1}경기 범실 비교`;
- if(!X){$('ebdB').innerHTML=`<p><button type="button" class="lnk" data-dayerr="${esc(r.id)}">‹ 하루 현황으로</button></p><p class="mut" style="margin-top:14px">점수가 없어서 이 경기의 기준값을 계산할 수 없습니다. 점수를 입력하면 비교할 수 있습니다.</p>`;return}
+ if(!X){$('ebdB').innerHTML=`<p><button type="button" class="lnk" data-dayerr="${esc(r.id)}" data-ebback>‹ 하루 현황으로</button></p><p class="mut" style="margin-top:14px">점수가 없어서 이 경기의 기준값을 계산할 수 없습니다. 점수를 입력하면 비교할 수 있습니다.</p>`;if(!$('ebd').open)$('ebd').showModal();return}
  const K=Object.keys(ERR),A=K.map(k=>g.err?.[k]??0),E=K.map(k=>X.e[k]);
- $('ebdB').innerHTML=`<p><button type="button" class="lnk" data-dayerr="${esc(r.id)}">‹ 하루 현황으로</button></p>
+ $('ebdB').innerHTML=`<p><button type="button" class="lnk" data-dayerr="${esc(r.id)}" data-ebback>‹ 하루 현황으로</button></p>
  <p style="margin:12px 0 4px"><b>${esc(mt(g))}</b> ${g.res?`<span class="tag ${g.res}">${RES[g.res]}</span>`:''} <b class="n">${esc(score(g))}</b></p>
- <p class="mut" style="font-size:14px">${g.kind==='s'?'단식':`${STY[g.sty||'11']}${g.sty?'':' (스타일 미선택)'}`} · 약 ${Math.round(X.P)}포인트 · ${X.svG!=null?`내 서브 ${X.svG}게임${X.svT?` + 타이브레이크 ${X.svT}포인트`:''} (서브 순서 ${g.so}번째)`:'서브 순서 미입력 → 서브 게임을 평균으로 계산'}</p>
+ <p class="mut" style="font-size:14px">${g.kind==='s'?'단식':`${STY[g.sty||'11']}${g.sty?'':' (스타일 미선택)'}`} · ${TIER[X.t].n} · 약 ${Math.round(X.P)}포인트 · ${X.svG!=null?`내 서브 ${X.svG}게임${X.svT?` + 타이브레이크 ${X.svT}포인트`:''} (서브 순서 ${g.so}번째)`:'서브 순서 미입력 → 서브 게임을 평균으로 계산'}</p>
  <div class="dtw scroll" style="margin-top:14px"><table class="dtb gx"><thead><tr><th scope="col">유형</th><th scope="col">실제</th><th scope="col">기준</th><th scope="col">차이</th><th scope="col">추정 샷</th></tr></thead>
  <tbody>${K.map((k,j)=>{const m=cmpMark(A[j],E[j]),df=A[j]-E[j];return`<tr><th scope="row">${ERR[k]}</th><td class="${m}"><b>${A[j]}</b>${m==='hi'?' ▲':m==='lo'?' ▼':''}</td><td>${E[j].toFixed(1)}</td><td class="${m}">${df>=0?'+':'−'}${Math.abs(df).toFixed(1)}</td><td class="mut">${Math.round(X.sh[k])}타</td></tr>`}).join('')}</tbody>
  <tfoot><tr><th scope="row">합계</th><td>${sum(A)}</td><td>${sum(E).toFixed(1)}</td><td>${sum(A)-sum(E)>=0?'+':'−'}${Math.abs(sum(A)-sum(E)).toFixed(1)}</td><td class="mut">${Math.round(sum(K.map(k=>X.sh[k])))}타</td></tr></tfoot></table></div>
  <h3 class="shx">기준값 계산 방법</h3>
- <ol class="shl"><li><b>이 경기에서 내가 친 샷 수를 추정합니다.</b> 한 게임을 6포인트로 보고 점수에서 전체 포인트를 셉니다. 서브는 내 서브 게임 포인트 × 1.4번, 리턴은 상대 서브 포인트의 ${g.kind==='s'?'전부':'절반'} × 0.9번, 나머지 랠리 샷은 ${g.kind==='s'?'단식':'경기 스타일'} 비율로 나눕니다.</li>
+ <ol class="shl"><li><b>이 경기에서 내가 친 샷 수를 추정합니다.</b> 한 게임을 6포인트로 보고 점수에서 전체 포인트를 셉니다. 서브·리턴·랠리 샷의 포인트당 횟수는 ${g.kind==='s'?'단식':'경기 스타일'}과 레벨 구간(${TIER[X.t].n}, 네 명 평균 레벨)으로 정합니다. 서브는 내 서브 포인트에, 리턴은 상대 서브 포인트의 ${g.kind==='s'?'전부':'절반'}에, 랠리 샷은 전체 포인트의 ${g.kind==='s'?'절반':'4분의 1'}에 곱합니다. <button type="button" class="lnk" data-styhelp="${g.kind==='s'?'11':g.sty||'11'}|${X.t}">산정 기준 보기</button></li>
  <li><b>내 평소 샷당 범실률을 구합니다.</b> 점수와 범실을 기록한 모든 경기(${RT.c}경기)에서 유형별 범실 합계 ÷ 추정 샷 수 합계입니다.</li>
  <li><b>기준 = 추정 샷 수 × 평소 범실률</b>입니다. 이 경기 길이와 서브 횟수였다면 평소 실력으로 몇 개쯤 나왔을지를 뜻합니다.</li>
  <li><b>표시:</b> 실제가 기준보다 1개 이상, 그리고 절반 이상 많으면 주황 ▲, 그만큼 적으면 초록 ▼입니다.</li></ol>
  ${RT.c<5?`<p class="mut" style="margin-top:12px">아직 비교할 경기가 ${RT.c}경기뿐이라 기준값이 정확하지 않습니다. 경기가 쌓일수록 정확해집니다.</p>`:''}`;
- $('ebd').scrollTop=0}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-gx]');if(!b)return;e.preventDefault();const [id,i]=b.dataset.gx.split('|'),r=data().find(x=>x.id===id);if(r)gameErr(r,+i)});
+ if(!$('ebd').open)$('ebd').showModal();$('ebd').scrollTop=0}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-gx]');if(!b)return;e.preventDefault();const [id,i]=b.dataset.gx.split('|'),r=data().find(x=>x.id===id);if(r)ebGo(()=>gameErr(r,+i))});
+// 범실 화면 안에서의 이동 기록: 뒤로가기(또는 ‹ 버튼)를 누르면 바로 앞 화면으로 돌아간다
+let ebCur=null,ebStk=[];
+const ebGo=fn=>{if($('ebd').open&&ebCur)ebStk.push(ebCur);ebCur=fn;fn()},ebBack=()=>{ebCur=ebStk.pop();ebCur();$('ebd').scrollTop=0};
 function dayErr(r){const RT=errRates(),K=Object.keys(ERR),G=r.games,c=(g,k)=>g.err?.[k]??0,tot=K.map(k=>sum(G.map(g=>c(g,k)))),T=sum(tot),d=dt(r.date),mx=Math.max(...tot,1);
  // 증감: 바로 앞 경기한 날의 경기당 범실과 비교. 줄면 초록 ▼, 늘면 주황 ▲
  const P=byNew(data()).find(x=>x.id!==r.id&&x.games.length&&(x.date<r.date||x.date===r.date&&(x.at||0)<(r.at||0))),pt=P?K.map(k=>sum(P.games.map(g=>c(g,k)))/P.games.length):null,pd=P?dt(P.date):null,chg=ebChg;
@@ -443,10 +453,10 @@ function dayErr(r){const RT=errRates(),K=Object.keys(ERR),G=r.games,c=(g,k)=>g.e
  $('ebdB').innerHTML=`<div class="ebg"><div><span class="n ebv">${T}<small> 개</small></span><span class="mut ebl">총 범실 · ${G.length}경기</span></div><div class="eba"><span class="n ebv">${(T/G.length).toFixed(1)}<small> 개</small></span><span class="mut ebl">경기당 평균</span>${P?`<span class="ebl" style="margin-top:2px;font-size:14px">${chg(T/G.length,sum(pt))}</span>`:''}</div></div>${P?`<p class="mut" style="margin-top:8px;font-size:13px">괄호는 직전 경기일(${pd.getMonth()+1}월 ${pd.getDate()}일, 경기당 ${sum(pt).toFixed(1)}개)과 비교한 증감입니다.</p>`:''}
  <div class="dtw scroll" style="margin-top:20px"><table class="dtb"><thead><tr><th scope="col">경기</th>${K.map(k=>`<th scope="col">${ERR[k]}</th>`).join('')}<th scope="col">합계</th></tr></thead>
  <tbody>${G.map((g,i)=>{const v=K.map(k=>c(g,k)),X=gExp(g,RT);return`<tr><th scope="row"><button type="button" class="lnk gxl" data-gx="${esc(r.id)}|${i}">${i+1}경기</button><small>${g.res?RES[g.res]:''}${g.sets.length?' '+esc(score(g)):''}</small>${X?`<small>${X.svG!=null?`서브 ${X.svG}게임`:'서브 ?'}</small>`:''}</th>${v.map((x,j)=>{const m=X?cmpMark(x,X.e[K[j]]):'';return`<td class="${x?'':'z '}${m}">${x}${m==='hi'?'<i>▲</i>':m==='lo'?'<i>▼</i>':''}</td>`}).join('')}<td class="t">${sum(v)}</td></tr>`}).join('')}</tbody>
- <tfoot><tr><th scope="row">합계</th>${tot.map(x=>`<td>${x}</td>`).join('')}<td class="t">${T}</td></tr><tr class="av pc"><th scope="row">비율</th>${tot.map(x=>`<td>${T?Math.round(x/T*100):0}%</td>`).join('')}<td class="t">${T?100:0}%</td></tr>${(()=>{const sh=K.map(k=>avg(G.map(g=>SHR[g.sty||'11'][k])));return`<tr class="av pc"><th scope="row">점유율</th>${sh.map(x=>`<td>${Math.round(x)}%</td>`).join('')}<td class="t">100%</td></tr><tr class="av ix"><th scope="row">지수</th>${tot.map((x,i)=>{const v=T?x/T*100/sh[i]:0;return`<td class="${v>=1.5?'hi':v&&v<=.7?'lo':''}">${v.toFixed(1)}</td>`}).join('')}<td class="t"></td></tr>`})()}<tr class="av"><th scope="row">경기당</th>${tot.map(x=>`<td>${(x/G.length).toFixed(1)}</td>`).join('')}<td class="t">${(T/G.length).toFixed(1)}</td></tr>${P?`<tr class="av ch"><th scope="row">증감</th>${tot.map((x,i)=>`<td>${chg(x/G.length,pt[i])}</td>`).join('')}<td class="t">${chg(T/G.length,sum(pt))}</td></tr>`:''}</tfoot></table></div>
- <p class="mut" style="margin-top:8px;font-size:13px"><b style="color:var(--clay2)">▲</b>·<b style="color:var(--deep)">▼</b> 경기 칸의 숫자는 그 경기의 점수, 서브 순서, 스타일로 계산한 내 평소 기준보다 많거나(▲) 적은(▼) 범실입니다. 경기 이름을 누르면 자세히 볼 수 있습니다.</p><p class="mut" style="margin-top:6px;font-size:13px">점유율은 경기 스타일별 추정값입니다. 지수 = 비율 ÷ 점유율이고, 1보다 크면 치는 횟수에 비해 실수가 많은 샷입니다(1.5 이상 주황, 0.7 이하 초록). <button type="button" class="lnk" data-styhelp="${esc(G.find(g=>g.sty)?.sty||'11')}">산정 기준 보기</button></p><div style="margin-top:18px">${G.map((g,i)=>`<p class="dpl"><span class="mut">${i+1}경기 · ${esc(mt(g))}${g.sty?` · ${STY[g.sty]}`:''}</span>${g.res||g.sets.length?`<span class="dpr">${g.res?`<span class="tag ${g.res}">${RES[g.res]}</span>`:''}${g.sets.length?`<b class="n">${esc(score(g))}</b>`:''}</span>`:''}</p>`).join('')}</div>`;
+ <tfoot><tr><th scope="row">합계</th>${tot.map(x=>`<td>${x}</td>`).join('')}<td class="t">${T}</td></tr><tr class="av pc"><th scope="row">비율</th>${tot.map(x=>`<td>${T?Math.round(x/T*100):0}%</td>`).join('')}<td class="t">${T?100:0}%</td></tr>${(()=>{const sh=K.map(k=>avg(G.map(g=>shrOf(g.kind==='s'?'11':g.sty||'11',tierOf(g))[k])));return`<tr class="av pc"><th scope="row">점유율</th>${sh.map(x=>`<td>${Math.round(x)}%</td>`).join('')}<td class="t">100%</td></tr><tr class="av ix"><th scope="row">지수</th>${tot.map((x,i)=>{const v=T?x/T*100/sh[i]:0;return`<td class="${v>=1.5?'hi':v&&v<=.7?'lo':''}">${v.toFixed(1)}</td>`}).join('')}<td class="t"></td></tr>`})()}<tr class="av"><th scope="row">경기당</th>${tot.map(x=>`<td>${(x/G.length).toFixed(1)}</td>`).join('')}<td class="t">${(T/G.length).toFixed(1)}</td></tr>${P?`<tr class="av ch"><th scope="row">증감</th>${tot.map((x,i)=>`<td>${chg(x/G.length,pt[i])}</td>`).join('')}<td class="t">${chg(T/G.length,sum(pt))}</td></tr>`:''}</tfoot></table></div>
+ <p class="mut" style="margin-top:8px;font-size:13px"><b style="color:var(--clay2)">▲</b>·<b style="color:var(--deep)">▼</b> 경기 칸의 숫자는 그 경기의 점수, 서브 순서, 스타일로 계산한 내 평소 기준보다 많거나(▲) 적은(▼) 범실입니다. 경기 이름을 누르면 자세히 볼 수 있습니다.</p><p class="mut" style="margin-top:6px;font-size:13px">점유율은 경기 스타일별 추정값입니다. 지수 = 비율 ÷ 점유율이고, 1보다 크면 치는 횟수에 비해 실수가 많은 샷입니다(1.5 이상 주황, 0.7 이하 초록). <button type="button" class="lnk" data-styhelp="${esc((G.find(g=>g.sty)?.sty||'11')+'|'+tierOf(G[0]))}">산정 기준 보기</button></p><div style="margin-top:18px">${G.map((g,i)=>`<p class="dpl"><span class="mut">${i+1}경기 · ${esc(mt(g))}${g.sty?` · ${STY[g.sty]}`:''}</span>${g.res||g.sets.length?`<span class="dpr">${g.res?`<span class="tag ${g.res}">${RES[g.res]}</span>`:''}${g.sets.length?`<b class="n">${esc(score(g))}</b>`:''}</span>`:''}</p>`).join('')}</div>`;
  if(!$('ebd').open)$('ebd').showModal();$('ebd').scrollTop=0}
-function ebShow(v){if(v)ebV=v;const EG=gNew(GS(data()).filter(g=>errN(g)!==null)),B=ebGet(),{e1,e0,lab,plab}=ebCalc(EG,B),U={n:'경기',w:'주',m:'개월',y:'년',a:'전체'};
+function ebShow(v){if(v)ebV=v;{const V=ebV;ebCur=()=>ebShow(V)}const EG=gNew(GS(data()).filter(g=>errN(g)!==null)),B=ebGet(),{e1,e0,lab,plab}=ebCalc(EG,B),U={n:'경기',w:'주',m:'개월',y:'년',a:'전체'};
  const per=(G,k)=>G.length?sum(G.map(g=>g.err?.[k]??0))/G.length:null,tot=e1.length?avg(e1.map(errN)):0,cmp=e0.length>=3;
  const L=Object.entries(ERR).map(([k,t])=>({k,t,v:per(e1,k)??0,p:cmp?per(e0,k):null,n:sum(e1.map(g=>g.err?.[k]??0))})).sort((x,y)=>y.v-x.v),mx=Math.max(...L.map(x=>x.v),.1);
  $('ebdT').textContent=ebV==='day'?'일별 범실 현황':'유형별 범실';
@@ -457,8 +467,8 @@ function ebShow(v){if(v)ebV=v;const EG=gNew(GS(data()).filter(g=>errN(g)!==null)
  :`<p class="mut">이 기간에는 경기 기록이 없습니다.</p>`}`;
  if(!$('ebd').open){$("ebd").showModal()}$('ebd').scrollTop=0}
 $('ebdX').onclick=()=>$('ebd').close();
-document.addEventListener('keydown',e=>{const de=e.target.closest?.('[data-dayerr]');if(de&&(e.key==='Enter'||e.key===' ')){e.preventDefault();e.stopPropagation();de.dispatchEvent(new MouseEvent('click',{bubbles:true}))}},true);
-$('ebd').addEventListener('close',()=>home());
+document.addEventListener('keydown',e=>{const de=e.target.closest?.('[data-dayerr],div[data-gx]');if(de&&(e.key==='Enter'||e.key===' ')){e.preventDefault();e.stopPropagation();de.dispatchEvent(new MouseEvent('click',{bubbles:true}))}},true);
+$('ebd').addEventListener('close',()=>{ebStk=[];ebCur=null;home()});
 $('ebdB').addEventListener('click',e=>{const b=e.target.closest('[data-eb]');if(!b)return;const B=ebGet();B.k=Math.max(1,Math.min(EBMAX[B.u],B.k+ +b.dataset.eb));LS.set('tl.eb',B);ebShow()});
 $('ebdB').addEventListener('change',e=>{if(e.target.id!=='ebU2')return;const u=e.target.value;LS.set('tl.eb',{u,k:{n:10,w:2,m:1,y:1,a:1}[u]});ebShow()});
 const EBMAX={n:100,w:52,m:24,y:10,a:1};
@@ -478,7 +488,7 @@ function home(){
   // 최근 10일 경기당 범실 꺾은선: 경기한 날만, 점마다 숫자, 점이나 숫자를 누르면 그날 범실 상세
   {const DR=byNew(R).filter(r=>r.games.length).slice(0,10).reverse();
    if(DR.length>=1){const v=DR.map(r=>sum(r.games.map(g=>errN(g)??0))/r.games.length),mn=Math.min(...v),mxv=Math.max(...v),pad=Math.max(1,(mxv-mn)*.25),lo=Math.max(0,Math.floor(mn-pad)),hi=Math.ceil(mxv+pad);
-    const W=328,H=176,L=20,Rr=20,T=30,B=28,X=i=>v.length>1?L+i*(W-L-Rr)/(v.length-1):W/2,Y=x=>T+(hi-x)/(hi-lo||1)*(H-T-B),n=v.length,step=n>7?3:n>4?2:1;
+    const W=328,H=124,L=20,Rr=20,T=24,B=24,X=i=>v.length>1?L+i*(W-L-Rr)/(v.length-1):W/2,Y=x=>T+(hi-x)/(hi-lo||1)*(H-T-B),n=v.length,step=n>7?3:n>4?2:1;
     const grid=[lo,(lo+hi)/2,hi].map(t=>`<line x1="${L}" x2="${W-Rr}" y1="${Y(t).toFixed(1)}" y2="${Y(t).toFixed(1)}" stroke="var(--line)" stroke-width="1"/>`).join('');
     const pts=v.map((x,i)=>`${X(i).toFixed(1)},${Y(x).toFixed(1)}`).join(' ');
     const dots=v.map((x,i)=>{const r=DR[i],d=dt(r.date),last=i===n-1,below=i>0&&i<n-1&&x<v[i-1]&&x<v[i+1],ly=below?Y(x)+18:Y(x)-10,t=sum(r.games.map(g=>errN(g)??0));
@@ -664,11 +674,11 @@ function rvShow(r){rvId=r.id;const d=dt(r.date),E2=Object.keys(ERR),gs=r.games,q
  const info=[r.time&&r.end?r.time+'–'+r.end:'',r.min?`${hr(r.min)} (${r.min}분)`:''].filter(Boolean).join(' · '),cp=[SURF[r.surface]?SURF[r.surface]+' 코트':'',r.place].filter(Boolean).join(' · '),gm=gMin(r),dm=dMin(r);
  let h=`<p class="mut" style="margin-bottom:16px">${esc(TYPES[r.type]||'')}${info?' · '+esc(info):''}</p>`;
  if(gs.length){h+=`<div class="sec"><h2>경기 ${gs.length}회 <span class="lgS">${[q.n||q.d?wlT(q):'',gm?`경기 시간 ${hr(gm)} (${gm}분)`:''].filter(Boolean).join(' · ')}</span></h2>${gs.map((g,i)=>{const e=errN(g),ev=E2.filter(k=>g.err?.[k]),v=g.so?svc(g):null;
-   return`<div class="rvg"><div class="rvh"><span class="n rvn">${i+1}</span><span style="flex:1;min-width:0"><b>${esc(mt(g))}</b> ${dTag(g)}<span class="mut" style="display:block">${esc([g.time&&g.end?g.time+'–'+g.end:g.min?g.min+'분':'',KIND[g.kind]].filter(Boolean).join(' · '))}</span></span>${g.res?`<span class="tag ${g.res}">${RES[g.res]}</span>`:''}</div>
+   return`<div class="rvg gxb" role="button" tabindex="0" data-gx="${esc(r.id)}|${i}" aria-label="${i+1}경기 범실 비교 보기"><div class="rvh"><span class="n rvn">${i+1}</span><span style="flex:1;min-width:0"><b>${esc(mt(g))}</b> ${dTag(g)}<span class="mut" style="display:block">${esc([g.time&&g.end?g.time+'–'+g.end:g.min?g.min+'분':'',KIND[g.kind]].filter(Boolean).join(' · '))}</span></span>${g.res?`<span class="tag ${g.res}">${RES[g.res]}</span>`:''}</div>
    ${g.sets.length?`<p class="n rvs">${esc(score(g))}</p>`:''}
    <p class="rvl">범실 <b>${e??0}개</b>${ev.length?` <span class="mut">· ${ev.map(k=>`${ERR[k]} ${g.err[k]}`).join(' · ')}</span>`:''}</p>
    ${v&&v.games?`<p class="rvl mut">내 서브 게임 ${v.games}개${v.tbp?` · 타이브레이크 서브 ${v.tbp}포인트`:''}${g.err?.sv!=null?` · 더블폴트 ${g.err.sv}개`:''}</p>`:''}
-   ${g.srv!=null||g.ace!=null?`<p class="rvl mut">${[g.srv!=null?`첫 서브 ${g.srv}%`:'',g.ace!=null?`에이스 ${g.ace}개`:''].filter(Boolean).join(' · ')}</p>`:''}</div>`}).join('')}</div>`}
+   ${g.srv!=null||g.ace!=null?`<p class="rvl mut">${[g.srv!=null?`첫 서브 ${g.srv}%`:'',g.ace!=null?`에이스 ${g.ace}개`:''].filter(Boolean).join(' · ')}</p>`:''}<p class="rvl" style="text-align:right;margin-top:6px"><span class="lnk" style="font-size:14px">범실 비교 ›</span></p></div>`}).join('')}</div>`}
  if(r.drills.length)h+=`<div class="sec"><h2>연습 ${r.drills.length}회${dm?` <span class="lgS">연습 시간 ${hr(dm)} (${dm}분)</span>`:''}</h2>${r.drills.map(x=>`<div class="rvg"><b>${esc(x.title||'연습')}</b><span class="mut" style="display:block">${esc([x.time&&x.end?x.time+'–'+x.end:x.min?x.min+'분':'',x.partner?'파트너 '+x.partner:''].filter(Boolean).join(' · '))}</span>${x.memo?`<p class="rvl" style="margin-left:0">${esc(x.memo)}</p>`:''}</div>`).join('')}</div>`;
  if(r.memo)h+=`<div class="sec"><h2>메모</h2><p style="white-space:pre-wrap">${esc(r.memo)}</p></div>`;
  if(!gs.length&&!r.drills.length&&!r.memo)h+=`<p class="mut">경기와 연습 기록이 없습니다.</p>`;
@@ -903,7 +913,7 @@ $('imF').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)re
 $('fType').innerHTML=chips('ft',{'':'전체',m:'경기',p:'연습',l:'레슨'},'');$('fPer').innerHTML=chips('per',{28:'4주',91:'3개월',365:'1년',all:'전체'},per);
 $('fType').onchange=e=>{ft=e.target.value;shown=60;log()};$('fPer').onchange=e=>{per=e.target.value;pick=-1;stat()};$('q').oninput=()=>{shown=60;log()};
 $('demoB').onclick=()=>setDemo(!demo);
-document.addEventListener('click',e=>{const de=e.target.closest('[data-dayerr]');if(de){e.preventDefault();const r=data().find(x=>x.id===de.dataset.dayerr);if(r)dayErr(r);return}const t=e.target.closest('[data-go],[data-id],[data-new],[data-demo],#more');if(!t)return;if(t.dataset.go)go(t.dataset.go);else if(t.dataset.id){const r=data().find(x=>x.id===t.dataset.id);if(r){fromLive=false;rvShow(r)}}else if('new'in t.dataset){fromLive=false;fresh()}else if('demo'in t.dataset)setDemo(true);else{shown+=60;log()}});
+document.addEventListener('click',e=>{const de=e.target.closest('[data-dayerr]');if(de){e.preventDefault();if(de.hasAttribute('data-ebback')&&ebStk.length)return ebBack();const r=data().find(x=>x.id===de.dataset.dayerr);if(r){if(de.hasAttribute('data-ebback'))ebCur=()=>dayErr(r),dayErr(r);else ebGo(()=>dayErr(r))}return}const t=e.target.closest('[data-go],[data-id],[data-new],[data-demo],#more');if(!t)return;if(t.dataset.go)go(t.dataset.go);else if(t.dataset.id){const r=data().find(x=>x.id===t.dataset.id);if(r){fromLive=false;rvShow(r)}}else if('new'in t.dataset){fromLive=false;fresh()}else if('demo'in t.dataset)setDemo(true);else{shown+=60;log()}});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!$('dlg').open&&!$('gd').open&&!$('dd').open){const l=LS.get('tl.live');if(l&&num(l.t)){L=l;fixL()}draw()}});
 // ---- 화면 모드: 휴대폰 설정 따라가기 / 라이트 / 다크. 이 기기에만 저장한다
 {let md=LS.get('tl.mode');if(!['light','dark'].includes(md))md='auto';
@@ -927,7 +937,7 @@ if(!hosted){const BUF=4,dep=()=>history.state?.tennis?history.state.d||1:0;let s
  for(const t of['click','pointerup','touchend','keydown'])addEventListener(t,arm,true);
  addEventListener('popstate',()=>{if(skip){skip=false;return}
   if($('cf').open)return askEnd(false);
-  if($('ebd').open)return $('ebd').close();
+  if($('ebd').open)return ebStk.length?ebBack():$('ebd').close();
   if($('rv').open&&!$('dlg').open&&!$('gd').open&&!$('dd').open)return $('rv').close();
   if($('pe').open)return $('pe').close();
   if($('dd').open)return $('dd').close();
